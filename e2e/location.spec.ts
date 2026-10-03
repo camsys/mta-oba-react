@@ -1,5 +1,5 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from './support/fixtures';
+import { bus, key } from './support/steps';
 
 test.use({ recording: 'location' });
 
@@ -27,27 +27,8 @@ test('keyboard through nearby routes and stops for a location', async ({ page, c
   const pikeStAlert = alert.nth(1);
   const viewFullRoute = page.getByRole('button', { name: 'view full Full Route' }).nth(1);
   const viewStop = page.getByRole('button', { name: 'view full Stop' }).first();
-  // The draft named buses by vehicle ID (5887, 5329, 5861), which is live data; these are the
+  // The draft named buses by vehicle ID (5887, 5329, 5861), which is live data; bus() names the
   // same links by their position under the direction.
-  const bus = (direction: Locator, n: number) =>
-    direction.locator('xpath=following-sibling::*[1]').getByRole('link').nth(n);
-  // Each step names the element that had focus when the key was recorded. Check it still has
-  // focus, then press the key there: locator.press would move focus to it first and skip the
-  // real tab order, and an Enter on the wrong toggle would be recorded instead of failing.
-  // Also let the last toggle finish (public/js/bustime.js runs it on 10ms and 500ms timers), as
-  // checkpoint() does: record mode skips checkpoints, and a toggle pressed while another is still
-  // pending leaves different elements tabbable than the draft saw.
-  const key = async (on: Locator, k: string) => {
-    await expect(on).toBeFocused();
-    await page.waitForFunction(
-      () =>
-        !document.querySelector('[data-collapse-state]') &&
-        [...document.querySelectorAll<HTMLElement>('.collapse-content')].every((el) =>
-          ['', 'none', '0px'].includes(el.style.maxHeight),
-        ),
-    );
-    await page.keyboard.press(k);
-  };
 
   await page.goto('/?search=40.738933,-73.979874');
   await checkpoint('loaded');

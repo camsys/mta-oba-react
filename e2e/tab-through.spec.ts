@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from './support/fixtures';
+import { key, vehicle } from './support/steps';
 
 test.use({ recording: 'tab-through' });
 
@@ -50,17 +51,6 @@ test('tab through the home page, search, a route, a stop and favorites', async (
   // B16 408, 357, 278).
   const stopB1 = page.getByRole('button', { name: 'Toggle B1 to MANHATTAN BEACH' });
   const stopB16 = page.getByRole('button', { name: 'Toggle B16 to LEFFERTS' });
-  const stopBuses = (route: Locator) =>
-    route.locator('xpath=following-sibling::div[1]').getByRole('list').first().getByRole('link');
-  const vehicle = (route: Locator, n: number) => stopBuses(route).nth(n);
-
-  // Each step names the element that had focus when the key was recorded. Check it still has
-  // focus, then press the key there: locator.press would move focus to it first and skip the
-  // real tab order, and an Enter on the wrong element would be recorded instead of failing.
-  const key = async (on: Locator, k: string) => {
-    await expect(on).toBeFocused();
-    await page.keyboard.press(k);
-  };
 
   // Home page. Nothing has focus after the load; the first Tab reaches the header's first link.
   await page.goto('/');
