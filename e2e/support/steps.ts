@@ -40,16 +40,19 @@ export const bus = (direction: Locator, n: number) =>
 export const vehicle = (route: Locator, n: number) =>
   route.locator('xpath=following-sibling::div[1]').getByRole('list').first().getByRole('link').nth(n);
 
+// A route direction (route page, or a route card on a location page), given its toggle.
+const routeDirection = (direction: Locator) => direction.page().locator('.route-direction').filter({ has: direction });
+
 // The nth approaching bus in a direction on a route page (route-b63.spec.ts), given the
 // direction's toggle. Buses sit between the stops in tab order.
 export const routeBus = (direction: Locator, n: number) =>
-  direction
-    .page()
-    .locator('.route-direction')
-    .filter({ has: direction })
-    .locator('.approaching-buses')
-    .getByRole('link')
-    .nth(n);
+  routeDirection(direction).locator('.approaching-buses').getByRole('link').nth(n);
+
+// A stop link in a direction, given the direction's toggle. Both directions list many of the
+// same names, so a page-wide name needs .nth(), and generated ids ("..._undefined") change with
+// the data. `exact: false` is for the partial names codegen writes ('AV/92 ST').
+export const stop = (direction: Locator, name: string, { exact = true } = {}) =>
+  routeDirection(direction).getByRole('link', { name, exact });
 
 async function describeFocus(on: Locator): Promise<string> {
   try {
