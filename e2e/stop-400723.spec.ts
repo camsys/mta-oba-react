@@ -1,5 +1,5 @@
-import type { Locator } from '@playwright/test';
 import { expect, test } from './support/fixtures';
+import { key, vehicle } from './support/steps';
 
 test.use({ recording: 'stop-400723' });
 
@@ -9,17 +9,8 @@ test('open and close the routes and service alerts on stop 400723, by keyboard a
   const m55Alert = page.locator('button').filter({ hasText: 'Service Alert for M55' });
   const sim1c = page.getByRole('button', { name: 'Toggle SIM1C to MIDTOWN via' });
   const sim3c = page.getByRole('button', { name: 'Toggle SIM3C to MIDTOWN via' });
-  // The draft named buses by vehicle ID (9592, 9668, 7600), which is live data; these are the
-  // same links by their position under the route.
-  const vehicle = (route: Locator, n: number) =>
-    route.locator('xpath=following-sibling::div[1]').getByRole('list').first().getByRole('link').nth(n);
-  // Each step names the element that had focus when the key was recorded. Check it still has
-  // focus, then press the key there: locator.press would move focus to it first and skip the
-  // real tab order, and an Enter on the wrong toggle would be recorded instead of failing.
-  const key = async (on: Locator, k: string) => {
-    await expect(on).toBeFocused();
-    await page.keyboard.press(k);
-  };
+  // The draft named buses by vehicle ID (9592, 9668, 7600), which is live data; vehicle() names
+  // the same links by their position under the route.
 
   await page.goto('/?search=400723');
   await checkpoint('loaded');
