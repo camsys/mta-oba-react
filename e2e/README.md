@@ -115,19 +115,29 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
 
 1. **Convert.** `node scripts/e2e-convert-draft.mjs e2e/drafts/<draft>.spec.ts <name>` writes
    `e2e/<name>.spec.ts` and prints `L<line>: <kind>: ...` for each line to check:
+   - `same page as e2e/<spec>`: another spec uses the same URL or recording; its const and
+     checkpoint names were reused where the locator or step matches exactly.
    - `live data`: vehicle IDs are already replaced by a positional helper; check the position
-     (a bus's place in the tab order is live data too). Replace times, counts and `Loading...`
-     with something stable (the `Nearby:` heading, not `Loading...`).
-   - `ambiguous`: `.first()`/`.nth()` are fine if the order can't change; replace CSS paths and
-     generated ids (`[id="..._undefined"]`) with a role and name, scoped to their direction.
-   - `focus`: a press from a container has nothing to check and stays `page.keyboard.press`; a
-     press on `<body>` means the step before dropped focus (keep it if that's the behaviour).
-   - `wait`: wait for whatever the first Tab needs. A section that renders after it's opened
-     can mount untabbable (tabIndex -1), so wait for it before opening (see `location.spec.ts`).
+     (a bus's place in the tab order is live data too). Replace times and counts with something
+     stable. A `Loading...` heading or container div clicked before the first Tab is already
+     replaced by the page heading (`replaced`).
+   - `ambiguous`: on a const's line. `.first()`/`.nth()` are fine if the order can't change;
+     replace CSS paths with a role and name. Stop links reached from a direction toggle are
+     already `stop(toggle, name)`; `partial name` means codegen's name was cut short: put in
+     the full name (the note quotes the recording's) and drop `{ exact: false }`.
+   - `focus`: a press from a container has nothing to check and stays `page.keyboard.press` (the
+     note quotes the draft's locator); a press on `<body>` means the step before dropped focus
+     (keep it if that's the behaviour). `a link has focus here`: keep that checkpoint, the only
+     one that shows a focused link. `the draft ends on Tab`: fill in the `toBeFocused()` TODO.
+   - `wait`: wait for whatever the first Tab needs. `later responses` lists the first element
+     from each response other than the page's own; it mounts untabbable (tabIndex -1) if it
+     arrives after its section is opened, so wait for it (`toBeAttached`) before that step
+     (see `location.spec.ts`). The recording has no timings, so not every one will need it.
    - `map click`: prefer a marker or a button to coordinates.
    - Turn each `// TODO checkpoint('...')` into a checkpoint named for what the screen shows
      (`m15-open`, not `m15-enter`), or delete it. Name the test, rename consts if it helps,
-     delete the `Converted from` line. (`--checkpoints` writes the suggestions as real calls.)
+     delete the `Converted from` line. (`--checkpoints` writes the suggestions as real calls;
+     `--verbose` explains each note.)
 2. **Record** (manual): `npm run test:e2e:record -- e2e/<name>.spec.ts`, only when nothing else
    replays that spec (see `AGENTS.md`). A wrong step fails here with the focus diagnostic.
 3. **Cycle.** `scripts/e2e-cycle.sh <name>`: recordings diff, references regenerated in Docker,
