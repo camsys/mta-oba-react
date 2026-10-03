@@ -141,9 +141,15 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
    - With `--checkpoints`, leave naming until the references exist: step 4 suggests the names.
 2. **Record** (manual): `npm run test:e2e:record -- e2e/<name>.spec.ts`, only when nothing else
    replays that spec (see `AGENTS.md`). A wrong step fails here with the focus diagnostic.
-3. **Cycle.** `scripts/e2e-cycle.sh <name>`: recordings diff, references regenerated in Docker,
-   5 Docker repeats, 5 native repeats; one line each, stopping at the first failure. Resume with
-   `--from regenerate|repeat|native`.
+3. **Cycle.** `E2E_NATIVE_PORT=<second port> scripts/e2e-cycle.sh <name>`: recordings diff,
+   references regenerated in Docker, 5 Docker repeats, 5 native repeats; one line each, stopping
+   at the first failure. Resume with `--from regenerate|repeat|native`.
+   - The native repeats run in the second lane alongside the Docker repeats; without
+     `E2E_NATIVE_PORT` they run after them.
+   - `regenerate` rewrites only references that don't match, and writes missing ones. Writing an
+     ARIA reference waits 5s, so a spec's first cycle takes about 5s per checkpoint (90s for
+     `route-b63`). Later cycles take that time only for checkpoints that changed. After an
+     intended UI change, pass `--all` to rewrite every reference.
    - `Focus check failed`: `focused` is where the keys went, `expected ... N Tabs after` how far
      off. Usually something rendered later than in the draft (add a wait) or the data has more
      or fewer buses than the draft (re-record, or change the steps).
