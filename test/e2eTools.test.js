@@ -5,6 +5,7 @@ const assert = require('node:assert');
 const convert = () => import('../scripts/e2e-convert-draft.mjs');
 const refs = () => import('../scripts/lib/e2e-refs.mjs');
 const summary = () => import('../scripts/lib/e2e-report-summary.mjs');
+const names = () => import('../scripts/lib/e2e-names.mjs');
 
 const DRAFT = `import { test, expect } from '@playwright/test';
 
@@ -138,4 +139,146 @@ test('report summary names the failing checkpoint and keeps the focus diagnostic
   assert.match(lines[0], /first failure: does things \(e2e\/x\.spec\.ts:7\)/);
   assert.ok(lines.some((l) => l.includes('after:    button "B"')));
   assert.ok(!lines.some((l) => l.includes('Call log')));
+});
+
+// Lines as they are in the route-b63 and location .aria.yml references.
+const B63_BAY = '- button "Toggle MTA NYCT_B63 to BAY RIDGE SHORE RD via 5 AV Open / Closed":';
+const B63_BAY_OPEN = '- button "Toggle MTA NYCT_B63 to BAY RIDGE SHORE RD via 5 AV Open / Closed" [expanded]:';
+const M15_CARD_OPEN = '- button "Toggle M15 M15 East Harlem - South Ferry open/close" [expanded]:';
+const M15_ALERT = '- button "Toggle Service Alert Open/Closed": Service Alert for M15';
+const M15_ALERT_OPEN = '- button "Toggle Service Alert Open/Closed" [expanded]: Service Alert for M15';
+const fav = (icon, text) => `    - button "Toggle favorites status for this Route":\n      - img "${icon}"\n      - text: ${text}`;
+const FAV_OFF = fav('add icon', 'Add Route to Favorites');
+const FAV_ON = fav('remove icon', 'Remove Route from Favorites');
+
+test('toggleParts and subject shorten real accessible names', async () => {
+  const { toggleParts, subject } = await names();
+  const short = (line) => subject(toggleParts(line));
+  assert.strictEqual(short('button "Toggle MTA NYCT_M15 to SOUTH FERRY via 2 AV Open / Closed"'), 'm15-south');
+  assert.strictEqual(short('button /Toggle MTA NYCT_M15 to EAST HARLEM \\d+ ST via 1 AV Open \\/ Closed/'), 'm15-east');
+  assert.strictEqual(short('button "Toggle Service Alert Open/Closed": Service Alert for M15'), 'm15');
+  assert.strictEqual(short('button "Toggle M15 M15 East Harlem - South Ferry open/close"'), 'm15');
+  assert.strictEqual(short('button "Toggle 401778 2 AV/E 25 ST open/close"'), 'stop-401778');
+  // The snapshot hides numbers, so the stop code is gone.
+  assert.strictEqual(short('button /Toggle \\d+ 2 AV\\/E \\d+ ST open\\/close/'), 'stop');
+  assert.strictEqual(short('button /Toggle M55 to \\d+ ST 6 AV/'), 'm55');
+  assert.strictEqual(short('button "Toggle SIM1C to MIDTOWN via CHURCH ST via 6 AV"'), 'sim1c-midtown');
+});
+
+test('stepChange reads open, closed, alert, favorite, focus and page changes', async () => {
+  const { stepChange } = await names();
+  const page = (...lines) => ['- heading "B63" [level=3]', ...lines, '- link "Stop"'].join('\n');
+  assert.strictEqual(stepChange(page(B63_BAY), page(B63_BAY_OPEN)).state, 'open');
+  assert.strictEqual(stepChange(page(B63_BAY_OPEN), page(B63_BAY)).state, 'closed');
+  assert.strictEqual(stepChange(page(M15_ALERT), page(M15_ALERT_OPEN)).state, 'alert-open');
+  const f = stepChange(page(FAV_OFF), page(FAV_ON));
+  assert.strictEqual(f.state, 'favorited');
+  assert.strictEqual(f.change, 'add icon -> remove icon');
+  assert.strictEqual(stepChange(page(FAV_ON), page(FAV_OFF)).state, 'unfavorited');
+  assert.strictEqual(stepChange(page(B63_BAY), page(B63_BAY)).state, 'focused');
+  // A search changes the textbox: a page change, no name derived.
+  const search = stepChange(page('- textbox "Route, intersection, or stop code": B1', B63_BAY), page('- textbox "Route, intersection, or stop code": B63', B63_BAY_OPEN));
+  assert.strictEqual(search.state, null);
+  assert.strictEqual(search.opened, true);
+});
+
+test('suggestNames renames action names and keeps names that already fit', async () => {
+  const { stepChange, suggestNames } = await names();
+  const page = (...lines) => lines.join('\n');
+  // route-b63: clicked/enter names on the BAY RIDGE direction, then favorited, which fits.
+  const texts = [
+    page(B63_BAY, FAV_OFF),
+    page(B63_BAY_OPEN, FAV_OFF),
+    page(B63_BAY, FAV_OFF),
+    page(B63_BAY_OPEN, FAV_OFF),
+    page(B63_BAY_OPEN, FAV_OFF),
+    page(B63_BAY, FAV_OFF),
+    page(B63_BAY_OPEN, FAV_OFF),
+    page(B63_BAY_OPEN, FAV_ON),
+  ];
+  const cps = ['loaded', 'bay-ridge-clicked', 'bay-ridge-clicked-again', 'bay-ridge-enter', 'focus-first-stop', 'bay-ridge-third-enter', 'b63-to-bay-enter', 'favorited'].map((name, i) => ({
+    name,
+    line: i + 1,
+    change: i ? stepChange(texts[i - 1], texts[i]) : undefined,
+  }));
+  const got = Object.fromEntries(suggestNames(cps).map((s) => [s.name, s.suggestion]));
+  assert.deepStrictEqual(got, {
+    'bay-ridge-clicked': 'bay-ridge-open',
+    'bay-ridge-clicked-again': 'bay-ridge-closed',
+    'bay-ridge-enter': 'bay-ridge-open-again',
+    'bay-ridge-third-enter': 'bay-ridge-closed-again',
+    // The converter's const name doesn't fit the element; the derived subject replaces it.
+    'b63-to-bay-enter': 'b63-bay-open',
+  });
+});
+
+test('suggestNames: a no-change Enter that the next step closes was an open; the favorite takes its card', async () => {
+  const { stepChange, suggestNames, mismatch } = await names();
+  const M15_CARD = M15_CARD_OPEN.replace(' [expanded]', '');
+  const texts = [
+    [M15_CARD_OPEN, FAV_OFF],
+    [M15_CARD_OPEN, FAV_OFF],
+    [M15_CARD_OPEN, FAV_ON],
+    [M15_CARD, FAV_ON],
+  ].map((l) => l.join('\n'));
+  const cps = ['loaded', 'm15-east-harlem-enter', 'favorite-enter', 'm15-east-harlem-enter-2'].map((name, i) => ({
+    name,
+    line: i + 1,
+    change: i ? stepChange(texts[i - 1], texts[i]) : undefined,
+  }));
+  const got = suggestNames(cps).map((s) => s.suggestion);
+  assert.deepStrictEqual(got, ['m15-open', 'm15-favorited', 'm15-closed']);
+  // The card was [expanded] all along: the new name is flagged, as location.spec.ts's m15-open is.
+  assert.match(mismatch('m15-open', cps[1].change, texts[0]), /no element gains \[expanded\]; button "Toggle M15 M15 East Harlem - South Ferry open\/close" already \[expanded\] before/);
+  assert.strictEqual(mismatch('m15-closed', cps[3].change, texts[2]), undefined);
+  assert.strictEqual(mismatch('m15-favorited', cps[2].change, texts[1]), undefined);
+  assert.match(mismatch('m15-unfavorited', cps[2].change, texts[1]), /swaps the remove icon/);
+});
+
+test('suggestNames numbers repeats -again, -again-2, -last and avoids kept names', async () => {
+  const { suggestNames } = await names();
+  const open = { state: 'open', change: '+[expanded]', parts: { kind: 'route', route: 'sim10', words: [] } };
+  const cps = ['loaded', 'a-enter', 'b-enter', 'c-enter', 'd-enter', 'sim10-open-again'].map((name, i) => ({ name, line: i + 1, change: i ? open : undefined }));
+  // sim10-open-again fits and is kept; its base still counts in the numbering.
+  assert.deepStrictEqual(suggestNames(cps).map((s) => s.suggestion), ['sim10-open', 'sim10-open-again-2', 'sim10-open-again-3', 'sim10-open-again-4']);
+});
+
+test('parseName reads states, actions and repeats', async () => {
+  const { parseName } = await names();
+  assert.deepStrictEqual(parseName('stop-401778-alert-open'), { prefix: ['stop', '401778'], state: 'alert-open', repeat: [] });
+  assert.deepStrictEqual(parseName('stop-401778-closed-last'), { prefix: ['stop', '401778'], state: 'closed', repeat: ['last'] });
+  assert.strictEqual(parseName('m55-alert-reopened').state, 'alert-open');
+  assert.deepStrictEqual(parseName('bay-ridge-third-enter'), { prefix: ['bay', 'ridge'], action: 'enter', repeat: [] });
+  assert.deepStrictEqual(parseName('pier-6-enter-again'), { prefix: ['pier', '6'], action: 'enter', repeat: ['again'] });
+  assert.strictEqual(parseName('sim3c-double-clicked').noop, true);
+});
+
+test('renameCheckpoint renames the call and moves both references, and refuses a clash', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { renameCheckpoint, renameAll } = await names();
+  const { ROOT } = await refs();
+  const base = `rename-selftest-${process.pid}`;
+  const spec = path.join(ROOT, 'e2e', `${base}.spec.ts`);
+  const dir = path.join(ROOT, 'e2e', '__snapshots__', `${base}.spec.ts`, 'renames');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(spec, "test('renames', async ({ checkpoint }) => {\n  await checkpoint('a-enter');\n  await checkpoint(\"b\"); // b\n});\n");
+  for (const n of ['a-enter', 'b']) for (const ext of ['.aria.yml', '.png']) fs.writeFileSync(path.join(dir, n + ext), `${n}${ext}`);
+  try {
+    assert.throws(() => renameCheckpoint(base, 'a-enter', 'b'), /already a checkpoint/);
+    assert.throws(() => renameCheckpoint(base, 'nope', 'c'), /no checkpoint 'nope'/);
+    assert.throws(() => renameCheckpoint(base, 'a-enter', '../x'), /not a usable/);
+    const { moves } = renameCheckpoint(base, 'a-enter', 'a-open');
+    assert.strictEqual(moves.length, 2);
+    assert.match(fs.readFileSync(spec, 'utf8'), /checkpoint\('a-open'\);\n {2}await checkpoint\("b"\); \/\/ b/);
+    assert.strictEqual(fs.readFileSync(path.join(dir, 'a-open.aria.yml'), 'utf8'), 'a-enter.aria.yml');
+    assert.ok(!fs.existsSync(path.join(dir, 'a-enter.png')));
+    // A swap goes through a temporary name.
+    renameAll(base, [{ from: 'a-open', to: 'b' }, { from: 'b', to: 'a-open' }]);
+    assert.strictEqual(fs.readFileSync(path.join(dir, 'b.png'), 'utf8'), 'a-enter.png');
+    assert.strictEqual(fs.readFileSync(path.join(dir, 'a-open.png'), 'utf8'), 'b.png');
+  } finally {
+    fs.rmSync(spec, { force: true });
+    fs.rmSync(path.dirname(dir), { recursive: true, force: true });
+  }
 });
