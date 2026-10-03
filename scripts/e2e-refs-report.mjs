@@ -3,22 +3,29 @@
 // PNG. See "Converting a draft (agents)" in e2e/README.md.
 //
 //   node scripts/e2e-refs-report.mjs <spec> [--since <rev>] [--verbose] [--delete-orphans]
+//   node scripts/e2e-refs-report.mjs <spec> --suggest-names [--apply]
 //
 // - orphaned references (no checkpoint names them) and checkpoints with no reference;
 // - per checkpoint, the ARIA lines that changed from the checkpoint before it: what each step did;
 // - per checkpoint, ARIA and PNG changes against <rev> (default HEAD).
+// - steps named for a state (`-open`, `-closed`, `-favorited`) their ARIA doesn't show (`! mismatch`).
 // --delete-orphans prints the `git rm` for orphaned references; it never runs it.
+// --suggest-names prints only `L<line> <current> -> <suggestion>  (<change>)` for each checkpoint
+// whose name doesn't describe its change, and the mismatches; --apply renames them (spec and
+// references, as scripts/e2e-rename-checkpoint.mjs does).
 import fs from 'node:fs';
 import path from 'node:path';
 import { diffPng, gitShow, lineDiff, references, specInfo } from './lib/e2e-refs.mjs';
+import { mismatch, renameAll, stepChange, suggestNames } from './lib/e2e-names.mjs';
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
 const since = args.includes('--since') ? args[args.indexOf('--since') + 1] : 'HEAD';
 const verbose = has('--verbose');
 const specArg = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--since');
-if (!specArg) {
+if (!specArg || (has('--apply') && !has('--suggest-names'))) {
   console.error('usage: node scripts/e2e-refs-report.mjs <spec> [--since <rev>] [--verbose] [--delete-orphans]');
+  console.error('       node scripts/e2e-refs-report.mjs <spec> --suggest-names [--apply]');
   process.exit(2);
 }
 
@@ -65,6 +72,48 @@ function briefly(d) {
 const cut = (s, n = 110) => (s.length > n ? `${s.slice(0, n - 3)}...` : s);
 
 const info = specInfo(specArg);
+
+// Each checkpoint with its step's change and, if its name claims a state the ARIA doesn't show,
+// the mismatch.
+function steps(t) {
+  let prev;
+  return t.checkpoints.map((c) => {
+    const file = path.join(t.dir, `${c.name}.aria.yml`);
+    const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined;
+    const change = prev !== undefined && text !== undefined ? stepChange(prev, text) : undefined;
+    const step = { ...c, change, mismatch: change && mismatch(c.name, change, prev) };
+    prev = text;
+    return step;
+  });
+}
+const mismatchLines = (all) => all.filter((s) => s.mismatch).map((s) => cut(`  ! mismatch L${s.line} ${s.name}: ${s.mismatch}`, verbose ? 400 : 150));
+
+if (has('--suggest-names')) {
+  const renames = [];
+  for (const t of info.tests) {
+    const all = steps(t);
+    const missing = all.filter((s, i) => i && !s.change).length;
+    const suggestions = suggestNames(all);
+    console.log(`${info.rel} › ${t.title}: ${suggestions.length} of ${all.length} names to change${missing ? ` (${missing} steps without both references, not checked)` : ''}`);
+    for (const s of suggestions) console.log(`  L${s.line} ${s.name} -> ${s.suggestion}  (${cut(s.change, verbose ? 300 : 70)})`);
+    // Mismatches as the names will be, so an applied `-open` with no ARIA change still shows.
+    const renamed = new Map(suggestions.map((s) => [s.name, s.suggestion]));
+    let prev;
+    for (const s of all) {
+      const name = renamed.get(s.name) ?? s.name;
+      const why = s.change && mismatch(name, s.change, prev);
+      if (why) console.log(cut(`  ! mismatch L${s.line} ${name}: ${why}`, verbose ? 400 : 150));
+      const file = path.join(t.dir, `${s.name}.aria.yml`);
+      prev = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined;
+    }
+    renames.push(...suggestions.map((s) => ({ from: s.name, to: s.suggestion })));
+  }
+  if (has('--apply') && renames.length) {
+    const done = renameAll(specArg, renames);
+    console.log(`renamed ${done.length} checkpoints and moved ${done.reduce((n, d) => n + d.moves.length, 0)} references; no regenerate needed`);
+  }
+  process.exit(0);
+}
 const orphans = [];
 let failed = false;
 for (const t of info.tests) {
@@ -108,6 +157,7 @@ for (const t of info.tests) {
     }
     prev = text;
   }
+  mismatchLines(steps(t)).forEach((l) => console.log(l));
 
   // Against the committed references.
   const ariaChanged = [];

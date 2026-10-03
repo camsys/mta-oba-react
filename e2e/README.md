@@ -138,6 +138,7 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
      (`m15-open`, not `m15-enter`), or delete it. Name the test, rename consts if it helps,
      delete the `Converted from` line. (`--checkpoints` writes the suggestions as real calls;
      `--verbose` explains each note.)
+   - With `--checkpoints`, leave naming until the references exist: step 4 suggests the names.
 2. **Record** (manual): `npm run test:e2e:record -- e2e/<name>.spec.ts`, only when nothing else
    replays that spec (see `AGENTS.md`). A wrong step fails here with the focus diagnostic.
 3. **Cycle.** `scripts/e2e-cycle.sh <name>`: recordings diff, references regenerated in Docker,
@@ -153,6 +154,16 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
    - `steps`: each checkpoint's change from the one before. It should match the name: `-open`
      gains `[expanded]`, `favorited` swaps the add icon for the remove icon. `= no ARIA change`
      is right only for focus-only steps; on any other step, find out why.
+   - `! mismatch`: a step named `-open`/`-closed`/`-favorited` whose ARIA shows no such change
+     (e.g. the toggle already `[expanded]` before). Look at its screenshot; if it does what the
+     name says, the app's ARIA is wrong: report it, don't rename it.
+   - `--suggest-names` lists `L<line> <current> -> <suggestion>  (<change>)` for names that
+     don't describe their step (from the toggle's name: route, stop code, destination's first
+     word, plus `open`/`closed`/`favorited`/`focused`); `--apply` renames them all. Check each:
+     it can't name page changes (searches, `stops`) or a stop's alert by its stop.
+   - One rename: `node scripts/e2e-rename-checkpoint.mjs <name> <old> <new>` changes the spec
+     and moves both references (`git mv` when tracked). No regenerate needed: the references
+     don't depend on the name.
    - `since HEAD` (re-recordings): `steps whose effect changed` lists the steps that now do
      something different; data changes alone don't appear there.
 5. **Look at the screenshots.** `node scripts/e2e-contact-sheet.mjs <name>` prints one or two
