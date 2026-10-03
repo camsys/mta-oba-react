@@ -51,7 +51,6 @@ test('convertDraft names vehicles by position, not ID, and lists them for review
   const text = notes.map((n) => n.text).join('\n');
   assert.match(text, /vehicle 5887 -> bus\(m15ToPike, 0\)/);
   assert.match(text, /map click at the map centre/);
-  assert.match(text, /container div/);
   // Every note points at a line of the spec.
   const lines = spec.split('\n');
   for (const n of notes) assert.ok(lines[n.line - 1] !== undefined, `line ${n.line}`);
@@ -66,6 +65,151 @@ test('convertDraft picks the positional helper by the kind of toggle', async () 
 });`;
   assert.match(convertDraft(draft('B63', 'Toggle MTA NYCT_B63 to BAY'), {}).spec, /routeBus\(b63ToBay, 0\)/);
   assert.match(convertDraft(draft('400723', 'Toggle M55 to 44 ST 6 AV'), {}).spec, /vehicle\(m55To44, 0\)/);
+});
+
+test('convertDraft quotes the draft for code it replaced, and puts const notes on the const', async () => {
+  const { convertDraft } = await convert();
+  const { spec, notes } = convertDraft(DRAFT, { name: 'demo' });
+  const lines = spec.split('\n');
+  const at = (re) => notes.filter((n) => re.test(n.text)).map((n) => lines[n.line - 1]);
+  // The container div is gone from its line; the note says what the draft had.
+  const press = notes.find((n) => /draft pressed on/.test(n.text));
+  assert.match(lines[press.line - 1], /page\.keyboard\.press\('Tab'\)/);
+  assert.match(press.text, /locator\('div'\)\.filter\(\{ hasText: 'FavoritesNearby' \}\)\.nth\(2\)/);
+  assert.ok(!notes.some((n) => /container div|nth\(2\)/.test(n.text) && n !== press));
+  // A note about a const's locator sits on its declaration.
+  const draft = DRAFT.replace("name: 'Show nearby stops (currently' })", "name: 'Show nearby stops (currently' }).first()");
+  const r = convertDraft(draft, { name: 'demo' });
+  const first = r.notes.find((n) => /first\(\)/.test(n.text));
+  assert.match(r.spec.split('\n')[first.line - 1], /^ {2}const showNearbyStops = .*\.first\(\);$/);
+  assert.deepStrictEqual(at(/^live data: vehicle 5887/), ['  await key(bus(m15ToPike, 0), \'Tab\');']);
+});
+
+test('convertDraft suggests a checkpoint while a link has focus, once per link', async () => {
+  const { convertDraft } = await convert();
+  const { spec, notes } = convertDraft(DRAFT, { name: 'demo' });
+  // Tab from the toggle lands on the first bus: the checkpoint goes between.
+  assert.match(spec, /await key\(m15ToPike, 'Tab'\);\n {2}\/\/ TODO checkpoint\('m15-to-pike-bus-focused'\)\n {2}await key\(bus\(m15ToPike, 0\), 'Tab'\);/);
+  assert.strictEqual(spec.match(/-focused'/g).length, 1);
+  assert.ok(notes.some((n) => /a link has focus here/.test(n.text) && /-focused/.test(spec.split('\n')[n.line - 1])));
+  // No link focused, no suggestion.
+  assert.doesNotMatch(convertDraft(DRAFT.replace(/.*'link'.*\n/g, ''), { name: 'demo' }).spec, /-focused/);
+});
+
+const ROUTE_DRAFT = `test('test', async ({ page }) => {
+  await page.goto('http://localhost:8084/?search=B63');
+  await page.getByRole('button', { name: 'Toggle Service Alert Open/' }).press('Tab');
+  await page.getByRole('button', { name: 'Toggle MTA NYCT_B63 to PIER 6' }).press('Enter');
+  await page.getByRole('button', { name: 'Toggle MTA NYCT_B63 to PIER 6' }).press('Tab');
+  await page.locator('[id="SHORE RD/3 AV_MTA_306619_undefined"]').getByRole('link', { name: 'SHORE RD/3 AV' }).press('Tab');
+  await page.getByRole('link', { name: 'SHORE RD/83 ST' }).press('Tab');
+  await page.getByRole('link', { name: '792' }).press('Tab');
+  await page.getByRole('link', { name: 'AV/92 ST' }).nth(1).press('Tab');
+  await page.getByRole('link', { name: 'AV/89 ST' }).press('Shift+Tab');
+});`;
+const ROUTE_RECORDING = {
+  responses: {
+    'GET /api/search-v2?newUI=true&q=B63': [
+      {
+        body: {
+          searchResults: {
+            matches: [
+              {
+                shortName: 'B63',
+                directions: [
+                  { destination: 'BAY RIDGE SHORE RD via 5 AV', stops: [{ name: '5 AV/92 ST' }] },
+                  { destination: 'PIER 6 BKLYN BRIDGE PARK via 5 AV', stops: ['SHORE RD/3 AV', 'SHORE RD/83 ST', '5 AV/92 ST', '5 AV/89 ST'].map((name) => ({ name })) },
+                ],
+              },
+            ],
+          },
+        },
+      },
+    ],
+    'GET /api/siri/vehicle-monitoring.json?LineRef=MTA+NYCT_B63&newUI=true&OperatorRef=MTA+NYCT': [{ body: { PtSituationElement: [{}] } }],
+  },
+};
+
+test('convertDraft looks stop links up in the direction focus order puts them in', async () => {
+  const { convertDraft } = await convert();
+  const { spec, notes } = convertDraft(ROUTE_DRAFT, { name: 'demo', recordingData: ROUTE_RECORDING });
+  assert.match(spec, /import \{ key, routeBus, stop \} from '\.\/support\/steps';/);
+  assert.doesNotMatch(spec, /_undefined|nth\(1\)/);
+  // Full names from the generated id, or from the recording's list for that direction.
+  assert.match(spec, /await key\(stop\(b63ToPier, 'SHORE RD\/3 AV'\), 'Tab'\);/);
+  assert.match(spec, /await key\(stop\(b63ToPier, 'SHORE RD\/83 ST'\), 'Tab'\);/);
+  // Partial names stay partial, and the note says what the recording has.
+  assert.match(spec, /await key\(stop\(b63ToPier, 'AV\/92 ST', \{ exact: false \}\), 'Tab'\);/);
+  assert.ok(notes.some((n) => /partial name: draft's 'AV\/92 ST' kept.*recording: '5 AV\/92 ST'/.test(n.text)));
+  // Without a toggle before it in focus order, a link keeps the draft's locator.
+  const lone = convertDraft(ROUTE_DRAFT.replace(/.*PIER 6' \}\)\.press\('Tab'\);\n/, ''), { name: 'demo' }).spec;
+  assert.match(lone, /locator\('\[id="SHORE RD\/3 AV_MTA_306619_undefined"\]'\)/);
+});
+
+test('convertDraft ends with a focus check to fill in, or the one a spec of the same page has', async () => {
+  const { convertDraft } = await convert();
+  const { spec, notes } = convertDraft(ROUTE_DRAFT, { name: 'demo' });
+  assert.match(spec, /\/\/ TODO await expect\(<where the last Shift\+Tab lands>\)\.toBeFocused\(\);\n\}\);/);
+  assert.ok(notes.some((n) => /ends on Shift\+Tab/.test(n.text)));
+  const enter = convertDraft(ROUTE_DRAFT.replace("'AV/89 ST' }).press('Shift+Tab')", "'AV/89 ST' }).press('Enter')"), { name: 'demo' });
+  assert.doesNotMatch(enter.spec, /toBeFocused/);
+});
+
+test('convertDraft reuses names from another spec of the same page', async () => {
+  const { convertDraft } = await convert();
+  const other = `import { expect, test } from './support/fixtures';
+import { key, stop } from './support/steps';
+
+test.use({ recording: 'route-b63' });
+
+test('x', async ({ page, checkpoint }) => {
+  const toPier6 = page.getByRole('button', {
+    name: 'Toggle MTA NYCT_B63 to PIER 6',
+  });
+  const atlantic = page.getByRole('link', { name: 'ATLANTIC' });
+  await page.goto('/?search=B63');
+  await checkpoint('route');
+  await key(toPier6, 'Enter'); // a comment
+  await checkpoint('pier-6-open');
+  await key(stop(toPier6, 'SHORE RD/3 AV'), 'Tab');
+  await expect(atlantic).toBeFocused();
+});
+`;
+  const { spec, related } = convertDraft(ROUTE_DRAFT.replace(/.*'AV\/89 ST'.*\n/, ''), {
+    name: 'demo',
+    recording: 'other',
+    otherSpecs: [{ file: 'route-b63.spec.ts', source: other }],
+  });
+  // Same URL: the same locator keeps its name, and the same step its checkpoint.
+  assert.deepStrictEqual(related, [{ file: 'route-b63.spec.ts', consts: 1, checkpoints: 2 }]);
+  assert.match(spec, /const toPier6 = page\.getByRole\('button', \{ name: 'Toggle MTA NYCT_B63 to PIER 6' \}\);/);
+  assert.match(spec, /await checkpoint\('route'\);/);
+  assert.match(spec, /await key\(toPier6, 'Enter'\);\n {2}\/\/ TODO checkpoint\('pier-6-open'\)/);
+  // A spec of another page gives nothing.
+  assert.deepStrictEqual(convertDraft(ROUTE_DRAFT, { name: 'demo', otherSpecs: [{ file: 'x.spec.ts', source: other.replace(/B63'/g, "B44'").replace('route-b63', 'b44') }] }).related, []);
+  // The end check comes from the other spec when it ends on the same step.
+  const ends = convertDraft(ROUTE_DRAFT.replace(/ {2}await page\.getByRole\('link', \{ name: 'SHORE RD\/83 ST'[\s\S]*?\n\}\);/, '});'), {
+    name: 'demo',
+    otherSpecs: [{ file: 'route-b63.spec.ts', source: other }],
+  });
+  assert.match(ends.spec, /await expect\(page\.getByRole\('link', \{ name: 'ATLANTIC' \}\)\)\.toBeFocused\(\);\n\}\);/);
+});
+
+test('convertDraft names the later responses the first page needs in the wait note', async () => {
+  const { convertDraft } = await convert();
+  const wait = (recordingData) => convertDraft(ROUTE_DRAFT, { name: 'demo', recordingData }).notes.find((n) => n.text.startsWith('wait:'));
+  // The alert and the buses come from vehicle-monitoring, not the search the page renders from.
+  assert.match(wait(ROUTE_RECORDING).text, /later responses: alert \(vehicle-monitoring B63\)$/);
+  assert.match(wait(ROUTE_RECORDING).detail, /no timings/);
+  assert.doesNotMatch(wait(undefined).text, /later responses/);
+});
+
+test('convertDraft replaces a Loading... click before the first Tab with the page heading', async () => {
+  const { convertDraft } = await convert();
+  const { spec, notes } = convertDraft(DRAFT.replace("'Nearby:'", "'Loading...'"), { name: 'demo' });
+  assert.match(spec, /await page\.getByRole\('heading', \{ name: 'Nearby:' \}\)\.click\(\);/);
+  assert.doesNotMatch(spec, /Loading/);
+  assert.ok(notes.some((n) => /replaced: draft clicked getByRole\('heading', \{ name: 'Loading\.\.\.' \}\)/.test(n.text)));
 });
 
 test('splitChain keeps unbalanced brackets inside names', async () => {
