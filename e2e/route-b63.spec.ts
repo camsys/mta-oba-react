@@ -1,5 +1,6 @@
 import type { Locator } from '@playwright/test';
 import { expect, test } from './support/fixtures';
+import { key, routeBus } from './support/steps';
 
 test.use({ recording: 'route-b63' });
 
@@ -16,17 +17,9 @@ test('keyboard through the header, service alert, directions and stops on B63', 
   const pier6 = page.locator('.route-direction').filter({ has: toPier6 });
   const firstStop = bayRidge.getByRole('link', { name: 'BROOKLYN BRIDGE PARK/PIER' });
   const stop = (direction: Locator, name: string) => direction.getByRole('link', { name, exact: true });
-  // The draft named buses by vehicle ID (433, 792), which is live data; these are the same
-  // links by their position among the direction's approaching buses. Where a bus sits in the
-  // tab order is live data too: 792 had moved one stop on by the time this was recorded.
-  const vehicle = (direction: Locator, n: number) => direction.locator('.approaching-buses').getByRole('link').nth(n);
-  // Each step names the element that had focus when the key was recorded. Check it still has
-  // focus, then press the key there: locator.press would move focus to it first and skip the
-  // real tab order, and an Enter on the wrong toggle would be recorded instead of failing.
-  const key = async (on: Locator, k: string) => {
-    await expect(on).toBeFocused();
-    await page.keyboard.press(k);
-  };
+  // The draft named buses by vehicle ID (433, 792), which is live data; routeBus() names the
+  // same links by their position among the direction's approaching buses. Where a bus sits in
+  // the tab order is live data too: 792 had moved one stop on by the time this was recorded.
 
   await page.goto('/?search=B63');
   await checkpoint('loaded');
@@ -66,7 +59,7 @@ test('keyboard through the header, service alert, directions and stops on B63', 
   await checkpoint('focus-first-stop');
   await key(firstStop, 'Tab');
   await key(stop(bayRidge, 'ATLANTIC AV/HENRY ST'), 'Tab');
-  await key(vehicle(bayRidge, 0), 'Shift+Tab');
+  await key(routeBus(toBayRidge, 0), 'Shift+Tab');
   await key(stop(bayRidge, 'ATLANTIC AV/HENRY ST'), 'Shift+Tab');
   await key(firstStop, 'Shift+Tab');
   await key(toBayRidge, 'Enter');
@@ -90,7 +83,7 @@ test('keyboard through the header, service alert, directions and stops on B63', 
     stop(pier6, '4 AV/100 ST'),
     stop(pier6, '4 AV/MARINE AV'),
     stop(pier6, '5 AV/95 ST'),
-    vehicle(pier6, 0),
+    routeBus(toPier6, 0),
     stop(pier6, '5 AV/92 ST'),
     stop(pier6, '5 AV/89 ST'),
     stop(pier6, '5 AV/86 ST'),
