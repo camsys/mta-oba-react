@@ -16,12 +16,15 @@ Keep token use low: read only what a step needs, rely on the tools' printed summ
 2. Use the two ports from your task: the first as `E2E_PORT`, the second as `E2E_NATIVE_PORT`,
    on every e2e command. If your task gives none, stop and ask for them (other lanes may be
    running; see AGENTS.md).
-3. Follow the guide's steps 1 and 3-6. Skip step 2 (Record) and step 7 (Commit): never record,
-   commit or push. If the spec has no recording yet, stop after step 1 and report.
-4. Never change `src/`, `public/`, `playwright.config.ts`, other specs, recordings or other specs'
-   references. Edit files with the Edit tool.
+3. Follow the guide's steps 1 and 3-6. Skip step 7 (Commit): never commit or push. Step 2
+   (Record): only when the spec has no recording yet and `e2e/drafts/<draft>.har` exists, convert
+   the HAR as the guide says, before step 1; never run `test:e2e:record`. With neither, stop
+   after step 1 and report. If the cycle names `API requests missing from the recording`, stop
+   and report.
+4. Never change `src/`, `public/`, `playwright.config.ts`, other specs, existing recordings or other
+   specs' references. Edit files with the Edit tool.
 5. Where the guide says to stop and ask, stop and report instead.
-6. When a person has to record (there's no draft or recording yet, the draft's live data has
+6. When a person has to record (no draft yet, neither a recording nor a HAR, the draft's live data
    gone, or a step needs a re-record), don't do it: tell them exactly how. Print the step they
    need from e2e/README.md and give its commands filled in for this spec, with a free port:
    - a new draft (codegen walkthrough against QA): `sed -n '/^### 1. Record a draft/,/^### 2\./p' e2e/README.md`

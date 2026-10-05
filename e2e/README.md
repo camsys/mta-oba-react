@@ -27,7 +27,7 @@ e2e/
   drafts/                   raw codegen output; ignored by git and by the test run
   support/fixtures.ts       record/replay, checkpoint(), advance()
   support/steps.ts          key(), and bus()/vehicle()/routeBus() for live data
-  support/recording.ts      request matching, recording file format
+  support/recording.ts      recording file format (request matching: recordingKeys.cjs)
   support/screenshotStyles.ts  font swap and tile hiding for screenshots
 ```
 
@@ -42,19 +42,23 @@ stay up while tests run:
 ENV_ADDRESS=app.qa.obanyc.com npm run build -- --output-path dist-qa && npx serve -l 8084 dist-qa
 ```
 
-Then click through the scenario with codegen. The code is written to the file as you go:
+Then click through the scenario with codegen. The code is written to the file as you go; the API
+responses go to the HAR when you close the browser window (or press Ctrl-C):
 
 ```sh
-npx playwright codegen -o e2e/drafts/<name>.spec.ts "http://localhost:8084/?search=<term>"
+npx playwright codegen -o e2e/drafts/<name>.spec.ts \
+  --save-har e2e/drafts/<name>.har --save-har-glob "**/api/**" \
+  "http://localhost:8084/?search=<term>"
 ```
 
 The app reads `?search=` (route, stop code, intersection, `lat,lon`, or `View Favorites`);
 `?LineRef=` is no longer handled. Keep a scenario to one page or one feature and the one or two
 things people do there; a short spec fails clearly and is cheap to re-record.
 
-Plan to record the API responses (step 3) within the hour, while the buses you clicked are still
-running: a draft that follows a vehicle or a stop's arrivals stops matching QA once they're gone,
-and then needs a new walkthrough.
+The HAR holds the responses the clicks were made against, so a recording made from it (step 3)
+matches the draft however late you convert it. Without a HAR, record (step 3) within the hour,
+while the buses you clicked are still running: a draft that follows a vehicle or a stop's
+arrivals stops matching QA once they're gone, and then needs a new walkthrough.
 
 ### 2. Turn the draft into a spec
 
@@ -96,6 +100,23 @@ test('what the user does', async ({ page, checkpoint }) => {
   affect each other.
 
 ### 3. Record the API responses
+
+With a HAR from step 1, convert it:
+
+```sh
+node scripts/e2e-har-to-recording.mjs e2e/drafts/<name>.har <name>
+```
+
+It writes `e2e/recordings/<name>.json` (`--force` to overwrite one) and prints each request it
+kept. It keeps the first response per request: a walkthrough collects a 30s poll each time it
+lingers, and replay reaches only the first one or two (see [How replay works](#how-replay-works)).
+A spec that `advance`s through polls needs `--keep <n>` or `--all`.
+
+Replaying the spec checks it: step 4's cycle, or `E2E_PORT=<port> npm run test:e2e --
+e2e/<name>.spec.ts` once the spec has references (without them, replay stops at the first
+checkpoint). A failure naming `API requests missing from the recording` means the spec makes a
+request the walkthrough didn't, usually a step added or changed by hand. Only then, or when a
+spec's steps change, record from QA:
 
 ```sh
 E2E_PORT=<port> npm run test:e2e:record -- e2e/<name>.spec.ts
@@ -169,9 +190,12 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
      delete the `Converted from` line. (`--checkpoints` writes the suggestions as real calls;
      `--verbose` explains each note.)
    - With `--checkpoints`, leave naming until the references exist: step 4 suggests the names.
-2. **Record** (manual): `npm run test:e2e:record -- e2e/<name>.spec.ts`, only when nothing else
-   replays that spec (see `AGENTS.md`). A wrong step fails here with the focus diagnostic. The
-   person's how-to, for a draft or a recording: "Writing a new test", steps 1 and 3.
+2. **Record.** With `e2e/drafts/<draft>.har`: `node scripts/e2e-har-to-recording.mjs
+   e2e/drafts/<draft>.har <name>`, before step 1, which reads the recording; the cycle (step 3)
+   then replays it. Without one (manual):
+   `npm run test:e2e:record -- e2e/<name>.spec.ts`, only when nothing else replays that spec (see
+   `AGENTS.md`); a wrong step fails here with the focus diagnostic. The person's how-to, for a
+   draft or a recording: "Writing a new test", steps 1 and 3.
 3. **Cycle.** `E2E_NATIVE_PORT=<second port> scripts/e2e-cycle.sh <name>`: recordings diff,
    references regenerated in Docker, 5 Docker repeats, 5 native repeats; one line each, stopping
    at the first failure. Resume with `--from regenerate|repeat|native`.
@@ -226,10 +250,13 @@ would need `src/`, `playwright.config.ts`, a looser match or a higher tolerance.
 - **Matching:** method, path and query string. `sessionId` and `key` are ignored, as is the
   host, so a QA recording replays against the dev-pointed test build.
 - **Order:** the nth request for a URL gets the nth recorded response; after the last one,
-  the last one repeats. That's how polling replays.
+  the last one repeats. That's how polling replays. Without `advance`, a spec makes each request
+  once or twice (a card that remounts asks again), so a HAR conversion keeps only the first
+  response unless told otherwise.
 - **Strict:** a request with no recorded match fails the test and names the request. Fix it
   by re-recording; never by loosening the match.
-- **Time:** the browser clock starts at the recording's `recordedAt` and runs in real time, so
+- **Time:** the browser clock starts at the recording's `recordedAt` (when `test:e2e:record`
+  started, or a HAR's first API request) and runs in real time, so
   the app's own short timers (collapsible toggles, retries, debounces) work without help;
   `advance(ms)` jumps it forward. A run's speed must not decide what a checkpoint sees, so
   `checkpoint` first waits for collapsible toggles to finish (see

@@ -213,6 +213,18 @@ test('convertDraft replaces a Loading... click before the first Tab with the pag
   assert.ok(notes.some((n) => /replaced: draft clicked getByRole\('heading', \{ name: 'Loading\.\.\.' \}\)/.test(n.text)));
 });
 
+test('convertDraft drops the routeFromHAR line codegen adds with --save-har', async () => {
+  const { convertDraft } = await convert();
+  const draft = DRAFT.replace(
+    'async ({ page }) => {\n',
+    "async ({ page }) => {\n  await page.routeFromHAR('e2e/drafts/demo.har', {\n    url: '**/api/**'\n  });\n",
+  );
+  assert.match(draft, /routeFromHAR/);
+  const { spec } = convertDraft(draft, { name: 'demo', recording: 'location' });
+  assert.doesNotMatch(spec, /routeFromHAR|demo\.har/);
+  assert.strictEqual(spec, convertDraft(DRAFT, { name: 'demo', recording: 'location' }).spec);
+});
+
 test('splitChain keeps unbalanced brackets inside names', async () => {
   const { splitChain } = await convert();
   const parts = splitChain("page.getByRole('button', { name: 'Show nearby (currently' }).first().press('Tab')");

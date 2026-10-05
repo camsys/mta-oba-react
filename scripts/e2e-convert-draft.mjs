@@ -299,6 +299,8 @@ export function convertDraft(source, { name, recording = name, draft = 'the draf
   for (const st of statements(source)) {
     const t = st.text;
     if (/^import\b/.test(t) || /^test\(/.test(t) || /^\}\);?$/.test(t) || t.startsWith('//')) continue;
+    // Codegen adds this with --save-har; the HAR becomes a recording (scripts/e2e-har-to-recording.mjs).
+    if (/^await (page|context)\.routeFromHAR\(/.test(t)) continue;
     let m = /^await page\.goto\((['"`])(.*)\1\);$/.exec(t);
     if (m) {
       // Relative, without codegen's uuid; the query is otherwise kept as written.
