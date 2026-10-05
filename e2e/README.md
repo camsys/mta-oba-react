@@ -52,6 +52,10 @@ The app reads `?search=` (route, stop code, intersection, `lat,lon`, or `View Fa
 `?LineRef=` is no longer handled. Keep a scenario to one page or one feature and the one or two
 things people do there; a short spec fails clearly and is cheap to re-record.
 
+Plan to record the API responses (step 3) within the hour, while the buses you clicked are still
+running: a draft that follows a vehicle or a stop's arrivals stops matching QA once they're gone,
+and then needs a new walkthrough.
+
 ### 2. Turn the draft into a spec
 
 `node scripts/e2e-convert-draft.mjs e2e/drafts/<draft>.spec.ts <name>` does the mechanical part
@@ -94,31 +98,48 @@ test('what the user does', async ({ page, checkpoint }) => {
 ### 3. Record the API responses
 
 ```sh
-npm run test:e2e:record -- e2e/<name>.spec.ts
+E2E_PORT=<port> npm run test:e2e:record -- e2e/<name>.spec.ts
+git diff --stat -- e2e/recordings/
 ```
 
-This builds against `app.qa.obanyc.com`, runs the spec against it, and writes
-`e2e/recordings/<name>.json` when the test passes. Checkpoints are skipped while recording.
-Look at the file's keys to check the calls you expect are there. Re-record whenever a spec's
-steps change or the API's responses change shape.
+This builds against `app.qa.obanyc.com` (you need to reach QA), runs the spec against it, and
+writes `e2e/recordings/<name>.json` when the test passes. Checkpoints are skipped while
+recording. Look at the file's keys to check the calls you expect are there. Re-record whenever a
+spec's steps change or the API's responses change shape.
+
+- Record only while nothing else replays that spec, and on your own port (see `AGENTS.md`).
+- The diff should list only this spec's recording. Then regenerate its references (step 4, or
+  `scripts/e2e-cycle.sh <name>`), or restore the recording with `git checkout -- e2e/recordings/`.
+- A focus check that fails while recording usually means the live data has moved on since the
+  draft (a bus gone, a different count): record a new draft rather than editing the steps.
 
 ### 4. Generate and check snapshots
 
 Follow [Setting up snapshots for a spec](#setting-up-snapshots-for-a-spec) below, then commit
 the spec, its recording and its snapshots together.
 
+## Handing a draft to an agent
+
+The `e2e-convert` agent (`.claude/agents/e2e-convert.md`) converts a draft by following the next
+section: steps 1 and 3-6; recording and committing stay with you. It has only Bash, Read and
+Edit, no MCP tools or skills, so it starts at about 7k tokens where a general-purpose agent starts
+at about 31k; a whole location-v2 conversion took about 26k. Tell it the draft, the spec name,
+the recording (if there is one) and two free ports (see [Running several at once](#running-several-at-once)):
+
+- **In a Claude Code session:** "Use the e2e-convert agent: convert location-v2 to location-dry,
+  recording location, ports 8181/8183."
+- **From a terminal**, as a session you can watch; it asks before commands you haven't allowed:
+  ```sh
+  claude --agent e2e-convert --strict-mcp-config --disable-slash-commands \
+    "convert location-v2 to location-dry, recording location, ports 8181/8183"
+  ```
+  The two flags leave out MCP tools and skills, which a top-level session otherwise loads.
+
 ## Converting a draft (agents)
 
 The whole conversion as commands. Each tool prints a few lines; read those, not the logs or
 every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
 [Running several at once](#running-several-at-once)).
-
-To hand a draft to an agent instead of converting it yourself:
-`E2E_PORT=<port> E2E_NATIVE_PORT=<port> scripts/e2e-convert-agent.sh <draft> <name> [--recording <name>]`.
-It opens a Claude Code session with the `e2e-convert` agent (`.claude/agents/`) and the guide as
-its first message; the agent runs steps 1 and 3-6, and asks before any command outside the
-guide's tools. `--headless` runs it unattended instead (denying those commands) and prints the
-agent's report and token use. Record and commit stay with you.
 
 1. **Convert.** `node scripts/e2e-convert-draft.mjs e2e/drafts/<draft>.spec.ts <name>` writes
    `e2e/<name>.spec.ts` and prints `L<line>: <kind>: ...` for each line to check:
@@ -149,7 +170,8 @@ agent's report and token use. Record and commit stay with you.
      `--verbose` explains each note.)
    - With `--checkpoints`, leave naming until the references exist: step 4 suggests the names.
 2. **Record** (manual): `npm run test:e2e:record -- e2e/<name>.spec.ts`, only when nothing else
-   replays that spec (see `AGENTS.md`). A wrong step fails here with the focus diagnostic.
+   replays that spec (see `AGENTS.md`). A wrong step fails here with the focus diagnostic. The
+   person's how-to, for a draft or a recording: "Writing a new test", steps 1 and 3.
 3. **Cycle.** `E2E_NATIVE_PORT=<second port> scripts/e2e-cycle.sh <name>`: recordings diff,
    references regenerated in Docker, 5 Docker repeats, 5 native repeats; one line each, stopping
    at the first failure. Resume with `--from regenerate|repeat|native`.
