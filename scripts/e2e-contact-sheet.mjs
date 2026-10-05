@@ -7,11 +7,12 @@
 //
 // --since <rev>  outline what changed against <rev> (e.g. HEAD), with the pixel count per tile
 // --full         the whole page; by default only the sidebar, where checkpoints happen
-// --out <dir>    where to write the sheets (default: a folder under the system temp dir)
+// --out <dir>    where to write the sheets (default: test-results-contact-sheet/, git-ignored;
+//                inside the checkout, so an agent can view them without a permission prompt)
 // Prints the path of each sheet. Changes outside the cropped area are counted in the label.
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { diffPng, gitShow, references, specInfo } from './lib/e2e-refs.mjs';
 
@@ -25,7 +26,7 @@ if (!specArg) {
   process.exit(2);
 }
 const info = specInfo(specArg);
-const outDir = opt('--out') ?? path.join(os.tmpdir(), 'e2e-contact-sheet');
+const outDir = opt('--out') ?? fileURLToPath(new URL('../test-results-contact-sheet/', import.meta.url));
 fs.mkdirSync(outDir, { recursive: true });
 
 // The sidebar is the left 416px of the 1280x720 page. At half size its 16px text is 8px, which

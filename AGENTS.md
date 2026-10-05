@@ -8,7 +8,7 @@ Give the *why* with each rule, so it can be applied to cases it doesn't name.
 - `npm run build`: production build into `dist/` (CI runs this plus `npm audit --audit-level=high`)
 - `npm test`: Node built-in test runner over `test/*.test.js`; no test framework dependency
 - `npm run test:e2e`: Playwright browser tests in `e2e/`, replaying recorded API responses. How to write, record and snapshot a test: `e2e/README.md`
-- Converting a codegen draft into a spec: follow "Converting a draft (agents)" in `e2e/README.md` (`scripts/e2e-*`); it keeps each conversion to short tool summaries.
+- Converting a codegen draft into a spec: follow "Converting a draft (agents)" in `e2e/README.md` (`scripts/e2e-*`); it keeps each conversion to short tool summaries. Print only that section: `sed -n '/^## Converting a draft (agents)/,/^## How replay works/p' e2e/README.md`. To hand a draft to an agent, run `scripts/e2e-convert-agent.sh <draft> <name>` (the `e2e-convert` agent, ~26k tokens a draft) rather than a general-purpose agent (~50-60k).
 
 The README and Dockerfile mention `npm run start` / `build-css`, which no longer exist. Use the scripts in `package.json`.
 

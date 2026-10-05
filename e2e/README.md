@@ -113,10 +113,18 @@ The whole conversion as commands. Each tool prints a few lines; read those, not 
 every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
 [Running several at once](#running-several-at-once)).
 
+To hand a draft to an agent instead of converting it yourself:
+`E2E_PORT=<port> E2E_NATIVE_PORT=<port> scripts/e2e-convert-agent.sh <draft> <name> [--recording <name>]`.
+It opens a Claude Code session with the `e2e-convert` agent (`.claude/agents/`) and the guide as
+its first message; the agent runs steps 1 and 3-6, and asks before any command outside the
+guide's tools. `--headless` runs it unattended instead (denying those commands) and prints the
+agent's report and token use. Record and commit stay with you.
+
 1. **Convert.** `node scripts/e2e-convert-draft.mjs e2e/drafts/<draft>.spec.ts <name>` writes
    `e2e/<name>.spec.ts` and prints `L<line>: <kind>: ...` for each line to check:
    - `same page as e2e/<spec>`: another spec uses the same URL or recording; its const and
-     checkpoint names were reused where the locator or step matches exactly.
+     checkpoint names were reused where the locator or step matches exactly. Don't read that
+     spec whole; `grep -n` it for a note you can't settle from the note alone.
    - `live data`: vehicle IDs are already replaced by a positional helper; check the position
      (a bus's place in the tab order is live data too). Replace times and counts with something
      stable. A `Loading...` heading or container div clicked before the first Tab is already
@@ -131,8 +139,9 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
      one that shows a focused link. `the draft ends on Tab`: fill in the `toBeFocused()` TODO.
    - `wait`: wait for whatever the first Tab needs. `later responses` lists the first element
      from each response other than the page's own; it mounts untabbable (tabIndex -1) if it
-     arrives after its section is opened, so wait for it (`toBeAttached`) before that step
-     (see `location.spec.ts`). The recording has no timings, so not every one will need it.
+     arrives after its section is opened, so wait for it before that step:
+     `await expect(alert).toBeAttached({ timeout: 15_000 });`. The recording has no timings,
+     so not every one will need it.
    - `map click`: prefer a marker or a button to coordinates.
    - Turn each `// TODO checkpoint('...')` into a checkpoint named for what the screen shows
      (`m15-open`, not `m15-enter`), or delete it. Name the test, rename consts if it helps,
@@ -162,7 +171,9 @@ every reference file. Set your own lane first (`export E2E_PORT=<port>`, see
      is right only for focus-only steps; on any other step, find out why.
    - `! mismatch`: a step named `-open`/`-closed`/`-favorited` whose ARIA shows no such change
      (e.g. the toggle already `[expanded]` before). Look at its screenshot; if it does what the
-     name says, the app's ARIA is wrong: report it, don't rename it.
+     name says, the app's ARIA is wrong: report it, don't rename it. Known and already
+     reported: on a location page, nearby route and stop cards start `[expanded]` while
+     collapsed, so their first `-open` is flagged; note it and carry on.
    - `--suggest-names` lists `L<line> <current> -> <suggestion>  (<change>)` for names that
      don't describe their step (from the toggle's name: route, stop code, destination's first
      word, plus `open`/`closed`/`favorited`/`focused`); `--apply` renames them all. Check each:
