@@ -1,0 +1,802 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": /\d+\.\d+,-\d+\.\d+/
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Nearby:" [level=2]
+- button "Show nearby routes (currently hidden)": Routes
+- button "Show nearby stops (currently visible)" [expanded] [pressed]: Stops
+- button /Toggle \d+ 5 AV\/GARFIELD PL open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B63 to PIER 6 BKLYN BRIDGE PARK via 5 AV" [expanded]:
+  - strong: B63
+  - text: ""
+- list:
+  - listitem:
+    - text: 7 minutes, 0.5 miles away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.2 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.5 miles away/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B63
+- paragraph: Southbound B63 stops on 5th Ave from 60th St to 66th St will be closed
+- paragraph:
+  - paragraph: For service, use the stops on 5th Ave/58th St or Senator St.
+  - paragraph:
+    - text: Buses operate via 4th Ave instead.
+    - link "See map":
+      - /url: https://files.mta.info/s3fs-public/2026-09/B63%20NYC%20DOT%205th%20Avenue%20Bridge%20Project%202026.png?VersionId=t9Qm0szftRqA5o7eeBcnMmlZicQeRY8E
+  - paragraph
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: NYC DOT 5th Avenue Bridge Project
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be available/accurate while buses are detoured
+- paragraph: B63 buses may experience delays on 5th Ave between 64th St and 65th St and will wait out any temporary closures
+- paragraph:
+  - paragraph: Please allow additional travel time.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: DOT - Lane Shift/5th Avenue Bridge/65th Street
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B63
+    - text: PIER 6 BKLYN BRIDGE PARK via 5 AV
+- button /Toggle \d+ 5 AV\/UNION ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B63 to BAY RIDGE SHORE RD via 5 AV" [expanded]:
+  - strong: B63
+  - text: ""
+- list:
+  - listitem:
+    - text: 6 minutes, 0.6 miles away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 7 minutes, 0.6 miles away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.1 miles away/
+    - img "vehicle is ~3% full"
+    - text: ~2 passengers
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B63
+- paragraph: Southbound B63 stops on 5th Ave from 60th St to 66th St will be closed
+- paragraph:
+  - paragraph: For service, use the stops on 5th Ave/58th St or Senator St.
+  - paragraph:
+    - text: Buses operate via 4th Ave instead.
+    - link "See map":
+      - /url: https://files.mta.info/s3fs-public/2026-09/B63%20NYC%20DOT%205th%20Avenue%20Bridge%20Project%202026.png?VersionId=t9Qm0szftRqA5o7eeBcnMmlZicQeRY8E
+  - paragraph
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: NYC DOT 5th Avenue Bridge Project
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be available/accurate while buses are detoured
+- paragraph: B63 buses may experience delays on 5th Ave between 64th St and 65th St and will wait out any temporary closures
+- paragraph:
+  - paragraph: Please allow additional travel time.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: DOT - Lane Shift/5th Avenue Bridge/65th Street
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B63
+    - text: BAY RIDGE SHORE RD via 5 AV
+- button /Toggle \d+ 3 AV\/UNION ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B37 to ATLANTIC AV BARCLAYS CENTER via 3 AV" [expanded]:
+  - strong: B37
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 2\.8 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 4\.2 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /5\.7 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B37
+    - text: ATLANTIC AV BARCLAYS CENTER via 3 AV
+- button /Toggle \d+ 7 AV\/GARFIELD PL open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B67 to KENSINGTON CORTELYOU RD via 7 AV" [expanded]:
+  - strong: B67
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.1 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.7 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.8 miles away/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B67
+- paragraph: Williamsburg-bound B67 stops on Flatbush Ave at Bergen St and Pacific St are closed
+- paragraph:
+  - paragraph: For service, use the stops on Flatbush Ave at Saint Marks Ave or Atlantic Av.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: Bus Lane Construction
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be accurate or available while buses are detoured.
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle B69 to KENSINGTON CORTELYOU RD via 7 AV" [expanded]:
+  - strong: B69
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.1 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.3 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /7\.2 miles away \(\+layover, scheduled to depart terminal at 4:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B69
+- paragraph: B69 buses will be detoured between 7th Ave at Park Pl and Vanderbilt Pl at Sterling Pl
+- paragraph:
+  - paragraph:
+    - text: Northbound buses operate via
+    - strong: Park Pl.
+  - paragraph:
+    - text: Southbound buses operate via
+    - strong: Sterling Pl.
+  - paragraph:
+    - text: Here's a
+    - link "map":
+      - /url: https://files.mta.info/s3fs-public/2026-05/B69%20Construction%20-7th%20Ave%20and%20Vanderbilt.png?VersionId=fFlo5m_nOZD9iWx5pwwOTE2CkfN3kgkf
+    - text: of the detoured route.
+  - paragraph
+  - paragraph:
+    - strong: "Northbound missed stops:"
+  - paragraph: Flatbush Ave at Park Pl and 8th Ave
+  - paragraph: Vanderbilt Ave at Plaza St East and Sterling Pl
+  - paragraph
+  - paragraph:
+    - strong: "Southbound missed stops:"
+  - paragraph: Vanderbilt Ave at Plaza St East
+  - paragraph: Flatbush Ave at Plaza St East and Sterling Pl
+  - paragraph: 7th Ave at Flatbush Ave and Sterling Pl (stop closed due to separate ongoing construction)
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: Construction - 7th Ave and Vanderbilt Ave
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be available/accurate while buses are detoured
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B67
+    - text: KENSINGTON CORTELYOU RD via 7 AV
+  - listitem:
+    - strong: B69
+    - text: KENSINGTON CORTELYOU RD via 7 AV
+- button /Toggle \d+ 3 AV\/UNION ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B37 to BAY RIDGE SHORE RD via 3 AV" [expanded]:
+  - strong: B37
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 4\.2 miles away \(\+layover, scheduled to depart terminal at 4:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 5\.6 miles away \(\+layover, scheduled to depart terminal at 4:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B37
+    - text: BAY RIDGE SHORE RD via 3 AV
+- button /Toggle \d+ 7 AV\/GARFIELD PL open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B67 to WLMSBRG WYTHE AV via FLBSH AV via NVY YD" [expanded]:
+  - strong: B67
+  - text: ""
+- list:
+  - listitem:
+    - text: 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.0 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.1 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B67
+- paragraph: Williamsburg-bound B67 stops on Flatbush Ave at Bergen St and Pacific St are closed
+- paragraph:
+  - paragraph: For service, use the stops on Flatbush Ave at Saint Marks Ave or Atlantic Av.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: Bus Lane Construction
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be accurate or available while buses are detoured.
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle B69 to DOWNTOWN BKLYN SANDS ST via VANDERBILT" [expanded]:
+  - strong: B69
+  - text: ""
+- list:
+  - listitem:
+    - text: 3 minutes, 1 stop away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.2 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 4\.1 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B69
+- paragraph: B69 buses will be detoured between 7th Ave at Park Pl and Vanderbilt Pl at Sterling Pl
+- paragraph:
+  - paragraph:
+    - text: Northbound buses operate via
+    - strong: Park Pl.
+  - paragraph:
+    - text: Southbound buses operate via
+    - strong: Sterling Pl.
+  - paragraph:
+    - text: Here's a
+    - link "map":
+      - /url: https://files.mta.info/s3fs-public/2026-05/B69%20Construction%20-7th%20Ave%20and%20Vanderbilt.png?VersionId=fFlo5m_nOZD9iWx5pwwOTE2CkfN3kgkf
+    - text: of the detoured route.
+  - paragraph
+  - paragraph:
+    - strong: "Northbound missed stops:"
+  - paragraph: Flatbush Ave at Park Pl and 8th Ave
+  - paragraph: Vanderbilt Ave at Plaza St East and Sterling Pl
+  - paragraph
+  - paragraph:
+    - strong: "Southbound missed stops:"
+  - paragraph: Vanderbilt Ave at Plaza St East
+  - paragraph: Flatbush Ave at Plaza St East and Sterling Pl
+  - paragraph: 7th Ave at Flatbush Ave and Sterling Pl (stop closed due to separate ongoing construction)
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: Construction - 7th Ave and Vanderbilt Ave
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be available/accurate while buses are detoured
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B67
+    - text: WLMSBRG WYTHE AV via FLBSH AV via NVY YD
+  - listitem:
+    - strong: B69
+    - text: DOWNTOWN BKLYN SANDS ST via VANDERBILT
+- button /Toggle \d+ 4 AV\/4 ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B103 to LIMITED CANARSIE - WILLIAMS AVE via AVENUE H via AVENUE M" [expanded]:
+  - strong: B103
+  - text: ""
+- list:
+  - listitem:
+    - text: /5 minutes, 0\.8 miles away ~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 7 minutes, 0.9 miles away ~6 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.1 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B103
+    - text: LIMITED CANARSIE - WILLIAMS AVE via AVENUE H via AVENUE M
+- button /Toggle \d+ 3 AV\/3 ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B37 to ATLANTIC AV BARCLAYS CENTER via 3 AV" [expanded]:
+  - strong: B37
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 2\.5 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.9 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /5\.5 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle B103 to LIMITED DOWNTOWN BKLYN - CADMAN PLAZA via AVENUE M via AVENUE H" [expanded]:
+  - strong: B103
+  - text: ""
+- list:
+  - listitem:
+    - text: /5 minutes, 0\.7 miles away ~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.8 miles away ~7 passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 4\.9 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B37
+    - text: ATLANTIC AV BARCLAYS CENTER via 3 AV
+  - listitem:
+    - strong: B103
+    - text: LIMITED DOWNTOWN BKLYN - CADMAN PLAZA via AVENUE M via AVENUE H
+- button /Toggle \d+ FLATBUSH AV\/BERGEN ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B41 to BERGEN BEACH VETERANS AV via FLATBUSH" [expanded]:
+  - strong: B41
+  - text: ""
+- list:
+  - listitem:
+    - text: 4 minutes, 1 stop away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.1 miles away/
+    - img "vehicle is ~7% full"
+    - text: ~5 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.8 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle B41 to KINGS PLAZA via FLATBUSH" [expanded]:
+  - strong: B41
+  - text: ""
+- list:
+  - listitem:
+    - text: 6 minutes, 2 stops away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.8 miles away \(at terminal, scheduled to depart at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.9 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle B67 to KENSINGTON CORTELYOU RD via 7 AV" [expanded]:
+  - strong: B67
+  - text: ""
+- list:
+  - listitem:
+    - text: 7 minutes, 2 stops away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.0 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.1 miles away/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B67
+- paragraph: Williamsburg-bound B67 stops on Flatbush Ave at Bergen St and Pacific St are closed
+- paragraph:
+  - paragraph: For service, use the stops on Flatbush Ave at Saint Marks Ave or Atlantic Av.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: Bus Lane Construction
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be accurate or available while buses are detoured.
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B41
+    - text: BERGEN BEACH VETERANS AV via FLATBUSH
+  - listitem:
+    - strong: B41
+    - text: KINGS PLAZA via FLATBUSH
+  - listitem:
+    - strong: B67
+    - text: KENSINGTON CORTELYOU RD via 7 AV
+- button /Toggle \d+ FLATBUSH AV\/SAINT MARKS AV open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle B41 to DOWNTOWN BKLYN CADMAN PLAZA via FLATBUSH" [expanded]:
+  - strong: B41
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 2\.8 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.7 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.0 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle B67 to WLMSBRG WYTHE AV via FLBSH AV via NVY YD" [expanded]:
+  - strong: B67
+  - text: ""
+- list:
+  - listitem:
+    - text: 0.7 miles away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.5 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.7 miles away \(\+layover, scheduled to depart terminal at 3:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for B67
+- paragraph: Williamsburg-bound B67 stops on Flatbush Ave at Bergen St and Pacific St are closed
+- paragraph:
+  - paragraph: For service, use the stops on Flatbush Ave at Saint Marks Ave or Atlantic Av.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: Bus Lane Construction
+  - paragraph
+  - paragraph:
+    - strong: "Note:"
+    - text: Bus arrival information may not be accurate or available while buses are detoured.
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: B41
+    - text: DOWNTOWN BKLYN CADMAN PLAZA via FLATBUSH
+  - listitem:
+    - strong: B67
+    - text: WLMSBRG WYTHE AV via FLBSH AV via NVY YD
+- menu:
+  - listitem:
+    - button "Refresh the data": /Refresh \(updated 3:\d+ PM\)/
+- button "Toggle Google Translate Menu": TRANSLATE
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Website":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions

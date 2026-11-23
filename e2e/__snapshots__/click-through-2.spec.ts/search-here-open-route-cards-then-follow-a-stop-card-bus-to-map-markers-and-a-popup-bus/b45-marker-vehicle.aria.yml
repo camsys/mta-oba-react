@@ -1,0 +1,178 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": B45
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Vehicle:" [level=2]
+- heading "bus and stroller icon B45 Downtown Brooklyn - Crown Heights" [level=3]:
+  - img "bus and stroller icon"
+  - text: ""
+- list:
+  - listitem: "/Vehicle #\\d+ Stroller storage available/"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- heading "Next Stops:" [level=4]
+- list:
+  - listitem:
+    - link "LIVINGSTON ST/NEVINS ST":
+      - /url: "#"
+    - text: 1 minute, < 1 stop away
+  - listitem:
+    - link "ATLANTIC AV/FLATBUSH AV":
+      - /url: "#"
+    - text: 4 minutes, 1 stop away
+  - listitem:
+    - link "ATLANTIC AV/CARLTON AV":
+      - /url: "#"
+    - text: 8 minutes, 0.8 miles away
+  - listitem:
+    - link "ATLANTIC AV/VANDERBILT AV":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.0 miles away/
+  - listitem:
+    - link "WASHINGTON AV/ATLANTIC AV":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.2 miles away/
+  - listitem:
+    - link "WASHINGTON AV/DEAN ST":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.3 miles away/
+  - listitem:
+    - link "WASHINGTON AV/BERGEN ST":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.4 miles away/
+  - listitem:
+    - link "WASHINGTON AV/PROSPECT PL":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.5 miles away/
+  - listitem:
+    - link "WASHINGTON AV/STERLING PL":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.6 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/WASHINGTON AV":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.7 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/CLASSON AV":
+      - /url: "#"
+    - text: /\d+ minutes, 1\.8 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/FRANKLIN AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.0 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/BEDFORD AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.1 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/ROGERS AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.2 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/NOSTRAND AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.3 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/NEW YORK AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.5 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/BROOKLYN AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.7 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/KINGSTON AV":
+      - /url: "#"
+    - text: /\d+ minutes, 2\.8 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/ALBANY AV":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.0 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/TROY AV":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.1 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/SCHENECTADY AV":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.2 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/UTICA AV":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.4 miles away/
+  - listitem:
+    - link "SAINT JOHNS PL/ROCHESTER AV":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.5 miles away/
+  - listitem:
+    - link "BUFFALO AV/SAINT JOHNS PL":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.7 miles away/
+  - listitem:
+    - link "BUFFALO AV/PROSPECT PL":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.9 miles away/
+  - listitem:
+    - link "SAINT MARKS AV/BUFFALO AV":
+      - /url: "#"
+    - text: /\d+ minutes, 3\.9 miles away/
+  - listitem:
+    - link "SAINT MARKS AV/RALPH AV":
+      - /url: "#"
+    - text: /\d+ minutes, 4\.1 miles away/
+  - listitem:
+    - link "RALPH AV/STERLING PL":
+      - /url: "#"
+    - text: 4.2 miles away
+  - listitem:
+    - link "RALPH AV/SAINT JOHNS PL":
+      - /url: "#"
+    - text: /\d+ minutes, 4\.3 miles away/
+- menu:
+  - listitem:
+    - button "Refresh the data": /Refresh \(updated 3:\d+ PM\)/
+- button "Toggle Google Translate Menu": TRANSLATE
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Website":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions
