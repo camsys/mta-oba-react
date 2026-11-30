@@ -2043,19 +2043,27 @@
     border-top: 1px solid $black
 
   // routes that serve a stop but have no buses en-route
+  // same line as between route directions, after the last one
+  .stop-card .route-direction + .inactive-routes
+    border-top: 1px solid $black
+    padding-top: .75rem
+  // the mockup has a lighter line here than everywhere else
+  .stop-card .inactive-routes + .text-note
+    border-top-color: $border-gray
   .stop-card .inactive-routes
     margin-bottom: $content-padding
     .inactive-route-links
       display: grid
       grid-template-columns: repeat(4, minmax(0, 1fr))
       margin: 0
-      padding: 0
+      padding: 0 0 0 $content-padding
       list-style: none
-      font-size: .75rem
+      font-size: .875rem
       li
         margin: 0
       button
-        color: $dark-gray
+        // lightest gray that still passes contrast on white
+        color: #767676
         text-decoration: underline
         text-underline-offset: 2px
         text-align: left
