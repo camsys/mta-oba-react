@@ -60,7 +60,7 @@
     line-height: 1.4
       
   ul
-    &:not(.menu):not(.card-details):not(.route-stops):not(.approaching-buses):not([role="listbox"]):not(.breadcrumb):not(.map-legend):not(.stop-routes)
+    &:not(.menu):not(.card-details):not(.route-stops):not(.approaching-buses):not([role="listbox"]):not(.breadcrumb):not(.map-legend):not(.stop-routes):not(.inactive-route-links)
       list-style: none
       padding: 0
       margin: 1rem 0
@@ -2041,6 +2041,39 @@
     font-size: .875rem
     padding-top: $content-padding
     border-top: 1px solid $black
+
+  // routes that serve a stop but have no buses en-route
+  // same line as between route directions, after the last one
+  .stop-card .route-direction + .inactive-routes
+    border-top: 1px solid $black
+    padding-top: .75rem
+  // the mockup has a lighter line here than everywhere else
+  .stop-card .inactive-routes + .text-note
+    border-top-color: $border-gray
+  .stop-card .inactive-routes
+    margin-bottom: $content-padding
+    .inactive-route-links
+      display: grid
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+      margin: 0
+      padding: 0 0 0 $content-padding
+      list-style: none
+      font-size: .875rem
+      li
+        margin: 0
+      button
+        // lightest gray that still passes contrast on white
+        color: #767676
+        text-decoration: underline
+        text-underline-offset: 2px
+        text-align: left
+        line-height: 1.2
+        // keeps each link at least 24px tall so it's easy to tap on mobile
+        padding: .375rem .5rem .375rem 0
+        &:hover, &:focus-visible
+          color: $black
+          outline: none
+          text-decoration-thickness: 3px
 
   // google translate sub-menu
 
