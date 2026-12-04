@@ -7,9 +7,7 @@ Give the *why* with each rule, so it can be applied to cases it doesn't name.
 - `npm run dev-start`: webpack dev server (http://localhost:8080/?LineRef=B63)
 - `npm run build`: production build into `dist/` (CI runs this plus `npm audit --audit-level=high`)
 - `npm test`: Node built-in test runner over `test/*.test.js`; no test framework dependency.
-  CI runs it on Node 20, which can't load `.ts`, so modules the tests import must be plain JS: use `.mjs`, imported with the extension (webpack doesn't resolve `.mjs` on its own).
-  This will change when CI moves past Node 20 (end of life April 2026). To check, look at `node-version` in `.github/workflows/tag_and_pr_validation.yml` and `FROM node:` in `Dockerfile`; Node 22.18+ runs `.ts` tests without flags.
-  If you change that version, or find it already changed, check in with the user before relying on it, then update this note (`src/js/updateState/favoritesStorage.mjs` could then become `.ts`).
+  CI runs it on Node 24, which strips types from `.ts` with no build step, so tests can import `.ts` modules (with the extension) that avoid `enum`, `namespace` and webpack aliases.
 
 The README and Dockerfile mention `npm run start` / `build-css`, which no longer exist. Use the scripts in `package.json`.
 
