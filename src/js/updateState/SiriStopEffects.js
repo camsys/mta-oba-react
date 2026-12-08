@@ -6,6 +6,7 @@ import {
 import {OBA} from "../oba";
 import log from 'loglevel';
 import {getSearchTermAdditions} from "./keyWordsAndSupportUtils.ts"
+import {withoutRefreshedStops} from "./stopVehicleState.ts"
 
 
 
@@ -93,10 +94,10 @@ function extractData (stopId,siri){
 }
 
 
-function updateVehiclesState(updates,setState){
+function updateVehiclesState(updates,refreshedStopIds,setState){
 
     let stateFunc = (prevState) => {
-        let newState = {...prevState}
+        let newState = withoutRefreshedStops(prevState, refreshedStopIds, stopSortedFutureVehicleDataIdentifier)
         newState.renderCounter = prevState.renderCounter + 1
         Object.entries(updates).forEach(([key, val]) => {newState[key]=val})
         return newState
@@ -112,11 +113,9 @@ const fetchAndProcessStopMonitoring = async ([stopId,targetAddress]) =>{
             log.info("reading serviceAlert & vehicle for stop from " + targetAddress)
             let processedData = extractData(stopId,siri)
             let update = processedData[1]
-            if(update){
-                log.info("should update stop serviceAlert & vehicle state?",update)
-                return processedData[0]
-            }
-            return null
+            log.info("should update stop serviceAlert & vehicle state?",update)
+            // return it even with no vehicles, so the stop card can tell the call came back empty vs hasn't come back yet
+            return processedData[0]
         })
         .catch((error) => {
             log.error(error);
@@ -149,6 +148,8 @@ const siriGetAndSetVehiclesForStopMonitoring = (targetAddresses,vehicleState, se
 
 const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProcessFunction) =>
 {
+    // stops whose call came back, so their old vehicles can be cleared; failed calls keep theirs
+    let refreshedStopIds = []
     let getData = async () => {
         log.info("siri stop seeks promises from ", targetAddresses)
         let returnedPromises = await Promise.all(targetAddresses.map(adr => dataProcessFunction(adr)))
@@ -156,6 +157,7 @@ const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProce
         let dataObjsList = returnedPromises.filter(
             (result) => result !== null && typeof result !== "undefined" && result!==undefined)
         log.info("siri stop promises filtered",dataObjsList)
+        refreshedStopIds = dataObjsList.map(([stopId]) => stopId)
         dataObjsList = dataObjsList.map(
                 ([stopId, vehicleDataList, serviceAlertDataList, stopsToVehicles,stopsToExtendedVehiclesMap, lastCallTime]) => {
                  log.info("siri stop data found: ", vehicleDataList, serviceAlertDataList, stopsToVehicles,stopsToExtendedVehiclesMap)
@@ -196,7 +198,7 @@ const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProce
     }
     getData().then((processedData) => {
         log.info("siri stop data processedData", processedData)
-        processedData != null ? updateVehiclesState(processedData, setState) : null
+        processedData != null ? updateVehiclesState(processedData, refreshedStopIds, setState) : null
         log.info("siri stop  data state", vehicleState)
     }).catch((x) => log.info("siri stop call issue!", x))
 }
