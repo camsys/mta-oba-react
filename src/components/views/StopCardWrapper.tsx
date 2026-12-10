@@ -211,9 +211,10 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
                     let shortName = item.routeId.split("_")[1]
                     return <li key={item.key}>
                         <button onClick={() => search(item.routeId)} tabIndex={collapsed?-1:0}
-                                aria-label={"view route " + shortName + (item.destination ? " to " + item.destination : "")}>
-                            {item.alert?<ServiceAlertSvg/>:null}
+                                aria-label={"view route " + shortName + (item.destination ? " to " + item.destination : "")
+                                    + (item.alert ? ", has service alert" : "")}>
                             {item.destination ? <span><strong>{shortName}</strong> {item.destination}</span> : shortName}
+                            {item.alert?<ServiceAlertSvg/>:null}
                         </button>
                     </li>})}
             </ul>
