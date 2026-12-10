@@ -176,7 +176,6 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
 }
 
 
-// one link in an inactive-routes list; destination is null when the item is a whole route
 type InactiveRouteItem = {key:string, routeId:string, destination:string|null, alert:boolean}
 
 const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:boolean}) : JSX.Element=>{
@@ -195,12 +194,10 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
     // same check as the alert icon on RouteDirection
     let hasServiceAlert = (dir:RouteMatchDirectionInterface) => getServiceAlert({
         abbreviatedRouteId: dir.routeId.split("_")[1], routeAgencyAndId: dir.routeId, routeAndDirection: dir.routeId + "_" + dir.directionId})!==null
-    // no buses en-route: each scheduled direction with no buses approaching, with its destination
     let noBusesItems = stopMatch.routeMatches.flatMap(route => route.directions
         .filter((dir:RouteMatchDirectionInterface) => isScheduled(dir) && hasNoBuses(dir))
         .map((dir:RouteMatchDirectionInterface) => ({key: dir.routeId + "_" + dir.directionId, routeId: dir.routeId,
             destination: dir.destination, alert: hasServiceAlert(dir)})))
-    // no scheduled service: one item per route that serves this stop, with no direction scheduled or approaching
     let notScheduledItems = stopMatch.routeMatches.filter(route =>
         route.directions.some((dir:RouteMatchDirectionInterface) => dir.routeDirectionComponentData?.hasUpcomingService != null)
         && !route.directions.some(isScheduled) && route.directions.every(hasNoBuses)
