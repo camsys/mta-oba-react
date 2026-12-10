@@ -176,9 +176,13 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
 }
 
 
+// one link in an inactive-routes list; destination is null when the item is a whole route
+type InactiveRouteItem = {key:string, routeId:string, destination:string|null, alert:boolean}
+
 const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:boolean}) : JSX.Element=>{
     const {vehiclesApproachingStopsState} = useContext(VehiclesApproachingStopsContext)
     const {search} = useNavigation()
+    let {getServiceAlert} = useServiceAlert()
     log.info("generating StopCard InactiveRouteList",stopMatch)
     // until this stop's real-time data arrives, every route would look inactive
     if(vehiclesApproachingStopsState[stopMatch.id + updatedTimeIdentifier] === undefined){
@@ -186,26 +190,43 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
     }
     let stopId = stopMatch.id.split("_")[1]
     // hasUpcomingService is null for directions that don't serve this stop (see SearchResultFactoryV2Impl in onebusaway-nyc)
-    let inactiveRouteIds = stopMatch.routeMatches.filter(route =>
+    let hasNoBuses = (dir:RouteMatchDirectionInterface) => getVehiclesEnRouteToStop(vehiclesApproachingStopsState, dir, stopId) === null
+    let isScheduled = (dir:RouteMatchDirectionInterface) => dir.routeDirectionComponentData?.hasUpcomingService === true
+    // same check as the alert icon on RouteDirection
+    let hasServiceAlert = (dir:RouteMatchDirectionInterface) => getServiceAlert({
+        abbreviatedRouteId: dir.routeId.split("_")[1], routeAgencyAndId: dir.routeId, routeAndDirection: dir.routeId + "_" + dir.directionId})!==null
+    // no buses en-route: each scheduled direction with no buses approaching, with its destination
+    let noBusesItems = stopMatch.routeMatches.flatMap(route => route.directions
+        .filter((dir:RouteMatchDirectionInterface) => isScheduled(dir) && hasNoBuses(dir))
+        .map((dir:RouteMatchDirectionInterface) => ({key: dir.routeId + "_" + dir.directionId, routeId: dir.routeId,
+            destination: dir.destination, alert: hasServiceAlert(dir)})))
+    // no scheduled service: one item per route that serves this stop, with no direction scheduled or approaching
+    let notScheduledItems = stopMatch.routeMatches.filter(route =>
         route.directions.some((dir:RouteMatchDirectionInterface) => dir.routeDirectionComponentData?.hasUpcomingService != null)
-        && route.directions.every((dir:RouteMatchDirectionInterface) => getVehiclesEnRouteToStop(vehiclesApproachingStopsState, dir, stopId) === null)
-    ).map(route => route.directions[0].routeId)
-    if(inactiveRouteIds.length === 0){
-        return null
-    }
-    return (
+        && !route.directions.some(isScheduled) && route.directions.every(hasNoBuses)
+    ).map(route => ({key: route.directions[0].routeId,
+        routeId: route.directions[0].routeId, destination: null, alert: route.directions.some(hasServiceAlert)}))
+    const routeList = (heading:string, items:InactiveRouteItem[], className:string) => items.length === 0 ? null : (
         <div className="inactive-routes">
-            <h4 className="mb-1">No Service at this time for:</h4>
-            <ul className="inactive-route-links">
-                {inactiveRouteIds.map(routeId =>
-                    <li key={routeId}>
-                        <button onClick={() => search(routeId)} tabIndex={collapsed?-1:0}
-                                aria-label={"view route " + routeId.split("_")[1]}>
-                            {routeId.split("_")[1]}
+            <h4 className="mb-1">{heading}</h4>
+            <ul className={"inactive-route-links " + className}>
+                {items.map(item => {
+                    let shortName = item.routeId.split("_")[1]
+                    return <li key={item.key}>
+                        <button onClick={() => search(item.routeId)} tabIndex={collapsed?-1:0}
+                                aria-label={"view route " + shortName + (item.destination ? " to " + item.destination : "")}>
+                            {item.alert?<ServiceAlertSvg/>:null}
+                            {item.destination ? <span><strong>{shortName}</strong> {item.destination}</span> : shortName}
                         </button>
-                    </li>)}
+                    </li>})}
             </ul>
         </div>
+    )
+    return (
+        <React.Fragment>
+            {routeList("No buses en-route to this stop for:", noBusesItems, "with-destination")}
+            {routeList("No scheduled service at this time for:", notScheduledItems, "")}
+        </React.Fragment>
     )
 }
 

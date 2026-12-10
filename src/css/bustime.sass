@@ -2059,6 +2059,9 @@
       padding: 0 0 0 $content-padding
       list-style: none
       font-size: .875rem
+      // route + destination is too long for the 4-across grid
+      &.with-destination
+        grid-template-columns: minmax(0, 1fr)
       li
         margin: 0
       button
@@ -2070,6 +2073,12 @@
         line-height: 1.2
         // keeps each link at least 24px tall so it's easy to tap on mobile
         padding: .375rem .5rem .375rem 0
+        display: inline-flex
+        align-items: center
+        gap: .25rem
+        .svc-alert-icon svg
+          width: .875rem
+          height: .875rem
         &:hover, &:focus-visible
           color: $black
           outline: none
