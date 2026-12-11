@@ -188,9 +188,8 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
         return null
     }
     let stopId = stopMatch.id.split("_")[1]
-    // hasUpcomingService is null for directions that don't serve this stop (see SearchResultFactoryV2Impl in onebusaway-nyc)
+    // upcoming service is null for directions that don't serve this stop: search sets null and stop-for-id leaves them out (see SearchResultFactoryV2Impl in onebusaway-nyc)
     let hasNoBuses = (dir:RouteMatchDirectionInterface) => getVehiclesEnRouteToStop(vehiclesApproachingStopsState, dir, stopId) === null
-    // prefer the value from the latest real-time call: the search's is from when the card opened
     let refreshedService:Map<string,boolean>|undefined = vehiclesApproachingStopsState[stopMatch.id + upcomingServiceIdentifier]
     let upcomingService = (dir:RouteMatchDirectionInterface) => refreshedService?.get(dir.routeId + "_" + dir.directionId)
         ?? dir.routeDirectionComponentData?.hasUpcomingService

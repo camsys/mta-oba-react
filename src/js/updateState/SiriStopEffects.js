@@ -17,7 +17,6 @@ function extractData (stopId,siri){
     let update= false;
     log.info("extractData for siri stop ",stopId,siri)
     let keyword = "serviceAlert & vehicle"
-    // the search response's scheduled flags are never refetched, so keep this call's per direction
     let upcomingService = new Map()
     siri?.stop?.routesAvailable?.forEach(route => route.directions?.forEach(dir => {
         if(typeof dir.hasUpcomingScheduledService === "boolean"){
