@@ -6,7 +6,6 @@ import {
 import {OBA} from "../oba";
 import log from 'loglevel';
 import {getSearchTermAdditions} from "./keyWordsAndSupportUtils.ts"
-import {withoutRefreshedStops} from "./stopVehicleState.ts"
 
 
 
@@ -97,7 +96,11 @@ function extractData (stopId,siri){
 function updateVehiclesState(updates,refreshedStopIds,setState){
 
     let stateFunc = (prevState) => {
-        let newState = withoutRefreshedStops(prevState, refreshedStopIds, stopSortedFutureVehicleDataIdentifier)
+        let newState = {...prevState}
+        // a refresh only has routes with a bus approaching now, so drop the refreshed stops' old vehicles
+        // or a route's last bus stays after it passes; stops whose call failed keep theirs
+        Object.keys(newState).filter(key => key.endsWith(stopSortedFutureVehicleDataIdentifier)).forEach(key =>
+            newState[key] = new Map([...newState[key]].filter(([stopId]) => !refreshedStopIds.includes(stopId))))
         newState.renderCounter = prevState.renderCounter + 1
         Object.entries(updates).forEach(([key, val]) => {newState[key]=val})
         return newState
