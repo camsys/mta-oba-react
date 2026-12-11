@@ -22,18 +22,22 @@ import { RouteCardHeader, RouteCardHeaderMany } from "./CardHeaderComponents";
 import { UnderlineOnFocusElement } from "../shared/common";
 
 export function RouteStopComponent
-({stopDatum, routeId, index}:{stopDatum:StopInterface,routeId:string,index:string}):JSX.Element{
+({stopDatum, routeId, directionId, index}:{stopDatum:StopInterface,routeId:string,directionId:string,index:string}):JSX.Element{
 
     const { highlightId } = useHighlight();
     const {vehicleState} = useContext(VehicleStateContext)
     const { search } = useNavigation();
     routeId=routeId.split("_")[1]
 
+    // Vehicles are keyed by next stop only. On routes where one stop serves both
+    // directions (e.g. QM5), keep just the vehicles travelling in this direction,
+    // or the same bus shows up in both direction lists (NYCUI-609).
     let vehicleChildComponents = vehicleState[routeId+stopSortedDataIdentifier]
     let hasVehicleChildren = vehicleChildComponents!==null && typeof vehicleChildComponents!=="undefined"
     if(hasVehicleChildren){
-        hasVehicleChildren = vehicleChildComponents.has(stopDatum.id)
-        vehicleChildComponents = vehicleChildComponents.get(stopDatum.id)
+        vehicleChildComponents = (vehicleChildComponents.get(stopDatum.id) ?? [])
+            .filter((vehicleDatum) => vehicleDatum.direction === directionId)
+        hasVehicleChildren = vehicleChildComponents.length > 0
     }
 
     let uniqueId = stopDatum.name + "_" + stopDatum.id + "_"+index
@@ -86,7 +90,7 @@ export const RouteDirection = ({datum,color,collapsed}: { datum: RouteDirectionI
                     {
                         datum.routeStopComponentsData.map(
                             (stopDatum,index) =>{
-                                return <RouteStopComponent stopDatum={stopDatum} routeId = {datum.routeId} key = {index}/>})
+                                return <RouteStopComponent stopDatum={stopDatum} routeId = {datum.routeId} directionId = {datum.directionId} key = {index}/>})
                     }
                 </ul>
             </div>

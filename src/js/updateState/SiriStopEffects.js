@@ -170,6 +170,7 @@ const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProce
                 // before backend support for timing
                 // todo: pls fix w/ proper backend support
                 let dataObj = {}
+                dataObj[stopId + updatedTimeIdentifier] = lastCallTime
                 if(stopsToExtendedVehiclesMap.get(stopId) !== null &&  stopsToExtendedVehiclesMap.get(stopId) !== undefined){
                     log.info("siri stop data found: ", stopsToExtendedVehiclesMap.get(stopId))
                     Object.entries(stopsToExtendedVehiclesMap.get(stopId)).forEach(
