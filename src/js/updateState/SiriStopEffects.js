@@ -97,8 +97,6 @@ function updateVehiclesState(updates,refreshedStopIds,setState){
 
     let stateFunc = (prevState) => {
         let newState = {...prevState}
-        // a refresh only has routes with a bus approaching now, so drop the refreshed stops' old vehicles
-        // or a route's last bus stays after it passes; stops whose call failed keep theirs
         Object.keys(newState).filter(key => key.endsWith(stopSortedFutureVehicleDataIdentifier)).forEach(key =>
             newState[key] = new Map([...newState[key]].filter(([stopId]) => !refreshedStopIds.includes(stopId))))
         newState.renderCounter = prevState.renderCounter + 1
@@ -111,7 +109,10 @@ function updateVehiclesState(updates,refreshedStopIds,setState){
 const fetchAndProcessStopMonitoring = async ([stopId,targetAddress]) =>{
     log.info("searching for siri stop at: ",targetAddress)
     return fetch(targetAddress)
-        .then((response) => response.json())
+        .then((response) => {
+            if (!response.ok) throw new Error("siri stop call failed with HTTP " + response.status)
+            return response.json()
+        })
         .then((siri) => {
             log.info("reading serviceAlert & vehicle for stop from " + targetAddress)
             let processedData = extractData(stopId,siri)
