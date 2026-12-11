@@ -1,7 +1,7 @@
 import React from "react";
 import {createServiceAlertInterface, createVehicleRtInterface} from "./DataModels";
 import {
-    updatedTimeIdentifier,stopSortedFutureVehicleDataIdentifier
+    updatedTimeIdentifier,stopSortedFutureVehicleDataIdentifier,upcomingServiceIdentifier
 } from "../../components/util/VehicleStateComponent";
 import {OBA} from "../oba";
 import log from 'loglevel';
@@ -17,6 +17,13 @@ function extractData (stopId,siri){
     let update= false;
     log.info("extractData for siri stop ",stopId,siri)
     let keyword = "serviceAlert & vehicle"
+    // the search response's scheduled flags are never refetched, so keep this call's per direction
+    let upcomingService = new Map()
+    siri?.stop?.routesAvailable?.forEach(route => route.directions?.forEach(dir => {
+        if(typeof dir.hasUpcomingScheduledService === "boolean"){
+            upcomingService.set(route.id.replace("+","-SBS") + "_" + dir.directionId, dir.hasUpcomingScheduledService)
+        }
+    }))
     siri = siri?.siri
     let lastCallTime = siri?.Siri?.ServiceDelivery?.ResponseTimestamp
     log.info("siri stop lastCallTime",lastCallTime)
@@ -89,7 +96,7 @@ function extractData (stopId,siri){
         log.info('no '+keyword+' recieved. not processing '+keyword)
     }
     log.info("maps made via siri stop : ",[vehicleDataMap,serviceAlertDataMap,stopsToVehiclesMap,stopsToExtendedVehiclesMap])
-    return [[stopId,vehicleDataMap,serviceAlertDataMap,stopsToVehiclesMap,stopsToExtendedVehiclesMap,lastCallTime],update]
+    return [[stopId,vehicleDataMap,serviceAlertDataMap,stopsToVehiclesMap,stopsToExtendedVehiclesMap,lastCallTime,upcomingService],update]
 }
 
 
@@ -155,7 +162,7 @@ const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProce
             (result) => result !== null && typeof result !== "undefined" && result!==undefined)
         log.info("siri stop promises filtered",dataObjsList)
         dataObjsList = dataObjsList.map(
-                ([stopId, vehicleDataList, serviceAlertDataList, stopsToVehicles,stopsToExtendedVehiclesMap, lastCallTime]) => {
+                ([stopId, vehicleDataList, serviceAlertDataList, stopsToVehicles,stopsToExtendedVehiclesMap, lastCallTime, upcomingService]) => {
                  log.info("siri stop data found: ", vehicleDataList, serviceAlertDataList, stopsToVehicles,stopsToExtendedVehiclesMap)
                 // turn them into a list by route
                 // then get them into <state route&keyword-> <map stopIden -> vehicles>>
@@ -164,6 +171,7 @@ const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProce
                 // todo: pls fix w/ proper backend support
                 let dataObj = {}
                 dataObj[stopId + updatedTimeIdentifier] = lastCallTime
+                dataObj[stopId + upcomingServiceIdentifier] = upcomingService
                 if(stopsToExtendedVehiclesMap.get(stopId) !== null &&  stopsToExtendedVehiclesMap.get(stopId) !== undefined){
                     log.info("siri stop data found: ", stopsToExtendedVehiclesMap.get(stopId))
                     Object.entries(stopsToExtendedVehiclesMap.get(stopId)).forEach(
