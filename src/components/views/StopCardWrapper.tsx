@@ -198,11 +198,13 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
         .filter((dir:RouteMatchDirectionInterface) => isScheduled(dir) && hasNoBuses(dir))
         .map((dir:RouteMatchDirectionInterface) => ({key: dir.routeId + "_" + dir.directionId, routeId: dir.routeId,
             destination: dir.destination, alert: hasServiceAlert(dir)})))
-    let notScheduledItems = stopMatch.routeMatches.filter(route =>
-        route.directions.some((dir:RouteMatchDirectionInterface) => dir.routeDirectionComponentData?.hasUpcomingService != null)
-        && !route.directions.some(isScheduled) && route.directions.every(hasNoBuses)
-    ).map(route => ({key: route.directions[0].routeId,
-        routeId: route.directions[0].routeId, destination: null, alert: route.directions.some(hasServiceAlert)}))
+    // a route is listed once if any direction is unscheduled, even if its other direction is in the list above
+    let notScheduledItems = stopMatch.routeMatches.flatMap(route => {
+        let unscheduled = route.directions.filter((dir:RouteMatchDirectionInterface) =>
+            dir.routeDirectionComponentData?.hasUpcomingService === false && hasNoBuses(dir))
+        return unscheduled.length === 0 ? [] : [{key: unscheduled[0].routeId, routeId: unscheduled[0].routeId,
+            destination: null, alert: unscheduled.some(hasServiceAlert)}]
+    })
     const routeList = (heading:string, items:InactiveRouteItem[], className:string) => items.length === 0 ? null : (
         <div className="inactive-routes">
             <h4 className="mb-1">{heading}</h4>
