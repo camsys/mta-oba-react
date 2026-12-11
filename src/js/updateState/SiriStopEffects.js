@@ -151,7 +151,6 @@ const siriGetAndSetVehiclesForStopMonitoring = (targetAddresses,vehicleState, se
 
 const siriGetAndSetVehicles = (targetAddresses,vehicleState, setState, dataProcessFunction) =>
 {
-    // stops whose call came back, so their old vehicles can be cleared; failed calls keep theirs
     let refreshedStopIds = []
     let getData = async () => {
         log.info("siri stop seeks promises from ", targetAddresses)
