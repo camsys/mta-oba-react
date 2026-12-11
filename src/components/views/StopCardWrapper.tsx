@@ -3,7 +3,7 @@ import busStopIcon from "../../img/icon/bus-stop.svg"
 import {CardStateContext} from "../util/CardStateComponent";
 import {useNavigation} from "../../js/updateState/NavigationEffect";
 import {
-    stopSortedFutureVehicleDataIdentifier, updatedTimeIdentifier,
+    stopSortedFutureVehicleDataIdentifier, updatedTimeIdentifier, upcomingServiceIdentifier,
     VehiclesApproachingStopsContext
 } from "../util/VehicleStateComponent";
 import ServiceAlertContainerComponent, {ServiceAlertSvg, useServiceAlert} from "./ServiceAlertContainerComponent";
@@ -188,9 +188,12 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
         return null
     }
     let stopId = stopMatch.id.split("_")[1]
-    // hasUpcomingService is null for directions that don't serve this stop (see SearchResultFactoryV2Impl in onebusaway-nyc)
+    // upcoming service is null for directions that don't serve this stop: search sets null and stop-for-id leaves them out (see SearchResultFactoryV2Impl in onebusaway-nyc)
     let hasNoBuses = (dir:RouteMatchDirectionInterface) => getVehiclesEnRouteToStop(vehiclesApproachingStopsState, dir, stopId) === null
-    let isScheduled = (dir:RouteMatchDirectionInterface) => dir.routeDirectionComponentData?.hasUpcomingService === true
+    let refreshedService:Map<string,boolean>|undefined = vehiclesApproachingStopsState[stopMatch.id + upcomingServiceIdentifier]
+    let upcomingService = (dir:RouteMatchDirectionInterface) => refreshedService?.get(dir.routeId + "_" + dir.directionId)
+        ?? dir.routeDirectionComponentData?.hasUpcomingService
+    let isScheduled = (dir:RouteMatchDirectionInterface) => upcomingService(dir) === true
     // same check as the alert icon on RouteDirection
     let hasServiceAlert = (dir:RouteMatchDirectionInterface) => getServiceAlert({
         abbreviatedRouteId: dir.routeId.split("_")[1], routeAgencyAndId: dir.routeId, routeAndDirection: dir.routeId + "_" + dir.directionId})!==null
@@ -201,7 +204,7 @@ const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:
     // a route is listed once if any direction is unscheduled, even if its other direction is in the list above
     let notScheduledItems = stopMatch.routeMatches.flatMap(route => {
         let unscheduled = route.directions.filter((dir:RouteMatchDirectionInterface) =>
-            dir.routeDirectionComponentData?.hasUpcomingService === false && hasNoBuses(dir))
+            upcomingService(dir) === false && hasNoBuses(dir))
         return unscheduled.length === 0 ? [] : [{key: unscheduled[0].routeId, routeId: unscheduled[0].routeId,
             destination: null, alert: unscheduled.some(hasServiceAlert)}]
     })
