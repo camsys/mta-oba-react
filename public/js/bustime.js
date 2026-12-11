@@ -105,8 +105,8 @@ document.addEventListener('DOMContentLoaded', function() {
               }
               // else if parent has class 'card', set tabindex of all inner elements whose closest parent .collapsible has class .open to 0, and set tabindex of all inner collapse triggers to 0
               else if (parent.classList.contains('card')) {
-                // allInnerTabbableItems that are a child of .card-menu
-                var allInnerCardMenuItems = collapseContent.querySelectorAll('.card-menu a[tabindex], .card-menu button[tabindex]');
+                // allInnerTabbableItems that are a child of .card-menu, plus the stop card's inactive route lists
+                var allInnerCardMenuItems = collapseContent.querySelectorAll('.card-menu a[tabindex], .card-menu button[tabindex], .inactive-routes button[tabindex]');
 
                 allInnerCardMenuItems.forEach(function(element) {
                   element.setAttribute('tabindex', '0');
