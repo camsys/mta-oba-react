@@ -57,12 +57,12 @@ export function RouteStopComponent
                  onMouseEnter={() => highlightId(stopDatum.datumId)}
                  onMouseLeave={() => highlightId(null)}
             >
-                <a href="#" onClick={(e) => {e.preventDefault();highlightId(null);search(stopDatum.datumId.id)}} tabIndex={0}>{stopDatum.name}</a>
+                <a href="#" onClick={(e) => {e.preventDefault();highlightId(null);search(stopDatum.datumId.id)}} tabIndex={-1}>{stopDatum.name}</a>
                 {
                     hasVehicleChildren ?
                         <ul className="approaching-buses">
                             {vehicleData && vehicleData.map((vehicleDatum: any, idx: number)=>{
-                                return <VehicleComponent vehicleDatum={vehicleDatum} tabbable={0} key = {idx}/>})}
+                                return <VehicleComponent vehicleDatum={vehicleDatum} tabbable={-1} key = {idx}/>})}
                         </ul>
                         :null
                 }
