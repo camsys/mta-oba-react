@@ -1,0 +1,198 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": M79-SBS
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Routes:" [level=2]
+- heading "M79-SBS Yorkville - West Side" [level=3]:
+  - img
+  - text: ""
+- list:
+  - listitem: Select Bus Service via 79th St Crosstown
+- button "Toggle M79-SBS to SELECT BUS W SIDE RIVERSIDE DR CROSSTOWN Open / Closed":
+  - text: ""
+  - strong: SELECT BUS W SIDE RIVERSIDE DR CROSSTOWN
+- list:
+  - listitem:
+    - link /E \d+ ST\/EAST END AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/YORK AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/1 AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/2 AV/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: 0 minutes, approaching
+        - img /vehicle is ~\d+% full/
+        - text: /~\d+ passengers/
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/3 AV/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: 0 minutes, at stop
+        - img /vehicle is ~\d+% full/
+        - text: /~\d+ passengers/
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/LEXINGTON AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/MADISON AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/5 AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST TRANSVERSE\/CENTRAL PARK/:
+      - /url: "#"
+  - listitem:
+    - link /W \d+ ST\/CENTRAL PARK WEST/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: 0 minutes, approaching
+        - img /vehicle is ~\d+% full/
+        - text: /~\d+ passengers/
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /COLUMBUS AV\/W \d+ ST/:
+      - /url: "#"
+  - listitem:
+    - link /W \d+ ST\/AMSTERDAM AV/:
+      - /url: "#"
+  - listitem:
+    - link /W \d+ ST\/BROADWAY/:
+      - /url: "#"
+  - listitem:
+    - link /W \d+ ST\/RIVERSIDE DR/:
+      - /url: "#"
+- button "Toggle M79-SBS to SELECT BUS YRKVLLE EAST END AV CROSSTOWN Open / Closed":
+  - text: ""
+  - strong: SELECT BUS YRKVLLE EAST END AV CROSSTOWN
+- list:
+  - listitem:
+    - link /W \d+ ST\/RIVERSIDE DR/:
+      - /url: "#"
+  - listitem:
+    - link /W \d+ ST\/BROADWAY/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: /3 minutes, < 1 stop away \(at terminal, scheduled to depart at 6:\d+ PM\)/
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /AMSTERDAM AV\/W \d+ ST/:
+      - /url: "#"
+  - listitem:
+    - link /W \d+ ST\/COLUMBUS AV/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: 2 minutes, < 1 stop away
+        - img /vehicle is ~\d+% full/
+        - text: /~\d+ passengers/
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /E \d+ ST TRANSVERSE\/CENTRAL PARK/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: 0 minutes, approaching
+        - img /vehicle is ~\d+% full/
+        - text: ~9 passengers
+        - link /\d+/:
+          - /url: "#"
+      - listitem:
+        - text: 1 minute, < 1 stop away
+        - img /vehicle is ~\d+% full/
+        - text: /~\d+ passengers/
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/5 AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/MADISON AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/LEXINGTON AV/:
+      - /url: "#"
+    - list:
+      - listitem:
+        - text: 1 minute, < 1 stop away
+        - link /\d+/:
+          - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/3 AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/2 AV/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/1 AV/:
+      - /url: "#"
+  - listitem:
+    - link /YORK AV\/E \d+ ST/:
+      - /url: "#"
+  - listitem:
+    - link /E \d+ ST\/EAST END AV/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "Toggle favorites status for this Route":
+      - img "add icon"
+      - text: Add Route to Favorites
+- menu:
+  - listitem:
+    - button "Refresh the data": /Refresh \(updated 6:\d+ PM\)/
+- button "Toggle Google Translate Menu": TRANSLATE
+- heading "MTA Bus Time" [level=2]
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Homepage":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Developers":
+        - /url: /developers
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy

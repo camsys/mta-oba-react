@@ -1,0 +1,777 @@
+{
+  "recordedAt": "2026-12-16T23:38:32.256Z",
+  "source": "app.sandbox.obanyc.com",
+  "responses": {
+    "GET /api/search-v2?newUI=true&q=M79-SBS": [
+      {
+        "status": 200,
+        "contentType": "application/json;charset=UTF-8",
+        "body": {
+          "searchResults": {
+            "empty": false,
+            "firstSuggestion": null,
+            "matches": [
+              {
+                "color": "EE352E",
+                "description": "Select Bus Service via 79th St Crosstown",
+                "directions": [
+                  {
+                    "destination": "SELECT BUS W SIDE RIVERSIDE DR CROSSTOWN",
+                    "directionId": "1",
+                    "hasUpcomingScheduledService": true,
+                    "polylines": [
+                      {
+                        "detourStatus": "canonical",
+                        "line": "u_zwFxbjbMmClIo@pBsAdEi@`BOd@gEzMa@pA{ChJe@zA_BfFSp@kBxFGTM\\u@`Ck@jBWv@sBxGQd@KVa@z@_@l@[b@KNORGJMPS\\Od@GNQv@CZExAGf@CRId@U~AaA~CeAhDOb@Od@Of@KZk@nC]hAYr@U`@QXU^Y`@OLKFUF_@@SAi@Ka@MME_@KQEOAQ?WBKFONKNKVa@bAEJA@Ur@w@fCGRyBpGbBhAZRfCbBOb@}D`M??_@lA]jAeBjFOb@Y~@aAvCgC_BKG_BiAQK_C{AGEuBuAuBuAIG}ByAKI{ByAsErNhC`Bj@TXHlAHL@pCN|CNz@D\\Fx@Zp@h@bAfAzB~BJ["
+                      }
+                    ],
+                    "stops": [
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401880",
+                        "latitude": 40.77074,
+                        "longitude": -73.948716,
+                        "name": "E 79 ST/EAST END AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401881",
+                        "latitude": 40.7717,
+                        "longitude": -73.95095,
+                        "name": "E 79 ST/YORK AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401882",
+                        "latitude": 40.772297,
+                        "longitude": -73.952452,
+                        "name": "E 79 ST/1 AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401883",
+                        "latitude": 40.773579,
+                        "longitude": -73.955411,
+                        "name": "E 79 ST/2 AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401884",
+                        "latitude": 40.77454,
+                        "longitude": -73.957682,
+                        "name": "E 79 ST/3 AV",
+                        "stopDirection": "W"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_404860",
+                        "latitude": 40.775117,
+                        "longitude": -73.959104,
+                        "name": "E 79 ST/LEXINGTON AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401887",
+                        "latitude": 40.77623,
+                        "longitude": -73.961824,
+                        "name": "E 79 ST/MADISON AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_403989",
+                        "latitude": 40.77698,
+                        "longitude": -73.963475,
+                        "name": "E 79 ST/5 AV",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401889",
+                        "latitude": 40.779084,
+                        "longitude": -73.968749,
+                        "name": "E 79 ST TRANSVERSE/CENTRAL PARK",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401890",
+                        "latitude": 40.782268,
+                        "longitude": -73.972066,
+                        "name": "W 81 ST/CENTRAL PARK WEST",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_404838",
+                        "latitude": 40.782804,
+                        "longitude": -73.974976,
+                        "name": "COLUMBUS AV/W 80 ST",
+                        "stopDirection": "SW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_403733",
+                        "latitude": 40.783057,
+                        "longitude": -73.977883,
+                        "name": "W 79 ST/AMSTERDAM AV",
+                        "stopDirection": "W"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401893",
+                        "latitude": 40.784063,
+                        "longitude": -73.980345,
+                        "name": "W 79 ST/BROADWAY",
+                        "stopDirection": "NW"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_903286",
+                        "latitude": 40.784853,
+                        "longitude": -73.982543,
+                        "name": "W 79 ST/RIVERSIDE DR",
+                        "stopDirection": "SE"
+                      }
+                    ]
+                  },
+                  {
+                    "destination": "SELECT BUS YRKVLLE EAST END AV CROSSTOWN",
+                    "directionId": "0",
+                    "hasUpcomingScheduledService": true,
+                    "polylines": [
+                      {
+                        "detourStatus": "canonical",
+                        "line": "ax|wFjtpbM|AeFnAwDJ_@Nc@dBkF\\kAc@YcBkA}B{AjFsPd@sArA}DFSv@gCTs@FM`@cAJWJONOJGVCP?N@PD^JLD`@Lh@JR@^ATGJGNMXa@T_@PYTa@Xs@\\iAj@oCJ[Ng@Ne@j@eBh@gB`A_DT_BHe@BSFg@DyAB[Pw@FONe@R]LQFKNSJOZc@^m@`@{@JW\\eAfByFf@_BZcAt@aCL]FU~BkHL_@fB}FNe@|D{Lb@oAbDkKj@cBLc@bCwHi@_@uA}@GExDwL"
+                      }
+                    ],
+                    "stops": [
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_403522",
+                        "latitude": 40.784786,
+                        "longitude": -73.982315,
+                        "name": "W 79 ST/RIVERSIDE DR",
+                        "stopDirection": "E"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_403523",
+                        "latitude": 40.783867,
+                        "longitude": -73.980284,
+                        "name": "W 79 ST/BROADWAY",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401024",
+                        "latitude": 40.78328,
+                        "longitude": -73.978085,
+                        "name": "AMSTERDAM AV/W 79 ST",
+                        "stopDirection": "NE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401867",
+                        "latitude": 40.78298,
+                        "longitude": -73.974189,
+                        "name": "W 81 ST/COLUMBUS AV",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401869",
+                        "latitude": 40.778765,
+                        "longitude": -73.968554,
+                        "name": "E 79 ST TRANSVERSE/CENTRAL PARK",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401870",
+                        "latitude": 40.776768,
+                        "longitude": -73.963421,
+                        "name": "E 79 ST/5 AV",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_404858",
+                        "latitude": 40.776076,
+                        "longitude": -73.961665,
+                        "name": "E 79 ST/MADISON AV",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_405169",
+                        "latitude": 40.774844,
+                        "longitude": -73.958768,
+                        "name": "E 79 ST/LEXINGTON AV",
+                        "stopDirection": "E"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401874",
+                        "latitude": 40.774286,
+                        "longitude": -73.957524,
+                        "name": "E 79 ST/3 AV",
+                        "stopDirection": "E"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401875",
+                        "latitude": 40.773093,
+                        "longitude": -73.9547,
+                        "name": "E 79 ST/2 AV",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401876",
+                        "latitude": 40.772051,
+                        "longitude": -73.952224,
+                        "name": "E 79 ST/1 AV",
+                        "stopDirection": "SE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401877",
+                        "latitude": 40.77158,
+                        "longitude": -73.950235,
+                        "name": "YORK AV/E 79 ST",
+                        "stopDirection": "NE"
+                      },
+                      {
+                        "detourStatus": "canonical",
+                        "id": "MTA_401878",
+                        "latitude": 40.771092,
+                        "longitude": -73.94777,
+                        "name": "E 80 ST/EAST END AV",
+                        "stopDirection": "SE"
+                      }
+                    ]
+                  }
+                ],
+                "id": "MTA NYCT_M79+",
+                "longName": "Yorkville - West Side",
+                "shortName": "M79-SBS",
+                "type": 3
+              }
+            ],
+            "queryLat": null,
+            "queryLon": null,
+            "resultType": "RouteResultV2",
+            "routeFilter": [],
+            "suggestions": []
+          }
+        }
+      }
+    ],
+    "GET /api/siri/vehicle-monitoring.json?LineRef=M79%2B&newUI=true&OperatorRef=MTA+NYCT": [
+      {
+        "status": 200,
+        "contentType": "application/json;charset=UTF-8",
+        "body": {
+          "Siri": {
+            "ServiceDelivery": {
+              "ResponseTimestamp": "2026-12-16T18:38:32.565-05:00",
+              "VehicleMonitoringDelivery": [
+                {
+                  "VehicleActivity": [
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "1",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-111000_SB79_674"
+                        },
+                        "JourneyPatternRef": "MTA_SB790036",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_401880",
+                        "DestinationName": "SELECT BUS W SIDE RIVERSIDE DR CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.957708,
+                          "Latitude": 40.77446
+                        },
+                        "Bearing": 157.46101,
+                        "ProgressRate": "normalProgress",
+                        "Occupancy": "seatsAvailable",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_54540_SB79-674",
+                        "VehicleRef": "MTA NYCT_7583",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:36:05.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:38:33.565-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:36:05.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:38:33.565-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "at stop",
+                              "DistanceFromCall": 2.35,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 865.13
+                            },
+                            "Capacities": {
+                              "EstimatedPassengerCount": 57,
+                              "EstimatedPassengerCapacity": 80,
+                              "EstimatedPassengerLoadFactor": "fewSeatsAvailable"
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_401884",
+                          "VisitNumber": 1,
+                          "StopPointName": "E 79 ST/3 AV"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:26.000-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "0",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-111000_SB79_664"
+                        },
+                        "JourneyPatternRef": "MTA_SB790035",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_403522",
+                        "DestinationName": "SELECT BUS YRKVLLE EAST END AV CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.968943,
+                          "Latitude": 40.779087
+                        },
+                        "Bearing": 337.35635,
+                        "ProgressRate": "normalProgress",
+                        "Occupancy": "seatsAvailable",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_16320_SB79-652",
+                        "VehicleRef": "MTA NYCT_6118",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:38:39.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:38:33.565-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:38:39.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:38:33.565-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "approaching",
+                              "DistanceFromCall": 45.96,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 1608.26
+                            },
+                            "Capacities": {
+                              "EstimatedPassengerCount": 9,
+                              "EstimatedPassengerCapacity": 80,
+                              "EstimatedPassengerLoadFactor": "manySeatsAvailable"
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_401869",
+                          "VisitNumber": 1,
+                          "StopPointName": "E 79 ST TRANSVERSE/CENTRAL PARK"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:06.633-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "1",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-111500_SB79_673"
+                        },
+                        "JourneyPatternRef": "MTA_SB790036",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_401880",
+                        "DestinationName": "SELECT BUS W SIDE RIVERSIDE DR CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.9549,
+                          "Latitude": 40.773265
+                        },
+                        "Bearing": 157.20941,
+                        "ProgressRate": "normalProgress",
+                        "Occupancy": "seatsAvailable",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_25440_SB79-661",
+                        "VehicleRef": "MTA NYCT_6149",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:39:32.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:38:33.555-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:39:32.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:38:33.555-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "approaching",
+                              "DistanceFromCall": 54.56,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 646.2
+                            },
+                            "Capacities": {
+                              "EstimatedPassengerCount": 18,
+                              "EstimatedPassengerCapacity": 80,
+                              "EstimatedPassengerLoadFactor": "manySeatsAvailable"
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_401883",
+                          "VisitNumber": 1,
+                          "StopPointName": "E 79 ST/2 AV"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:12.000-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "1",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-109500_SB79_668"
+                        },
+                        "JourneyPatternRef": "MTA_SB790036",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_401880",
+                        "DestinationName": "SELECT BUS W SIDE RIVERSIDE DR CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.971436,
+                          "Latitude": 40.781818
+                        },
+                        "Bearing": 123.69007,
+                        "ProgressRate": "normalProgress",
+                        "Occupancy": "standingAvailable",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_53340_SB79-669",
+                        "VehicleRef": "MTA NYCT_9698",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:31:25.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:38:33.565-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:31:25.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:38:33.565-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "approaching",
+                              "DistanceFromCall": 73.05,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 2456.1
+                            },
+                            "Capacities": {
+                              "EstimatedPassengerCount": 60,
+                              "EstimatedPassengerCapacity": 80,
+                              "EstimatedPassengerLoadFactor": "standingRoomOnly"
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_401890",
+                          "VisitNumber": 1,
+                          "StopPointName": "W 81 ST/CENTRAL PARK WEST"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:07.470-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "0",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-112200_SB79_663"
+                        },
+                        "JourneyPatternRef": "MTA_SB790035",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_403522",
+                        "DestinationName": "SELECT BUS YRKVLLE EAST END AV CROSSTOWN",
+                        "OriginAimedDepartureTime": "2026-12-16T18:42:00.000-05:00",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.981861,
+                          "Latitude": 40.784636
+                        },
+                        "Bearing": 337.55447,
+                        "ProgressRate": "noProgress",
+                        "ProgressStatus": "layover",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_52440_SB79-663",
+                        "VehicleRef": "MTA NYCT_5603",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:44:00.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:42:28.964-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:44:00.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:42:28.964-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "< 1 stop away",
+                              "DistanceFromCall": 157.64,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 199.12
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_403523",
+                          "VisitNumber": 1,
+                          "StopPointName": "W 79 ST/BROADWAY"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:13.629-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "0",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-109800_SB79_671"
+                        },
+                        "JourneyPatternRef": "MTA_SB790035",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_403522",
+                        "DestinationName": "SELECT BUS YRKVLLE EAST END AV CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.960856,
+                          "Latitude": 40.775784
+                        },
+                        "Bearing": 337.44275,
+                        "ProgressRate": "normalProgress",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_21780_SB79-656",
+                        "VehicleRef": "MTA NYCT_5505",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:32:45.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:40:04.194-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:32:45.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:40:04.194-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "< 1 stop away",
+                              "DistanceFromCall": 204.38,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 2550.37
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_405169",
+                          "VisitNumber": 1,
+                          "StopPointName": "E 79 ST/LEXINGTON AV"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:06.000-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "0",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-111600_SB79_672"
+                        },
+                        "JourneyPatternRef": "MTA_SB790035",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_403522",
+                        "DestinationName": "SELECT BUS YRKVLLE EAST END AV CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.978046,
+                          "Latitude": 40.78352
+                        },
+                        "Bearing": 53.130104,
+                        "ProgressRate": "normalProgress",
+                        "Occupancy": "seatsAvailable",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_24000_SB79-657",
+                        "VehicleRef": "MTA NYCT_5597",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:41:08.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:40:47.237-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:41:08.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:40:47.237-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "< 1 stop away",
+                              "DistanceFromCall": 431.87,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 862.35
+                            },
+                            "Capacities": {
+                              "EstimatedPassengerCount": 13,
+                              "EstimatedPassengerCapacity": 100,
+                              "EstimatedPassengerLoadFactor": "manySeatsAvailable"
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_401867",
+                          "VisitNumber": 1,
+                          "StopPointName": "W 81 ST/COLUMBUS AV"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:18.000-05:00"
+                    },
+                    {
+                      "MonitoredVehicleJourney": {
+                        "LineRef": "MTA NYCT_M79+",
+                        "DirectionRef": "0",
+                        "FramedVehicleJourneyRef": {
+                          "DataFrameRef": "2026-12-16",
+                          "DatedVehicleJourneyRef": "MTA NYCT_MQ_D6-Weekday-SDon-110400_SB79_670"
+                        },
+                        "JourneyPatternRef": "MTA_SB790035",
+                        "PublishedLineName": "M79-SBS",
+                        "OperatorRef": "MTA NYCT",
+                        "OriginRef": "MTA_403522",
+                        "DestinationName": "SELECT BUS YRKVLLE EAST END AV CROSSTOWN",
+                        "SituationRef": [
+                          {
+                            "SituationSimpleRef": "MTA NYCT_lmm:planned_work:18087"
+                          }
+                        ],
+                        "Monitored": true,
+                        "VehicleLocation": {
+                          "Longitude": -73.972284,
+                          "Latitude": 40.782298
+                        },
+                        "Bearing": 337.0679,
+                        "ProgressRate": "normalProgress",
+                        "Occupancy": "seatsAvailable",
+                        "BlockRef": "MTA NYCT_MQ_D6-Weekday-SDon_E_MQ_51540_SB79-670",
+                        "VehicleRef": "MTA NYCT_5002",
+                        "MonitoredCall": {
+                          "AimedArrivalTime": "2026-12-16T18:32:39.000-05:00",
+                          "ExpectedArrivalTime": "2026-12-16T18:40:28.320-05:00",
+                          "AimedDepartureTime": "2026-12-16T18:32:39.000-05:00",
+                          "ExpectedDepartureTime": "2026-12-16T18:40:28.320-05:00",
+                          "Extensions": {
+                            "Distances": {
+                              "PresentableDistance": "< 1 stop away",
+                              "DistanceFromCall": 569.16,
+                              "StopsFromCall": 0,
+                              "CallDistanceAlongRoute": 1608.26
+                            },
+                            "Capacities": {
+                              "EstimatedPassengerCount": 30,
+                              "EstimatedPassengerCapacity": 80,
+                              "EstimatedPassengerLoadFactor": "fewSeatsAvailable"
+                            },
+                            "VehicleFeatures": {
+                              "StrollerVehicle": true
+                            }
+                          },
+                          "StopPointRef": "MTA_401869",
+                          "VisitNumber": 1,
+                          "StopPointName": "E 79 ST TRANSVERSE/CENTRAL PARK"
+                        },
+                        "OnwardCalls": {}
+                      },
+                      "RecordedAtTime": "2026-12-16T18:38:27.000-05:00"
+                    }
+                  ],
+                  "ResponseTimestamp": "2026-12-16T18:38:32.565-05:00",
+                  "ValidUntil": "2026-12-16T18:39:32.565-05:00"
+                }
+              ],
+              "SituationExchangeDelivery": [
+                {
+                  "Situations": {
+                    "PtSituationElement": [
+                      {
+                        "PublicationWindow": {
+                          "StartTime": "2024-07-25T00:00:00.000-04:00",
+                          "EndTime": "2027-06-14T19:33:25.000-04:00"
+                        },
+                        "Severity": "undefined",
+                        "Summary": "Eastbound M79-SBS stop on W 81st St at Central Park West is temporarily closed; please use the nearby stop on W 81st St at Columbus Ave",
+                        "Description": "Eastbound M79-SBS stop on W 81st St at Central Park West is temporarily closed; please use the nearby stop on W 81st St at Columbus Ave\n<p><a title=\"\" href=\"https://new.mta.info/sites/default/files/2024-06/M79%20SBS%20stop%20change%20on%20W%2081%20and%20CPW%20.png\" rel=\"noopener noreferrer nofollow\" data-link-auto=\"\" target=\"_blank\">See a map</a> of this stop change.</p><p></p><p><strong>What's happening?</strong></p><p>Elevator construction at the 81 St Subway Station</p>",
+                        "Affects": {
+                          "VehicleJourneys": {
+                            "AffectedVehicleJourney": [
+                              {
+                                "LineRef": "MTA NYCT_M79+",
+                                "DirectionRef": "1"
+                              },
+                              {
+                                "LineRef": "MTA NYCT_M79+",
+                                "DirectionRef": "0"
+                              }
+                            ]
+                          }
+                        },
+                        "CreationTime": "2024-06-20T12:36:40.000-04:00",
+                        "SituationNumber": "MTA NYCT_lmm:planned_work:18087"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}
