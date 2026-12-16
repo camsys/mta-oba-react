@@ -1,0 +1,55 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": View Favorites
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Favorites:" [level=2]
+- button "B1 Bay Ridge - Manhattan Beach":
+  - heading "B1 Bay Ridge - Manhattan Beach" [level=3]:
+    - img
+    - img
+    - text: ""
+- button /\d+ ST\/5 AV/:
+  - heading /\d+ ST\/5 AV/ [level=3]:
+    - img
+    - img
+    - text: ""
+- button "Toggle Google Translate Menu": TRANSLATE
+- heading "MTA Bus Time" [level=2]
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Homepage":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Developers":
+        - /url: /developers
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy

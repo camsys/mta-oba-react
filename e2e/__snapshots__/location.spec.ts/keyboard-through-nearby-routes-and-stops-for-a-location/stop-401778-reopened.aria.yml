@@ -1,0 +1,914 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": /\d+\.\d+,-\d+\.\d+/
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Nearby:" [level=2]
+- button "Show nearby routes (currently hidden)": Routes
+- button "Show nearby stops (currently visible)" [expanded] [pressed]: Stops
+- button /Toggle \d+ 2 AV\/E \d+ ST open\/close/:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle M15 to SOUTH FERRY via 2 AV" [expanded]:
+  - strong: M15
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.8 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.2 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.6 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle M15 to PIKE ST -via 2 AV" [expanded]:
+  - strong: M15
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 3\.1 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 4\.6 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /8\.4 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M15
+    - text: SOUTH FERRY via 2 AV
+  - listitem:
+    - strong: M15
+    - text: PIKE ST -via 2 AV
+- button /Toggle \d+ E \d+ ST\/2 AV open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button /Toggle BM1 to MILL BASIN - E\. \d+ ST via AVENUE K/ [expanded]:
+  - strong: BM1
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.8 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.5 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /3\.9 miles away \(\+layover, scheduled to depart terminal at 6:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle BM2 to CANARSIE WILLIAMS AV via AVENUE H via AVENUE M" [expanded]:
+  - strong: BM2
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.7 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: ~9 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+\.\d+ miles away \(\+layover, scheduled to depart terminal at 7:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+\.\d+ miles away \(\+layover, scheduled to depart terminal at 6:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle BM3 to SHEEPSHEAD BAY EMMONS AV via OCEAN AV" [expanded]:
+  - strong: BM3
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.3 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.3 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle BM4 to GERRITSEN BCH GERRITSEN AV" [expanded]:
+  - strong: BM4
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.5 miles away/
+    - img "vehicle is ~7% full"
+    - text: ~4 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.4 miles away/
+    - img "vehicle is ~4% full"
+    - text: ~2 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.7 miles away \(at terminal, scheduled to depart at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle SIM3 to PORT RICHMOND via WATCHOGUE RD" [expanded]:
+  - strong: SIM3
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.0 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.0 miles away/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.1 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle SIM6 to ELTVLLE TRANS CTR via F CAP BL via GFRDS" [expanded]:
+  - strong: SIM6
+  - text: ""
+- list:
+  - listitem:
+    - text: 0 minutes, approaching
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 5 minutes, < 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.4 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle SIM10 to ELTINGVILLE TRANS CTR via HYLAN via RICH" [expanded]:
+  - strong: SIM10
+  - text: ""
+- list:
+  - listitem:
+    - text: 0 minutes, approaching
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 5 minutes, 2 stops away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 6 minutes, 0.6 miles away
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle SIM11 to NEW DORP via HYLAN BL" [expanded]:
+  - strong: SIM11
+  - text: ""
+- list:
+  - listitem:
+    - text: 1 minute, 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 2 minutes, 2 stops away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.5 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: ~8 passengers
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle SIM31 to ELTINGVILLE TRANS CTR via FOREST HILL RD" [expanded]:
+  - strong: SIM31
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 1\.1 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.8 miles away/
+    - img "vehicle is ~4% full"
+    - text: ~2 passengers
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: BM1
+    - text: /MILL BASIN - E\. \d+ ST via AVENUE K/
+  - listitem:
+    - strong: BM2
+    - text: CANARSIE WILLIAMS AV via AVENUE H via AVENUE M
+  - listitem:
+    - strong: BM3
+    - text: SHEEPSHEAD BAY EMMONS AV via OCEAN AV
+  - listitem:
+    - strong: BM4
+    - text: GERRITSEN BCH GERRITSEN AV
+  - listitem:
+    - strong: SIM3
+    - text: PORT RICHMOND via WATCHOGUE RD
+  - listitem:
+    - strong: SIM6
+    - text: ELTVLLE TRANS CTR via F CAP BL via GFRDS
+  - listitem:
+    - strong: SIM10
+    - text: ELTINGVILLE TRANS CTR via HYLAN via RICH
+  - listitem:
+    - strong: SIM11
+    - text: NEW DORP via HYLAN BL
+  - listitem:
+    - strong: SIM31
+    - text: ELTINGVILLE TRANS CTR via FOREST HILL RD
+- button /Toggle \d+ E \d+ ST\/2 AV open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle M9 to BATTERY PK CITY via AVENUE C via PK ROW" [expanded]:
+  - strong: M9
+  - text: ""
+- list:
+  - listitem:
+    - text: 2 minutes, 1 stop away
+    - img "vehicle is ~8% full"
+    - text: ~6 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 0\.6 miles away \(at terminal, scheduled to depart at 5:\d+ PM\)/
+    - img /vehicle is ~\d+% full/
+    - text: ~8 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.0 miles away \(\+layover, scheduled to depart terminal at 6:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle M23-SBS to SELECT BUS EAST SIDE AVENUE C CROSSTOWN" [expanded]:
+  - strong: M23-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: 4 minutes, 2 stops away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 6 minutes, 0.6 miles away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.2 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button /Toggle M34A-SBS to SELECT BUS WATERSIDE via \d+ ST via 2 AV/ [expanded]:
+  - strong: M34A-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: 1 minute, < 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: ~9 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 1 minute, < 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.8 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button /Toggle M34-SBS to SELECT BUS WATERSIDE via \d+ ST via 2 AV/ [expanded]:
+  - strong: M34-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 3\.8 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 9.7 miles away (at terminal)
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M9
+    - text: BATTERY PK CITY via AVENUE C via PK ROW
+  - listitem:
+    - strong: M23-SBS
+    - text: SELECT BUS EAST SIDE AVENUE C CROSSTOWN
+  - listitem:
+    - strong: M34A-SBS
+    - text: /SELECT BUS WATERSIDE via \d+ ST via 2 AV/
+  - listitem:
+    - strong: M34-SBS
+    - text: /SELECT BUS WATERSIDE via \d+ ST via 2 AV/
+- button /Toggle \d+ E \d+ ST\/1 AV open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button /Toggle BM1 to MIDTOWN - \d+ ST via CHURCH ST - via MADISON AV/ [expanded]:
+  - strong: BM1
+  - text: ""
+- list:
+  - listitem:
+    - text: /\d+ minutes, 4\.4 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button "Toggle M23-SBS to SELECT BUS CHELSEA PIERS 12AV CROSSTOWN" [expanded]:
+  - strong: M23-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: 0 minutes, approaching
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 3 minutes, 2 stops away
+    - img "vehicle is ~2% full"
+    - text: ~1 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /9 minutes, 0\.6 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: BM1
+    - text: /MIDTOWN - \d+ ST via CHURCH ST - via MADISON AV/
+  - listitem:
+    - strong: M23-SBS
+    - text: SELECT BUS CHELSEA PIERS 12AV CROSSTOWN
+- button /Toggle \d+ E \d+ ST\/2 AV open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle M23-SBS to SELECT BUS CHELSEA PIERS 12AV CROSSTOWN" [expanded]:
+  - strong: M23-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: 1 minute, 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 4 minutes, 3 stops away
+    - img "vehicle is ~2% full"
+    - text: ~1 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 0\.7 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M23-SBS
+    - text: SELECT BUS CHELSEA PIERS 12AV CROSSTOWN
+- button /Toggle \d+ 2 AV\/E \d+ ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button "Toggle M15-SBS to SELECT BUS SERVICE SOUTH FERRY via 2 AV" [expanded]:
+  - strong: M15-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: 7 minutes, 0.8 miles away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 8 minutes, 0.9 miles away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 9 minutes, 0.9 miles away
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M15-SBS
+    - text: SELECT BUS SERVICE SOUTH FERRY via 2 AV
+- button /Toggle \d+ 1 AV\/\d+ ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button /Toggle M9 to KIPS BAY 1 AV - \d+ ST via AVENUE C/ [expanded]:
+  - strong: M9
+  - text: ""
+- list:
+  - listitem:
+    - text: 8 minutes, 0.9 miles away
+    - img "vehicle is ~9% full"
+    - text: ~7 passengers
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 1\.6 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.4 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M9
+    - text: /KIPS BAY 1 AV - \d+ ST via AVENUE C/
+- button /Toggle \d+ E \d+ ST\/1 AV open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button /Toggle X37 to BAY RIDGE SHORE RD via \d+ ST via FDR DR/ [expanded]:
+  - strong: X37
+  - text: ""
+- list:
+  - listitem:
+    - text: 2 minutes, 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.3 miles away \(at terminal\)/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.3 miles away \(at terminal, scheduled to depart at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button /Toggle X38 to CONEY ISL SEA GTE via \d+ ST-FDR via CROP/ [expanded]:
+  - strong: X38
+  - text: ""
+- list:
+  - listitem:
+    - text: 2 minutes, < 1 stop away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.0 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 3\.8 miles away \(\+layover, scheduled to depart terminal at 5:\d+ PM\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button /Toggle X38 to BENSONHURST CROPSEY AV via \d+ ST via FDR/ [expanded]:
+  - strong: X38
+  - text: ""
+- list:
+  - listitem:
+    - text: 6 minutes, 0.6 miles away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.4 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: X37
+    - text: /BAY RIDGE SHORE RD via \d+ ST via FDR DR/
+  - listitem:
+    - strong: X38
+    - text: /CONEY ISL SEA GTE via \d+ ST-FDR via CROP/
+  - listitem:
+    - strong: X38
+    - text: /BENSONHURST CROPSEY AV via \d+ ST via FDR/
+- button /Toggle \d+ 1 AV\/E \d+ ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button /Toggle M15 to EAST HARLEM \d+ ST via 1 AV/ [expanded]:
+  - strong: M15
+  - text: ""
+- list:
+  - listitem:
+    - text: 1 minute, < 1 stop away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 6 minutes, 0.7 miles away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.1 miles away \(at terminal\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M15
+    - text: /EAST HARLEM \d+ ST via 1 AV/
+- button /Toggle \d+ 1 AV\/\d+ ST open\/close/ [expanded]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "Buses en-route:" [level=4]
+- button /Toggle M15 to EAST HARLEM \d+ ST via 1 AV/ [expanded]:
+  - strong: M15
+  - text: ""
+- list:
+  - listitem:
+    - text: 2 minutes, 1 stop away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: 8 minutes, 0.8 miles away
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.2 miles away \(at terminal\)/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- button /Toggle M15-SBS to SELECT BUS SERVICE \d+ ST via 1 AV/ [expanded]:
+  - strong: M15-SBS
+  - text: ""
+- list:
+  - listitem:
+    - text: 7 minutes, 1.1 miles away
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.3 miles away/
+    - img /vehicle is ~\d+% full/
+    - text: /~\d+ passengers/
+    - link /\d+/:
+      - /url: "#"
+  - listitem:
+    - text: /\d+ minutes, 2\.9 miles away/
+    - link /\d+/:
+      - /url: "#"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "view full Stop":
+      - img
+      - text: View Stop
+- button "Toggle favorites status for this Stop":
+  - img "add icon"
+  - text: Add Stop to Favorites
+- list:
+  - listitem:
+    - strong: M15
+    - text: /EAST HARLEM \d+ ST via 1 AV/
+  - listitem:
+    - strong: M15-SBS
+    - text: /SELECT BUS SERVICE \d+ ST via 1 AV/
+- menu:
+  - listitem:
+    - button "Refresh the data": /Refresh \(updated 5:\d+ PM\)/
+- button "Toggle Google Translate Menu": TRANSLATE
+- heading "MTA Bus Time" [level=2]
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Homepage":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Developers":
+        - /url: /developers
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy

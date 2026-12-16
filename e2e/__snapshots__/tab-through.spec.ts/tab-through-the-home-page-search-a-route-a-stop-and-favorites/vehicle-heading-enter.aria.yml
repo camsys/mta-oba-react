@@ -1,0 +1,76 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": B1
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Vehicle:" [level=2]
+- heading "bus with stroller B1 Bay Ridge - Manhattan Beach" [level=3]:
+  - img "bus with stroller"
+  - text: ""
+- list:
+  - listitem: "/Vehicle #\\d+ Stroller storage available/"
+- list:
+  - listitem:
+    - button "view full Full Route":
+      - img
+      - text: View Full Route
+- heading "Next Stops:" [level=4]
+- list:
+  - listitem:
+    - link /\d+ ST\/7 AV/:
+      - /url: "#"
+    - text: 0 minutes, approaching
+  - listitem:
+    - link /\d+ ST\/FORT HAMILTON PKWY/:
+      - /url: "#"
+    - text: 3 minutes, 1 stop away
+  - listitem:
+    - link /5 AV\/\d+ ST/:
+      - /url: "#"
+    - text: 4 minutes, 2 stops away
+  - listitem:
+    - link /\d+ ST\/4 AV/:
+      - /url: "#"
+    - text: 6 minutes, 0.5 miles away
+- menu:
+  - listitem:
+    - button "Refresh the data": /Refresh \(updated 6:\d+ PM\)/
+- button "Toggle Google Translate Menu": TRANSLATE
+- heading "MTA Bus Time" [level=2]
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Homepage":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Developers":
+        - /url: /developers
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
