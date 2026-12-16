@@ -159,7 +159,7 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
                 <div className="card-content collapse-content">
                     <ul className="approaching-buses">
                         {vehicleData.map((vehicleDatum,index)=>{
-                            if(index<3){return <VehicleComponent {...{vehicleDatum}} tabbable={0} key={index}/>}})}
+                            if(index<3){return <VehicleComponent {...{vehicleDatum}} tabbable={tabbable} key={index}/>}})}
                     </ul>
                     <ServiceAlertContainerComponent {...{abbreviatedRouteId: routeId, routeAgencyAndId: routeDirectionDatum.datumId.toString(), routeAndDirection: routeAndDir}} collapsed={!tabbable}/>
                     <ul className="menu icon-menu inner-card-menu">
