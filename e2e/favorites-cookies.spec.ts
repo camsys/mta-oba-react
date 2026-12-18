@@ -1,0 +1,48 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from './support/fixtures';
+
+test.use({ recording: 'favorites' });
+
+const searchBox = (page: Page) => page.getByRole('textbox', { name: 'Route, intersection, or stop' });
+const toggleFavorite = (page: Page) => page.getByRole('button', { name: 'Toggle favorites status for' });
+const openFavorites = (page: Page) => page.getByRole('button', { name: 'Favorites', exact: true }).click();
+const b44Favorite = (page: Page) =>
+  page
+    .getByRole('heading', { name: 'Favorites:' })
+    .locator('xpath=following-sibling::div[1]')
+    .getByRole('button', { name: /^B44 Sheepshead Bay -/ });
+
+const cookieNames = async (page: Page) =>
+  (await page.context().cookies()).map((cookie) => cookie.name).sort();
+
+const b44AsSavedBefore1_0_3 =
+  '{%22favorites%22:[{%22color%22:%22B933AD%22%2C%22routeId%22:{%22agency%22:%22MTA%20NYCT%22%2C%22id%22:%22B44%22}' +
+  '%2C%22routeTitle%22:%22B44%20Sheepshead%20Bay%20-%20Williamsburg%22%2C%22description%22:%22via%20Nostrand%20Av%22' +
+  '%2C%22datumId%22:{%22agency%22:%22MTA%20NYCT%22%2C%22id%22:%22B44%22}' +
+  '%2C%22datumName%22:%22B44%20Sheepshead%20Bay%20-%20Williamsburg%22}]}';
+
+test('adding and removing a favorite updates its cookies', async ({ page }) => {
+  await page.goto('/?search=View+Favorites');
+  await page.getByRole('button', { name: 'clear search button' }).click();
+  await searchBox(page).fill('b44');
+  await expect(page.getByRole('option', { name: 'B44', exact: true })).toBeVisible();
+  await searchBox(page).press('ArrowDown');
+  await searchBox(page).press('Enter');
+  await toggleFavorite(page).click();
+  await openFavorites(page);
+  await expect(b44Favorite(page)).toBeVisible();
+  expect(await cookieNames(page)).toEqual(['favorites']);
+
+  await b44Favorite(page).click();
+  await toggleFavorite(page).click();
+  await openFavorites(page);
+  await expect(b44Favorite(page)).toHaveCount(0);
+  expect(await cookieNames(page)).toEqual(['favorites']);
+});
+
+test('favorites saved before 1.0.3 still load', async ({ page, baseURL }) => {
+  await page.context().addCookies([{ name: 'favorites', value: b44AsSavedBefore1_0_3, url: baseURL! }]);
+  await page.goto('/?search=View+Favorites');
+  await expect(b44Favorite(page)).toBeVisible();
+  expect(await cookieNames(page)).toEqual(['favorites']);
+});

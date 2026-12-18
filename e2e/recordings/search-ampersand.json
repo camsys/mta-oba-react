@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-18T20:20:41.724Z",
+  "source": "app.sandbox.obanyc.com",
+  "responses": {
+    "GET /api/autocomplete?+w+42=&term=8+av+": [
+      {
+        "status": 200,
+        "contentType": "application/json;charset=UTF-8",
+        "body": []
+      }
+    ]
+  }
+}
