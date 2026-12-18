@@ -11,8 +11,8 @@ test('the M79-SBS route card and its service alert', async ({ page, checkpoint }
   await page.getByRole('button', { name: 'Toggle Service Alert Open/Closed' }).focus();
   await checkpoint('alert-focused');
   const alertText = page.locator('.inner-card.service-alert .card-content');
-  await expect(alertText).toHaveCSS('overflow-wrap', 'normal');
-  await expect(alertText).toHaveCSS('word-break', 'normal');
+  await expect(alertText).toHaveCSS('overflow-wrap', 'break-word');
+  await expect(alertText).toHaveCSS('word-break', 'break-word');
 });
 
 async function startAlertWith(page: Page, line: string) {
@@ -37,12 +37,12 @@ async function startAlertWith(page: Page, line: string) {
 test.describe(() => {
   test.skip(isRecording, 'adds a line to the recorded alert');
 
-  test('an alert line reading "What happened" is not bold', async ({ page }) => {
+  test('an alert line reading "What happened" is bold', async ({ page }) => {
     await startAlertWith(page, 'What happened');
     await page.goto('/?search=M79-SBS');
     await page.getByRole('button', { name: 'Toggle Service Alert Open/Closed' }).click();
     const line = page.locator('.inner-card.service-alert .card-content p').filter({ hasText: /^What happened$/ });
     await expect(line).toBeVisible();
-    await expect(line).toHaveClass('my-2');
+    await expect(line).toHaveClass('emphasis');
   });
 });

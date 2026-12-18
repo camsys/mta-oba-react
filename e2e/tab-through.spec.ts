@@ -143,7 +143,7 @@ test('tab through the home page, search, a route, a stop and favorites', async (
   const vehicleHeading = page.getByRole('heading', { name: /^bus with stroller B1 Bay Ridge/ });
   await expect(vehicleHeading).toBeVisible();
   await checkpoint('vehicle-page');
-  await key(body, 'Tab');
+  await key(fullRoute, 'Shift+Tab');
   await key(vehicleHeading, 'Enter');
   await checkpoint('vehicle-heading-enter');
   await key(vehicleHeading, 'Tab');

@@ -76,3 +76,16 @@ we freeze this branch 0.5.29-disrupt.3
 we merge in main
 we bump the version of main, and this branch:
 0.5.30-disrupt.3.1-SNAPSHOT
+
+--------
+
+How to deploy:
+- bump version to a release version (no snapshot)
+  - ensure package.json, package-lock.json, and public/version.json match your version
+- commit
+- tag that commit with the version
+- bump the version to snapshot
+- commit
+- push commits and tags
+- bump version in devops repo for the environment you want to change
+- kick off a jenkins build for the appropriate env
