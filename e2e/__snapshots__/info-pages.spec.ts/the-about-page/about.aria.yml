@@ -1,0 +1,40 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: /
+    - img "MTA Bus Time"
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About":
+          - /url: /about/
+      - listitem:
+        - link "Contact":
+          - /url: /contact/
+      - listitem:
+        - link "Developers":
+          - /url: /developers/
+      - listitem:
+        - link "Help":
+          - /url: /help/
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- heading "About MTA Bus Time" [level=1]
+- paragraph: MTA Bus Time uses Global Positioning System (GPS) hardware and wireless communications technology to track the real-time location of buses. This innovation lets you use your computer, cell phone, smartphone or other tech device to get information about when the next bus will arrive at your stop, even if you are still at home, the office, shopping, or dining.
+- paragraph:
+  - text: MTA Bus Time is available using a desktop website, a mobile website (which can also be used as an accessibility-friendly text-only desktop website) on iPhone, Android, or other smartphones, and using SMS text messaging on any mobile phone. For instructions on how to use each version of MTA Bus Time visit the
+  - link "Help Pages":
+    - /url: /help
+  - text: .
+- paragraph:
+  - text: For more information about the technology behind MTA Bus Time please visit the
+  - link "Technology":
+    - /url: /technology
+  - text: page.
+- paragraph
+- paragraph:
+  - link "Learn more about the new MTA Bus Time Beta":
+    - /url: /about-beta

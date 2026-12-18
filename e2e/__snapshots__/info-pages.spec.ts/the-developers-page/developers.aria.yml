@@ -1,0 +1,83 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: /
+    - img "MTA Bus Time"
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About":
+          - /url: /about/
+      - listitem:
+        - link "Contact":
+          - /url: /contact/
+      - listitem:
+        - link "Developers":
+          - /url: /developers/
+      - listitem:
+        - link "Help":
+          - /url: /help/
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- heading "Developers" [level=1]
+- menu:
+  - heading "Table of Contents" [level=2]
+  - list:
+    - listitem:
+      - link "MTA Bus Time Developer Access":
+        - /url: /developers/
+    - listitem:
+      - link "GTFS-Realtime":
+        - /url: /developers/gtfs-realtime/
+    - listitem:
+      - link "The SIRI API":
+        - /url: /developers/siri/
+      - list:
+        - listitem:
+          - link "Vehicle Monitoring":
+            - /url: /developers/siri/vehicle-monitoring/
+        - listitem:
+          - link "Stop Monitoring":
+            - /url: /developers/siri/stop-monitoring/
+        - listitem:
+          - link "Monitored Vehicle Journey":
+            - /url: /developers/siri/monitored-vehicle-journey/
+        - listitem:
+          - link "Situation Exchange Delivery":
+            - /url: /developers/siri/situation-exchange-delivery/
+    - listitem:
+      - link "OneBusAway \"Discovery\" API":
+        - /url: /developers/restful-api/
+    - listitem:
+      - link "Cancelled Trip API Features":
+        - /url: /developers/cancelled-trip-api-features/
+    - listitem:
+      - link "Improving the MTA Bus Time System":
+        - /url: /developers/open-source/
+- heading "MTA Bus Time has a developer API from day one!" [level=2]
+- paragraph: Transit developers, web developers, hobbyists, hackers, or anyone who uses mass transit and has a bit of tech skills - you are part of the solution. MTA Bus Time is built with a real-time developer API that anyone can use for free. We are excited to see what you come up with.
+- heading "How To Get Involved" [level=2]
+- paragraph:
+  - text: Go
+  - link "here":
+    - /url: https://register.developer.obanyc.com/
+  - text: to request an API Key. You will receive one within half an hour. While you're waiting, please check out the documentation for the
+  - link "SIRI Real-Time API":
+    - /url: /developers/siri/
+  - text: and the
+  - link "OneBusAway \"Discovery\" API":
+    - /url: /developers/restful-api
+  - text: .
+- paragraph:
+  - text: If you have any questions, comments, bug reports, or anything else to say about the MTA Bus Time API, please post them to the
+  - link "MTA Developer Resources Google Group":
+    - /url: https://groups.google.com/group/mtadeveloperresources
+  - text: . We look forward to hearing from you. Remember, this is a pilot project, so your input can help shape the future deployments of the MTA Bus Time system.
+- paragraph:
+  - text: For information about licensing and about MTA's other developer feeds, please see the
+  - link "MTA's Developer Resources page":
+    - /url: https://www.mta.info/developers/
+  - text: .
