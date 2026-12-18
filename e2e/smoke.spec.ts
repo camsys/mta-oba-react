@@ -15,6 +15,7 @@ test('the home page loads', async ({ page, checkpoint, advance }) => {
 
   await page.goto('/');
   await checkpoint('home');
+  await expect(page.locator('#map')).toHaveCSS('background-color', 'rgb(221, 221, 221)');
   // Errors can come from timers well after load (retries, the map giving up, the first SIRI
   // poll at 30s). Run page time past one poll so they happen before the check below.
   await advance(35_000);
