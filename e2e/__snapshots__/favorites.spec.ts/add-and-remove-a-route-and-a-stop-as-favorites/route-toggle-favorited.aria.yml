@@ -609,6 +609,9 @@
       - link "Contact Us":
         - /url: /contact
     - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
       - link "Privacy Policy":
         - /url: //www.mta.info/privacy-policy
     - listitem:

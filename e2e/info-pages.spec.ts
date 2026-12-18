@@ -12,7 +12,7 @@ for (const { path, name, heading } of pages) {
   test(`the ${name} page`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
-    await expect(page.getByRole('navigation')).toBeVisible();
+    await expect(page.getByRole('navigation')).toHaveCount(2);
     await waitForTogglesToSettle(page);
     await expect(page.locator('body')).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
     if (process.platform !== 'linux') return;

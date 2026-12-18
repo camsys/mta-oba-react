@@ -2,6 +2,20 @@
   - link "MTA Bus Time Home":
     - /url: /
     - img "MTA Bus Time"
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About":
+          - /url: /about/
+      - listitem:
+        - link "Developers":
+          - /url: /developers/
+      - listitem:
+        - link "Help":
+          - /url: /help/
   - link "MTA Home":
     - /url: https://www.mta.info/
     - img "MTA"
@@ -24,21 +38,6 @@
 - navigation:
   - list:
     - listitem:
-      - link "Home":
-        - /url: /
-    - listitem:
-      - link "About":
-        - /url: /about/
-    - listitem:
-      - link "Contact":
-        - /url: /contact/
-    - listitem:
-      - link "Developers":
-        - /url: /developers/
-    - listitem:
-      - link "Help":
-        - /url: /help/
-    - listitem:
       - link "Bus Time Classic":
         - /url: https://bustime-classic.mta.info/
     - listitem:
@@ -56,6 +55,9 @@
     - listitem:
       - link "Contact Us":
         - /url: /contact
+    - listitem:
+      - link "Help":
+        - /url: /help
     - listitem:
       - link "Privacy Policy":
         - /url: //www.mta.info/privacy-policy
