@@ -2,23 +2,6 @@
   - link "MTA Bus Time Home":
     - /url: /
     - img "MTA Bus Time"
-  - navigation:
-    - list:
-      - listitem:
-        - link "Home":
-          - /url: /
-      - listitem:
-        - link "About":
-          - /url: /about/
-      - listitem:
-        - link "Contact":
-          - /url: /contact/
-      - listitem:
-        - link "Developers":
-          - /url: /developers/
-      - listitem:
-        - link "Help":
-          - /url: /help/
   - link "MTA Home":
     - /url: https://www.mta.info/
     - img "MTA"
@@ -85,3 +68,44 @@
   - text: using a mobile web browser on your Android, iPhone, or other smartphone.
 - link "Learn More":
   - /url: /help/scan
+- navigation:
+  - list:
+    - listitem:
+      - link "Home":
+        - /url: /
+    - listitem:
+      - link "About":
+        - /url: /about/
+    - listitem:
+      - link "Contact":
+        - /url: /contact/
+    - listitem:
+      - link "Developers":
+        - /url: /developers/
+    - listitem:
+      - link "Help":
+        - /url: /help/
+    - listitem:
+      - link "Bus Time Classic":
+        - /url: https://bustime-classic.mta.info/
+    - listitem:
+      - link "MTA Website":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions

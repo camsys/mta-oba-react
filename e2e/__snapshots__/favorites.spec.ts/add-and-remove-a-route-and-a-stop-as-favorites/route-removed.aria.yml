@@ -22,17 +22,19 @@
     - img
     - text: ""
 - button "Toggle Google Translate Menu": TRANSLATE
-- heading "MTA Bus Time" [level=2]
 - link "Bus Time Classic":
   - /url: https://bustime-classic.mta.info
 - navigation:
   - list:
     - listitem:
-      - link "MTA Homepage":
+      - link "MTA Website":
         - /url: //mta.info
     - listitem:
       - link "Mobile Text Messages":
         - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
     - listitem:
       - link "About Bus Time":
         - /url: /about
@@ -40,11 +42,8 @@
       - link "Contact Us":
         - /url: /contact
     - listitem:
-      - link "Developers":
-        - /url: /developers
-    - listitem:
-      - link "Help":
-        - /url: /help
-    - listitem:
       - link "Privacy Policy":
         - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions

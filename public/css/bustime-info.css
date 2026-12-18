@@ -757,6 +757,7 @@ The only content we actually need is whatever is required to support the about p
     -ms-flex-wrap: nowrap;
         flex-wrap: nowrap;
     align-itrems: stretch;
+    scrollbar-gutter: stable;
   }
   .main-body.no-map {
     -webkit-box-orient: vertical;
@@ -809,6 +810,7 @@ The only content we actually need is whatever is required to support the about p
   }
   .main-body.no-map .main-content {
     padding: 1rem;
+    margin-bottom: 4rem;
     max-width: 60em;
     -webkit-box-flex: 1;
         -ms-flex-positive: 1;
@@ -1206,6 +1208,7 @@ The only content we actually need is whatever is required to support the about p
   .header .mta-logo-link {
     width: 1.875rem;
     position: relative;
+    align-content: center;
   }
   .header nav {
     display: none;
@@ -1276,7 +1279,7 @@ The only content we actually need is whatever is required to support the about p
             justify-content: space-between;
     align-itrems: baseline;
     width: 100%;
-    max-width: 60em;
+    /* max-width: 60em; */
     padding: 1rem;
     gap: 1rem;
     position: relative;
@@ -1310,7 +1313,7 @@ The only content we actually need is whatever is required to support the about p
   }
   @media screen and (min-width: 600px) {
     .header .mta-logo-link {
-      width: 2rem;
+      width: 2.5rem;
     }
     .header nav {
       display: block;
@@ -3087,4 +3090,73 @@ The only content we actually need is whatever is required to support the about p
     margin: 0px !important;
     max-width: 80dvw !important;
   }
+}
+
+/* Page footer */
+#footer {
+  background-color: #2f3139;
+  color: #fff;
+  padding: 1rem;
+}
+#footer a {
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+}
+#footer a:hover {
+  color: #f2a900;
+}
+#footer a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: #f2a900;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+#footer .footer-classic-section {
+  display: inline-block;
+  margin: 1rem 0;
+  position: relative;
+}
+
+#footer .footer-divider {
+  margin-bottom: .5rem;
+}
+#footer .footer-divider::before {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.4);
+  margin-left: auto;
+  margin-right: auto;
+  margin: 0 0 0.75rem 0;
+}
+
+#footer .footer-classic-link {
+  font-weight: 575;
+}
+#footer nav {
+  display: inline-block;
+}
+#footer .footer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#footer .menu {
+  padding: 0;
+}
+#footer li {
+  margin: 0;
+  padding: .25rem 0;
+  list-style: none;
+  font-weight: 575;
+}
+#footer li::before,
+#footer li::marker {
+  content: none;
 }
