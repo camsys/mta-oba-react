@@ -20,23 +20,23 @@
     - /url: https://www.mta.info/
     - img "MTA"
 - heading "Contact" [level=1]
-- heading "Contact" [level=2]
 - paragraph:
-  - text: For ALL bus feedback or complaints—whether regarding service quality, schedules, MTA Bus Time, or if you just have a question—
+  - text: For feedback or complaints about bus service – including service quality, schedules, employee performance, etc. –
   - link "click here":
     - /url: https://contact.mta.info/s/customer-feedback
   - text: and choose "Buses" from the dropdown.
 - paragraph:
-  - text: If your issue is
-  - strong: specifically
-  - text: "with the MTA Bus Time website (for example, if a bus on the road does not appear in Bus Time), please provide as much of the following information as you can so that we can research the issue:"
+  - text: For feedback or complaints specifically about the Bus Time website or text message service (for example, if a bus on the road does not appear in Bus Time, or other technical issue),
+  - link "click here":
+    - /url: https://contact.mta.info/s/customer-feedback
+  - text: /, choose “MTA website, mobile app, and \d+,” and when prompted, “Bus Time\.” Please provide as much of the following information as you can so that we can research the issue:/
 - list:
   - listitem: ■ Date and time you experienced the problem
   - listitem: ■ The number of the bus that had a problem (3- or 4-digit number painted on the front of the bus or above the front door)
   - listitem: ■ Bus stop and/or route number
   - listitem: ■ Type of computer or device you used (e.g., Windows, Mac, iPhone, Android, etc.)
   - listitem: ■ The web browser (and version) you were using
-  - listitem: ■ If you think it would help, explain the problem and include a screenshot
+  - listitem: ■ Explain the problem and include a screenshot if possible
 - navigation:
   - list:
     - listitem:

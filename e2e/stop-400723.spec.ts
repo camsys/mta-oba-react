@@ -13,7 +13,7 @@ test('open and close the routes on stop 400723, by keyboard and mouse', async ({
 
   await page.goto('/?search=400723');
   await checkpoint('loaded');
-  await expect(page.getByRole('button', { name: 'view full Full Route' }).first()).toHaveCSS('color', 'rgb(102, 102, 102)');
+  await expect(page.getByRole('button', { name: 'view full Full Route' }).first()).toHaveCSS('color', 'rgb(58, 58, 73)');
 
   // Keyboard. The heading isn't focusable or a toggle: the click only sets where Tab starts.
   // Record mode skips checkpoints, so wait for the routes to be laid out before tabbing.
