@@ -32,6 +32,7 @@ import { SelectedStopComponent} from "./SelectedStop";
 import {SelectedVehicleComponent} from "./SelectedVehicleComponent";
 import { isCenteredOn,setMapLatLngAndZoom } from "../../utils/mapZoom";
 import { useMobileState } from "../util/MobileStateComponent";
+import { useMapDisplayState } from "../util/MapDisplayStateComponent";
 
 log.info("createRoutePolyline:", createRoutePolyline);
 log.info("createStopMarker:", createStopMarker);
@@ -741,6 +742,37 @@ export function RightClickSearchButton() {
   }
 
 
+const GoogleLayer = (): JSX.Element => {
+    const { mapIsOpen } = useMapDisplayState();
+    const [hasBeenActivated, setHasBeenActivated] = useState(false);
+
+    if (mapIsOpen && !hasBeenActivated) {
+        setHasBeenActivated(true);
+    }
+
+
+    if (!hasBeenActivated) {
+        return <></>;
+    }
+
+    return (
+        <div style={{ 
+            transition: 'opacity 0.5s ease-in-out', 
+            opacity: mapIsOpen ? 1 : 0,
+            pointerEvents: mapIsOpen ? 'auto' : 'none'
+        }}>
+            {
+                mapIsOpen &&
+                <ReactLeafletGoogleLayer
+                apiKey="AIzaSyA-PBbsL_sXOTfo2KbkVx8XkEfcIe48xzw"
+                type={'roadmap'}
+                styles={OBA.Config.mutedTransitStylesArray}
+            />}
+        </div>
+    );
+};
+
+
 export const MapComponent = () :JSX.Element => {
     log.info("generating map")
 
@@ -760,11 +792,7 @@ export const MapComponent = () :JSX.Element => {
                 id="map"
                 zoomControl={false}
             >
-                <ReactLeafletGoogleLayer
-                    apiKey='AIzaSyA-PBbsL_sXOTfo2KbkVx8XkEfcIe48xzw'
-                    type={'roadmap'}
-                    styles={OBA.Config.mutedTransitStylesArray}
-                />
+                <GoogleLayer/>
                 <MapEvents userHasAdjustedMapOffMainElement={userHasAdjustedMapOffMainElement} selectedElementLocation={selectedElementLocation}/>
                 <RoutesAndStops/>
                 <Highlighted/>

@@ -4,7 +4,7 @@ test.use({ recording: 'map-loading-mobile', viewport: { width: 390, height: 844 
 
 const blockedScriptAttempts = 4;
 
-test('on a phone the Google map loads before Map is tapped and stays after Hide Map', async ({ page }) => {
+test('on a phone the Google map loads only once Map is tapped and unloads on Hide Map', async ({ page }) => {
   let mapsScriptRequests = 0;
   page.on('request', (request) => {
     if (/maps\/api\/js/.test(request.url())) mapsScriptRequests++;
@@ -17,8 +17,8 @@ test('on a phone the Google map loads before Map is tapped and stays after Hide 
   await expect(page.getByRole('heading', { level: 2, name: 'Routes:' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 3, name: /^B63 / })).toBeVisible();
   await expect(showMap).toBeVisible();
-  await expect.poll(() => mapsScriptRequests).toBe(blockedScriptAttempts);
-  await expect(googleLayer).toHaveCount(1);
+  await expect.poll(() => mapsScriptRequests).toBe(0);
+  await expect(googleLayer).toHaveCount(0);
 
   await showMap.click();
   await expect(hideMap).toBeVisible();
@@ -28,5 +28,5 @@ test('on a phone the Google map loads before Map is tapped and stays after Hide 
   await hideMap.click();
   await expect(showMap).toBeVisible();
   await expect.poll(() => mapsScriptRequests).toBe(blockedScriptAttempts);
-  await expect(googleLayer).toHaveCount(1);
+  await expect(googleLayer).toHaveCount(0);
 });
