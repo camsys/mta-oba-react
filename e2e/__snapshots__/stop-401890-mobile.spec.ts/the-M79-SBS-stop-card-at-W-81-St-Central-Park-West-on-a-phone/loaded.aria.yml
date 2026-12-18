@@ -36,6 +36,16 @@
     - text: /~\d+ passengers/
     - link /\d+/:
       - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for BXM2
+- paragraph: BxM1, BxM2, BxM18, and Bx10 buses may experience delays on Johnson Ave between Irwin Ave and Kappock St in both directions
+- paragraph:
+  - paragraph:
+    - strong: What’s happening?
+  - paragraph: ConEd work
+  - paragraph
+  - paragraph:
+    - strong: Note
+    - text: ": Bus arrival information may be unavailable or inaccurate while buses are detoured."
 - list:
   - listitem:
     - button "view full Full Route":
@@ -57,6 +67,17 @@
     - text: /\d+ minutes, 2\.5 miles away \(\+layover, scheduled to depart terminal at \d+:\d+ AM\)/
     - link /\d+/:
       - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for M79-SBS
+- paragraph: Eastbound M79-SBS stop on W 81st St at Central Park West is temporarily closed; please use the nearby stop on W 81st St at Columbus Ave
+- paragraph:
+  - paragraph:
+    - link "See a map":
+      - /url: https://new.mta.info/sites/default/files/2024-06/M79%20SBS%20stop%20change%20on%20W%2081%20and%20CPW%20.png
+    - text: of this stop change.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: /Elevator construction at the \d+ St Subway Station/
 - list:
   - listitem:
     - button "view full Full Route":

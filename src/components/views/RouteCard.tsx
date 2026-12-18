@@ -167,7 +167,7 @@ export function CollapsableRouteCard({ routeMatch, oneOfMany}: {routeMatch:Route
     let serviceAlertIdentifier = id;
     let {getServiceAlert} = useServiceAlert();
     let hasServiceAlert = getServiceAlert({abbreviatedRouteId: id, routeAgencyAndId: routeMatch.datumId.toString()})!==null;
-    console.log("checking for service alert in Collapsable Route Card with id ",id," and identifier ",routeMatch.datumId," result: ",hasServiceAlert);
+    log.info("checking for service alert in Collapsable Route Card with id ",id," and identifier ",routeMatch.datumId," result: ",hasServiceAlert);
     return (
         <React.Fragment>
             <div className={`card route-card
