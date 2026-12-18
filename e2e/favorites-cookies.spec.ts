@@ -31,18 +31,18 @@ test('adding and removing a favorite updates its cookies', async ({ page }) => {
   await toggleFavorite(page).click();
   await openFavorites(page);
   await expect(b44Favorite(page)).toBeVisible();
-  expect(await cookieNames(page)).toEqual(['favorites']);
+  expect(await cookieNames(page)).toEqual(['B44', 'favoritesIds']);
 
   await b44Favorite(page).click();
   await toggleFavorite(page).click();
   await openFavorites(page);
   await expect(b44Favorite(page)).toHaveCount(0);
-  expect(await cookieNames(page)).toEqual(['favorites']);
+  expect(await cookieNames(page)).toEqual(['favoritesIds']);
 });
 
 test('favorites saved before 1.0.3 still load', async ({ page, baseURL }) => {
   await page.context().addCookies([{ name: 'favorites', value: b44AsSavedBefore1_0_3, url: baseURL! }]);
   await page.goto('/?search=View+Favorites');
   await expect(b44Favorite(page)).toBeVisible();
-  expect(await cookieNames(page)).toEqual(['favorites']);
+  expect(await cookieNames(page)).toEqual(['B44', 'favoritesIds']);
 });
