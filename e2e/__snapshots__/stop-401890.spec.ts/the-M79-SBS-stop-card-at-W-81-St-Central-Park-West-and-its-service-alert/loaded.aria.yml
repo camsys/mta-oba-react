@@ -42,6 +42,17 @@
     - text: /\d+ minutes, 1\.7 miles away \(\+layover, scheduled to depart terminal at 9:\d+ PM\)/
     - link /\d+/:
       - /url: "#"
+- button "Toggle Service Alert Open/Closed": Service Alert for M79-SBS
+- paragraph: Eastbound M79-SBS stop on W 81st St at Central Park West is temporarily closed; please use the nearby stop on W 81st St at Columbus Ave
+- paragraph:
+  - paragraph:
+    - link "See a map":
+      - /url: https://new.mta.info/sites/default/files/2024-06/M79%20SBS%20stop%20change%20on%20W%2081%20and%20CPW%20.png
+    - text: of this stop change.
+  - paragraph
+  - paragraph:
+    - strong: What's happening?
+  - paragraph: /Elevator construction at the \d+ St Subway Station/
 - list:
   - listitem:
     - button "view full Full Route":
