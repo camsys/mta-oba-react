@@ -24,7 +24,7 @@ async function searchFromSuggestions(page: Page, term: string, expected: string,
   await page.getByRole('button', { name: 'clear search button' }).click();
   await searchBox(page).fill(term);
   // Arrow keys pressed before the suggestions arrive pick a different one, or none.
-  await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(page.getByRole('listbox').first()).toBeVisible();
   await expect(page.getByRole('option', { name: expected, exact: true })).toBeVisible();
   for (const key of keys) await press(page, searchBox(page), key);
   await press(page, searchBox(page), 'Enter');
