@@ -1,6 +1,6 @@
 {
   "name": "mta-oba-react",
-  "version": "1.0.6",
+  "version": "1.0.11",
   "description": "",
   "main": "index.tsx",
   "scripts": {
@@ -12,7 +12,9 @@
     "acceptTracking": "node logger.js",
     "test:e2e": "playwright test",
     "test:e2e:docker": "scripts/e2e-docker.sh",
-    "test:e2e:record": "SIRI_MODE=record ENV_ADDRESS=app.sandbox.obanyc.com playwright test"
+    "test:e2e:record": "SIRI_MODE=record ENV_ADDRESS=app.sandbox.obanyc.com playwright test",
+    "preversion": "npm audit --audit-level=high || (echo 'npm audit required to proceed' && exit 1)",
+    "version": "node scripts/sync-version.mjs && git add public/version.json"
   },
   "keywords": [],
   "author": "",
