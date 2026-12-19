@@ -46,3 +46,33 @@ test('favorites saved before 1.0.3 still load', async ({ page, baseURL }) => {
   await expect(b44Favorite(page)).toBeVisible();
   expect(await cookieNames(page)).toEqual(['B44', 'favoritesIds']);
 });
+
+const route = (id: string, color: string, title: string, description: string) => ({
+  color,
+  routeId: { agency: 'MTA NYCT', id },
+  routeTitle: title,
+  description,
+  datumId: { agency: 'MTA NYCT', id },
+  datumName: title,
+});
+const b44AndB63AsSavedBefore1_0_3 = encodeURIComponent(
+  JSON.stringify({
+    favorites: [
+      route('B44', 'B933AD', 'B44 Sheepshead Bay - Williamsburg', 'via Nostrand Av'),
+      route('B63', '006CB7', 'B63 Bay Ridge - Cobble Hill', 'via 5th Av / Atlantic Av'),
+    ],
+  }),
+);
+const favoriteTitles = (page: Page) =>
+  page
+    .getByRole('heading', { name: 'Favorites:' })
+    .locator('xpath=following-sibling::div[1]')
+    .getByRole('heading', { level: 3 });
+
+test('the order of favorites', async ({ page, baseURL, checkpoint }) => {
+  await page.context().addCookies([{ name: 'favorites', value: b44AndB63AsSavedBefore1_0_3, url: baseURL! }]);
+  await page.goto('/?search=View+Favorites');
+  await expect(favoriteTitles(page)).toHaveText([/^B44 /, /^B63 /]);
+  await checkpoint('two-routes');
+  await expect(page.getByRole('button', { name: 'Sort favorites' })).toHaveCount(0);
+});
