@@ -55,10 +55,19 @@ const route = (id: string, color: string, title: string, description: string) =>
   datumId: { agency: 'MTA NYCT', id },
   datumName: title,
 });
-const b44AndB63AsSavedBefore1_0_3 = encodeURIComponent(
+const leeAvRossSt = {
+  name: 'LEE AV/ROSS ST',
+  longLat: [40.705599, -73.9599],
+  id: { agency: 'MTA', id: '303511' },
+  stopDirection: 'SE',
+  datumId: { agency: 'MTA', id: '303511' },
+  datumName: 'LEE AV/ROSS ST',
+};
+const threeFavoritesAsSavedBefore1_0_3 = encodeURIComponent(
   JSON.stringify({
     favorites: [
       route('B44', 'B933AD', 'B44 Sheepshead Bay - Williamsburg', 'via Nostrand Av'),
+      leeAvRossSt,
       route('B63', '006CB7', 'B63 Bay Ridge - Cobble Hill', 'via 5th Av / Atlantic Av'),
     ],
   }),
@@ -70,9 +79,9 @@ const favoriteTitles = (page: Page) =>
     .getByRole('heading', { level: 3 });
 
 test('the order of favorites', async ({ page, baseURL, checkpoint }) => {
-  await page.context().addCookies([{ name: 'favorites', value: b44AndB63AsSavedBefore1_0_3, url: baseURL! }]);
+  await page.context().addCookies([{ name: 'favorites', value: threeFavoritesAsSavedBefore1_0_3, url: baseURL! }]);
   await page.goto('/?search=View+Favorites');
-  await expect(favoriteTitles(page)).toHaveText([/^B44 /, /^B63 /]);
-  await checkpoint('two-routes');
+  await expect(favoriteTitles(page)).toHaveText([/^B44 /, 'LEE AV/ROSS ST', /^B63 /]);
+  await checkpoint('three-favorites');
   await expect(page.getByRole('button', { name: 'Sort favorites' })).toHaveCount(0);
 });
