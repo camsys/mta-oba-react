@@ -37,7 +37,8 @@ test('a nearby stop card where SIM10 has no buses, scheduled in one direction an
   await showStops.click();
   await stop402143.click();
   await expect(card.getByRole('button', { name: 'view route SIM10', exact: true })).toBeVisible();
-  await expect(card.getByRole('button', { name: /^view route SIM10/ })).toHaveCount(1);
+  await expect(card.getByRole('button', { name: 'view route SIM10 to ELTINGVILLE TRANS CTR via HYLAN via RICH', exact: true })).toBeVisible();
+  await expect(card.getByRole('button', { name: /^view route SIM10/ })).toHaveCount(2);
   await card.getByRole('button', { name: 'view route SIM10', exact: true }).scrollIntoViewIfNeeded();
   await checkpoint('stop-402143-open');
 });

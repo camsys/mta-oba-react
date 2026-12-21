@@ -24,7 +24,7 @@
   - text: ""
 - list:
   - listitem: /Stopcode \d+/
-- heading "No Service at this time for:" [level=4]
+- heading "No scheduled service at this time for:" [level=4]
 - list:
   - listitem:
     - button "view route B44"

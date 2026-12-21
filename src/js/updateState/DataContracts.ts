@@ -105,6 +105,7 @@ export interface SiriResponse {
 
 export interface SiriWrapper {
     siri?: SiriResponse;
+    stop?: SearchStopData;
 }
 
 

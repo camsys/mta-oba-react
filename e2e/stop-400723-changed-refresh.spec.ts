@@ -51,9 +51,11 @@ async function loadThenRefresh(page: Page, checkpoint: (name: string) => Promise
 test('stop 400723 after a refresh where M55 has no buses and SIM7 is scheduled', async ({ page, checkpoint, advance }) => {
   await laterRefreshesReturn(page, 200, m55GoneAndSim7Scheduled());
   await loadThenRefresh(page, checkpoint, advance);
-  await expect(m55Buses(page)).toHaveCount(3);
-  await expect(page.getByRole('heading', { name: 'No Service at this time for:' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'view route SIM7' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Toggle M55 to 44 ST 6 AV' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'No buses en-route to this stop for:' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'view route M55 to 44 ST 6 AV', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'view route SIM7 to GREENWICH VILLAGE via WEST ST via 6 AV', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'view route SIM9', exact: true })).toBeVisible();
   await checkpoint('after-refresh');
 });
 
@@ -61,6 +63,7 @@ test('stop 400723 after a refresh that returns an error', async ({ page, checkpo
   await laterRefreshesReturn(page, 500, JSON.stringify({ code: 500, text: 'Internal Server Error' }));
   await loadThenRefresh(page, checkpoint, advance);
   await expect(m55Buses(page)).toHaveCount(3);
-  await expect(page.getByRole('heading', { name: 'No Service at this time for:' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'No scheduled service at this time for:' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'view route SIM7', exact: true })).toBeVisible();
   await checkpoint('after-failed-refresh');
 });

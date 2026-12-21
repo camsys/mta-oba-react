@@ -740,7 +740,7 @@ export class Card {
 
 
 
-export type VehicleStateUpdateValue = Map<string, VehicleRtInterface | ServiceAlertInterface[]> | Map<string, VehicleRtInterface[]> | string | undefined;
+export type VehicleStateUpdateValue = Map<string, VehicleRtInterface | ServiceAlertInterface[]> | Map<string, VehicleRtInterface[]> | Map<string, boolean> | string | undefined;
 
 export interface VehicleStateObject {
     renderCounter: number;
