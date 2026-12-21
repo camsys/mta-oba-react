@@ -113,3 +113,18 @@ test('the order of favorites', async ({ page, baseURL, checkpoint }) => {
   await expect(favoriteTitles(page)).toHaveText(['LEE AV/ROSS ST', /^B63 /, /^B44 /]);
   await expect(move(page, b63, 'up')).toHaveCount(0);
 });
+
+test('favorites saved in cookies from 1.0.3 on still load', async ({ page, baseURL }) => {
+  await page.context().addCookies([
+    { name: 'favoritesIds', value: encodeURIComponent('B63,303511'), url: baseURL! },
+    {
+      name: 'B63',
+      value: encodeURIComponent(JSON.stringify(route('B63', '006CB7', b63, 'via 5th Av / Atlantic Av'))),
+      url: baseURL!,
+    },
+    { name: '303511', value: encodeURIComponent(JSON.stringify(leeAvRossSt)), url: baseURL! },
+  ]);
+  await page.goto('/?search=View+Favorites');
+  await expect(favoriteTitles(page)).toHaveText([/^B63 /, 'LEE AV/ROSS ST']);
+  expect(await cookieNames(page)).toEqual(['303511', 'B63', 'favoritesIds']);
+});
