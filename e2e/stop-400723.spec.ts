@@ -1,4 +1,4 @@
-import { expect, test } from './support/fixtures';
+import { expect, skipBackgroundRefresh, test } from './support/fixtures';
 import { key, vehicle } from './support/steps';
 
 test.use({ recording: 'stop-400723' });
@@ -11,6 +11,7 @@ test('open and close the routes on stop 400723, by keyboard and mouse', async ({
   // The draft named buses by vehicle ID (9592, 9668, 7600), which is live data; vehicle() names
   // the same links by their position under the route.
 
+  await skipBackgroundRefresh(page);
   await page.goto('/?search=400723');
   await checkpoint('loaded');
   await expect(page.getByRole('button', { name: 'view full Full Route' }).first()).toHaveCSS('color', 'rgb(58, 58, 73)');

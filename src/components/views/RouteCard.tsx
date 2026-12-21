@@ -9,6 +9,7 @@ import {
     SearchMatch, EnhancedStopInterface, RouteMatch,
     Card,
     VehicleStateObject,
+    VehicleRtInterface,
     AgencyAndId,
     primaryDelimiter
 } from "../../js/updateState/DataModels";
@@ -25,23 +26,26 @@ import { RouteCardHeader, RouteCardHeaderMany } from "./CardHeaderComponents";
 import { UnderlineOnFocusElement } from "../shared/common";
 
 export function RouteStopComponent
-({stopDatum, routeId, index}:{stopDatum:EnhancedStopInterface,routeId:AgencyAndId,index:string}):JSX.Element{
+({stopDatum, routeId, directionId, index}:{stopDatum:EnhancedStopInterface,routeId:AgencyAndId,directionId:string,index:string}):JSX.Element{
 
     const { highlightId } = useHighlight();
     const {vehicleState} = useVehicleState()
     const { search } = useNavigation();
     let routeName=routeId.id
 
+    // Vehicles are keyed by next stop only. On routes where one stop serves both
+    // directions (e.g. QM5), keep just the vehicles travelling in this direction,
+    // or the same bus shows up in both direction lists (NYCUI-609).
     // todo: please clean up when moving to easier keys for vehicle state
-    let vehicleData=null
+    let vehicleData: VehicleRtInterface[] | null = null
     let vehicleChildComponents = vehicleState[(routeName + stopSortedDataIdentifier) as keyof VehicleStateObject];
     let hasVehicleChildren = vehicleChildComponents!==null && typeof vehicleChildComponents!=="undefined"
     if (vehicleChildComponents instanceof Map) {
         //todo: should just use the datumId for key
         const datumId = stopDatum.datumId.toString();
-        hasVehicleChildren = vehicleChildComponents.has(datumId);
-        // todo: we know it is one of the other because of which key we used, yes this needs to be fixed
-        vehicleData = vehicleChildComponents.get(datumId) as Map<string,VehicleStateObject> | null;
+        vehicleData = ((vehicleChildComponents.get(datumId) ?? []) as VehicleRtInterface[])
+            .filter((vehicleDatum) => vehicleDatum.direction === directionId)
+        hasVehicleChildren = vehicleData.length > 0
     }
 
     let uniqueId = stopDatum.name + "_" + stopDatum.id + "_"+index
@@ -94,7 +98,7 @@ export const RouteDirection = ({datum,color,collapsed}: { datum: RouteDirectionI
                     {
                         datum.routeStopComponentsData.map(
                             (stopDatum,index) =>{
-                                return <RouteStopComponent stopDatum={stopDatum} routeId = {datum.datumId} index={index.toString()} key = {index}/>})
+                                return <RouteStopComponent stopDatum={stopDatum} routeId = {datum.datumId} directionId = {datum.directionId} index={index.toString()} key = {index}/>})
                     }
                 </ul>
             </div>

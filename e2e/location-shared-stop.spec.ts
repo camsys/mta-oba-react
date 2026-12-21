@@ -14,7 +14,7 @@ test('BM2 stop served in both directions', async ({ page, checkpoint }) => {
   await page.goto('/?search=40.738933,-73.979874');
   await bm2.click();
   await expect(busesAt(toCanarsie)).toHaveCount(2);
-  await expect(busesAt(toMidtown)).toHaveCount(2);
+  await expect(busesAt(toMidtown)).toHaveCount(0);
 
   await toMidtown.click();
   await waitForTogglesToSettle(page);

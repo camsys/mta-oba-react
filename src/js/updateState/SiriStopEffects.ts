@@ -117,11 +117,9 @@ const fetchAndProcessStopMonitoring = async ([stopId, targetAddress]: [string, s
             log.info("reading serviceAlert & vehicle for stop from " + targetAddress)
             let processedData: [[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined], boolean] = extractData(stopId,siri)
             let update = processedData[1]
-            if(update){
-                log.info("should update stop serviceAlert & vehicle state?",update)
-                return processedData[0]
-            }
-            return null
+            log.info("should update stop serviceAlert & vehicle state?",update)
+            // return it even with no vehicles, so the stop card can tell the call came back empty vs hasn't come back yet
+            return processedData[0]
         })
         .catch((error: Error) => {
             log.error(error);
@@ -172,6 +170,7 @@ const siriGetAndSetVehicles = (targetAddresses: [string, string][], vehicleState
                 // before backend support for timing
                 // todo: pls fix w/ proper backend support
                 let dataObj: Record<string, VehicleStateUpdateValue> = {}
+                dataObj[stopId + updatedTimeIdentifier] = lastCallTime
                 if(stopsToExtendedVehiclesMap.get(stopId) !== null &&  stopsToExtendedVehiclesMap.get(stopId) !== undefined){
                     log.info("siri stop data found: ", stopsToExtendedVehiclesMap.get(stopId))
                     Object.entries((stopsToExtendedVehiclesMap.get(stopId) as unknown as Record<string, VehicleRtInterface>)).forEach(

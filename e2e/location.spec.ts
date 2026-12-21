@@ -1,4 +1,4 @@
-import { expect, test } from './support/fixtures';
+import { expect, skipBackgroundRefresh, test } from './support/fixtures';
 import { bus, key } from './support/steps';
 
 test.use({ recording: 'location' });
@@ -27,6 +27,7 @@ test('keyboard through nearby routes and stops for a location', async ({ page, c
   // The draft named buses by vehicle ID (5887, 5329, 5861), which is live data; bus() names the
   // same links by their position under the direction.
 
+  await skipBackgroundRefresh(page);
   await page.goto('/?search=40.738933,-73.979874');
   await checkpoint('loaded');
 

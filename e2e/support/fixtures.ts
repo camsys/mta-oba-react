@@ -52,6 +52,14 @@ export async function waitForTogglesToSettle(page: Page) {
   );
 }
 
+export async function skipBackgroundRefresh(page: Page) {
+  await page.addInitScript(() => {
+    const setInterval = window.setInterval;
+    window.setInterval = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) =>
+      (timeout ?? 0) >= 30_000 ? 0 : setInterval(handler, timeout, ...args)) as typeof window.setInterval;
+  });
+}
+
 // Set by scripts/e2e-mutate.sh; the spec is then expected to fail.
 const MUTATION_CSS = process.env.E2E_MUTATION_CSS || undefined;
 const MUTATION_STYLE_ID = 'e2e-mutation';

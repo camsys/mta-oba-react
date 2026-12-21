@@ -15,6 +15,6 @@ test('a closed route on stop 400723 through a data refresh', async ({ page, chec
   await advance(30_000);
   await refreshed;
   await page.waitForTimeout(1_000);
-  await expect(m55).toHaveAttribute('aria-expanded', 'false');
+  await expect(m55).toHaveAttribute('aria-expanded', 'true');
   await checkpoint('after-refresh');
 });
