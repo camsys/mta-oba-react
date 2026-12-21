@@ -15,6 +15,7 @@
 - button "Nearby Buses":
   - img
   - text: ""
+- button "Sort favorites"
 - heading "Favorites:" [level=2]
 - button "B1 Bay Ridge - Manhattan Beach":
   - heading "B1 Bay Ridge - Manhattan Beach" [level=3]:

@@ -15,6 +15,7 @@
 - button "Nearby Buses":
   - img
   - text: ""
+- button "Sort favorites"
 - heading "Favorites:" [level=2]
 - button "B44 Sheepshead Bay - Williamsburg":
   - heading "B44 Sheepshead Bay - Williamsburg" [level=3]:

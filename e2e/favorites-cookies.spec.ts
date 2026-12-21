@@ -78,10 +78,38 @@ const favoriteTitles = (page: Page) =>
     .locator('xpath=following-sibling::div[1]')
     .getByRole('heading', { level: 3 });
 
+const b44 = 'B44 Sheepshead Bay - Williamsburg';
+const b63 = 'B63 Bay Ridge - Cobble Hill';
+const sortButton = (page: Page) => page.getByRole('button', { name: 'Sort favorites' });
+const move = (page: Page, name: string, direction: 'up' | 'down') =>
+  page.getByRole('button', { name: `Move ${name} ${direction} in favorites` });
+const favoritesIdsCookie = async (page: Page) =>
+  decodeURIComponent((await page.context().cookies()).find((cookie) => cookie.name === 'favoritesIds')!.value);
+
 test('the order of favorites', async ({ page, baseURL, checkpoint }) => {
   await page.context().addCookies([{ name: 'favorites', value: threeFavoritesAsSavedBefore1_0_3, url: baseURL! }]);
   await page.goto('/?search=View+Favorites');
   await expect(favoriteTitles(page)).toHaveText([/^B44 /, 'LEE AV/ROSS ST', /^B63 /]);
   await checkpoint('three-favorites');
-  await expect(page.getByRole('button', { name: 'Sort favorites' })).toHaveCount(0);
+  await expect(move(page, b44, 'up')).toHaveCount(0);
+
+  await sortButton(page).click();
+  await checkpoint('sorting');
+  await move(page, b44, 'up').click();
+  await move(page, b63, 'down').click();
+  await expect(favoriteTitles(page)).toHaveText([/^B44 /, 'LEE AV/ROSS ST', /^B63 /]);
+  expect(await favoritesIdsCookie(page)).toBe('B44,303511,B63');
+
+  await move(page, 'LEE AV/ROSS ST', 'up').click();
+  await expect(favoriteTitles(page)).toHaveText(['LEE AV/ROSS ST', /^B44 /, /^B63 /]);
+  await move(page, b44, 'down').click();
+  await expect(favoriteTitles(page)).toHaveText(['LEE AV/ROSS ST', /^B63 /, /^B44 /]);
+  expect(await favoritesIdsCookie(page)).toBe('303511,B63,B44');
+
+  await sortButton(page).click();
+  await expect(move(page, b63, 'up')).toHaveCount(0);
+
+  await page.reload();
+  await expect(favoriteTitles(page)).toHaveText(['LEE AV/ROSS ST', /^B63 /, /^B44 /]);
+  await expect(move(page, b63, 'up')).toHaveCount(0);
 });

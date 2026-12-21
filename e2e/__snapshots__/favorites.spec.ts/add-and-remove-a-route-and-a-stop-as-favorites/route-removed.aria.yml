@@ -15,6 +15,7 @@
 - button "Nearby Buses":
   - img
   - text: ""
+- button "Sort favorites"
 - heading "Favorites:" [level=2]
 - button "LEE AV/ROSS ST":
   - heading "LEE AV/ROSS ST" [level=3]:

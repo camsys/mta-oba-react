@@ -15,6 +15,7 @@
 - button "Nearby Buses":
   - img
   - text: ""
+- button "Sort favorites"
 - heading "Favorites:" [level=2]
 - emphasis: No favorites found.
 - text: Your favorite bus stops and bus routes will be listed here.
