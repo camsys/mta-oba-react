@@ -1,3 +1,6 @@
+- button "Dismiss announcement"
+- link /The Spring \d+ Customers Count survey is live! Share your feedback here for a chance to win a \$\d+ OMNY card\./:
+  - /url: https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14
 - banner:
   - link "MTA Bus Time Home":
     - /url: "#"
@@ -15,7 +18,7 @@
 - button "Nearby Buses":
   - img
   - text: ""
-- button "Sort favorites"
+- button "Reorder favorites"
 - heading "Favorites:" [level=2]
 - emphasis: No favorites found.
 - text: Your favorite bus stops and bus routes will be listed here.

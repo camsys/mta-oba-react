@@ -4,6 +4,7 @@ import { expect, test } from './support/fixtures';
 test.use({ recording: 'favorites' });
 
 const surveyLink = (page: Page) => page.getByRole('link', { name: /Spring 2026 Customers Count survey/ });
+const dismiss = (page: Page) => page.getByRole('button', { name: 'Dismiss announcement' });
 const searchBox = (page: Page) => page.getByRole('textbox', { name: 'Route, intersection, or stop' });
 
 async function openB44(page: Page) {
@@ -21,5 +22,22 @@ test('the survey banner', async ({ page, checkpoint }) => {
 
   await openB44(page);
   await checkpoint('b44');
+  await expect(surveyLink(page)).toBeVisible();
+
+  await page.clock.setSystemTime(new Date());
+  await dismiss(page).click();
   await expect(surveyLink(page)).toHaveCount(0);
+  const dismissed = (await page.context().cookies()).find((cookie) => cookie.name === 'surveyBannerDismissed');
+  expect(dismissed?.value).toBe('true');
+  const now = await page.evaluate(() => Date.now());
+  expect(Math.round((dismissed!.expires * 1000 - now) / 86_400_000)).toBe(2);
+
+  await page.getByRole('link', { name: 'MTA Bus Time Home' }).click();
+  await expect(searchBox(page)).toBeVisible();
+  await expect(surveyLink(page)).toHaveCount(0);
+
+  await page.reload();
+  await expect(searchBox(page)).toBeVisible();
+  await expect(surveyLink(page)).toHaveCount(0);
+  await expect(dismiss(page)).toHaveCount(0);
 });

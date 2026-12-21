@@ -1,3 +1,6 @@
+- button "Dismiss announcement"
+- link /The Spring \d+ Customers Count survey is live! Share your feedback here for a chance to win a \$\d+ OMNY card\./:
+  - /url: https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14
 - banner:
   - link "MTA Bus Time Home":
     - /url: "#"
@@ -212,7 +215,7 @@
         - text: 1 minute, < 1 stop away
         - link /\d+/:
           - /url: "#"
-- button "Toggle B1 to MANHATTAN BEACH KINGSBORO CC Open / Closed":
+- button "Toggle B1 to MANHATTAN BEACH KINGSBORO CC Open / Closed" [expanded]:
   - text: ""
   - strong: MANHATTAN BEACH KINGSBORO CC
 - list:

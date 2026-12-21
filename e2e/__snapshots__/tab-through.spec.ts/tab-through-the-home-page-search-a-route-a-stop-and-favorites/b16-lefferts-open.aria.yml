@@ -1,3 +1,6 @@
+- button "Dismiss announcement"
+- link /The Spring \d+ Customers Count survey is live! Share your feedback here for a chance to win a \$\d+ OMNY card\./:
+  - /url: https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14
 - banner:
   - link "MTA Bus Time Home":
     - /url: "#"
@@ -236,7 +239,7 @@
   - listitem:
     - link "SHORE RD/4 AV":
       - /url: "#"
-- button "Toggle B16 to LEFFERTS GARDENS PROSPECT PK STA Open / Closed":
+- button "Toggle B16 to LEFFERTS GARDENS PROSPECT PK STA Open / Closed" [expanded]:
   - text: ""
   - strong: LEFFERTS GARDENS PROSPECT PK STA
 - list:

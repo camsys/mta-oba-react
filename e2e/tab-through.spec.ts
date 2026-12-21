@@ -57,6 +57,7 @@ test('tab through the home page, search, a route, a stop and favorites', async (
   await expect(page.getByRole('button', { name: 'All Routes Available' })).toBeVisible();
   await checkpoint('home');
   await key(body, 'Tab');
+  await key(page.getByRole('button', { name: 'Dismiss announcement' }), 'Tab');
   await key(page.locator('.beta-bar').getByRole('link'), 'Tab');
   await key(page.getByRole('link', { name: 'MTA Bus Time Home' }), 'Tab');
   await key(page.getByRole('link', { name: 'MTA Home', exact: true }), 'Tab');
@@ -158,7 +159,7 @@ test('tab through the home page, search, a route, a stop and favorites', async (
   await checkpoint('favorites-b1');
   await key(favorites, 'Tab');
   await key(nearby, 'Tab');
-  await key(page.getByRole('button', { name: 'Sort favorites' }), 'Tab');
+  await key(page.getByRole('button', { name: 'Reorder favorites' }), 'Tab');
   await key(page.getByRole('button', { name: 'B1 Bay Ridge - Manhattan Beach' }), 'Enter');
   await expect(b1ToManhattanBeach).toBeVisible();
   await checkpoint('b1-from-favorites');

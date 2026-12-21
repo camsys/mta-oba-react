@@ -1,3 +1,6 @@
+- button "Dismiss announcement"
+- link /The Spring \d+ Customers Count survey is live! Share your feedback here for a chance to win a \$\d+ OMNY card\./:
+  - /url: https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14
 - banner:
   - link "MTA Bus Time Home":
     - /url: "#"
@@ -22,7 +25,7 @@
 - list:
   - listitem: /Stopcode \d+/
 - heading "Buses en-route:" [level=4]
-- button /Toggle M55 to \d+ ST 6 AV/:
+- button /Toggle M55 to \d+ ST 6 AV/ [expanded]:
   - strong: M55
   - text: ""
 - list:

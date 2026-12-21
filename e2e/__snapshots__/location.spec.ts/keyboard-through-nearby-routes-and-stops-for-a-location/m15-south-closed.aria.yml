@@ -1,3 +1,6 @@
+- button "Dismiss announcement"
+- link /The Spring \d+ Customers Count survey is live! Share your feedback here for a chance to win a \$\d+ OMNY card\./:
+  - /url: https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14
 - banner:
   - link "MTA Bus Time Home":
     - /url: "#"
@@ -18,7 +21,7 @@
 - heading "Nearby:" [level=2]
 - button "Show nearby routes (currently visible)" [expanded] [pressed]: Routes
 - button "Show nearby stops (currently hidden)": Stops
-- button "Toggle M15 M15 East Harlem - South Ferry open/close":
+- button "Toggle M15 M15 East Harlem - South Ferry open/close" [expanded]:
   - img
   - text: ""
 - list:
@@ -257,7 +260,7 @@
   - listitem:
     - link /E \d+ ST\/2 AV/:
       - /url: "#"
-- button "Toggle M15 to SOUTH FERRY via 2 AV Open / Closed" [expanded]:
+- button "Toggle M15 to SOUTH FERRY via 2 AV Open / Closed":
   - text: ""
   - strong: SOUTH FERRY via 2 AV
 - list:
