@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import log from 'loglevel';
 import {MapComponent} from './MapComponent';
 import ErrorBoundary from "../util/errorBoundary";
-import ReactLeafletGoogleLayer from "react-leaflet-google-layer";
 import RefreshComponent from "../views/RefreshComponent";
 import {useContext} from "react";
 import {useCardState} from "../util/CardStateComponent";
@@ -10,7 +9,6 @@ import {Card, CardType} from "../../js/updateState/DataModels";
 import {useMapDisplayState} from "../util/MapDisplayStateComponent";
 import {useSiri} from "../../js/updateState/getSiri";
 import {noMapNeededCardTypes} from "../../js/updateState/NavigationEffect";
-import { useNavigation } from 'react-router';
 
 
 
@@ -23,9 +21,9 @@ export function MapWrapper  () : JSX.Element {
         const newMapOpenState = !mapIsOpen
         setMapIsOpen(newMapOpenState)
         // If opening the map, kick off updateSiriRouteEffect
-        if (newMapOpenState) {
-            updateSiriRouteEffect()
-        }
+        // if (newMapOpenState) {
+        //     updateSiriRouteEffect()
+        // }
         return null
     }
 

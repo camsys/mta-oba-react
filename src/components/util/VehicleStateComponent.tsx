@@ -82,6 +82,7 @@ const serviceAlertDataIdentifier = "_serviceAlertData"
 const updatedTimeIdentifier = "_updatedAt"
 const stopSortedDataIdentifier = "_vehicleDataSortedByStop"
 const stopSortedFutureVehicleDataIdentifier = "_stopSortedFutureVehicleDataIdentifier"
+const upcomingServiceIdentifier = "_upcomingService"
 
 export { VehicleStateProvider,
     VehicleStateContext,
@@ -94,4 +95,5 @@ export { VehicleStateProvider,
     serviceAlertDataIdentifier,
     stopSortedDataIdentifier,
     stopSortedFutureVehicleDataIdentifier,
+    upcomingServiceIdentifier,
     shortenRoute};

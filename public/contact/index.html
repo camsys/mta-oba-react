@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- GA_TAG_INJECTION_MARKER: replaced at build time by webpack.config.js -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MTA Bus Time | Contact</title>
@@ -19,11 +20,11 @@
         <a href="/" aria-label="MTA Bus Time Home" class="logo-link">
           <img id="logo" src="/img/bustime-logo.svg" alt="MTA Bus Time" class="logo"/>
         </a>
+        <div class="header-right">
         <nav>
             <ul class="menu">
                 <li><a href="/">Home</a></li>
                 <li><a href="/about/">About</a></li>
-                <li><a href="/contact/" class="active">Contact</a></li>
                 <li><a href="/developers/">Developers</a></li>
                 <li><a href="/help/">Help</a></li>
             </ul>
@@ -31,21 +32,20 @@
         <a href="https://www.mta.info/" target="_blank" aria-label="MTA Home" class="mta-logo-link">
           <img src="/img/mta-logo.svg" alt="MTA" class="mta-logo" />
         </a>
+        </div>
       </div>
     </header>
     <div class="main-content">
       <h1 class="page-title">Contact</h1>
       <div class="page-content card">
-      <h2>Contact</h2>
-
       <p>
-          For ALL bus feedback or complaints—whether regarding service quality, schedules, MTA Bus Time, or if you just have a question— 
-          <a href="https://contact.mta.info/s/customer-feedback" target="_blank">click here</a> and choose "Buses" from the dropdown.
+      For feedback or complaints about <b>bus service</b> – including service quality, schedules, employee performance, etc. – 
+      <a href="https://contact.mta.info/s/customer-feedback" target="_blank">click here</a>, choose "Buses" from the dropdown, and follow the prompts.
       </p>
 
       <p>
-          If your issue is <strong>specifically</strong> with the MTA Bus Time website (for example, if a bus on the road does not appear in Bus Time), 
-          please provide as much of the following information as you can so that we can research the issue:
+      For feedback or complaints <b>specifically</b> about the Bus Time website or text message service (for example, if a bus on the road does not appear in Bus Time, or other technical issue), 
+      <a href="https://contact.mta.info/s/customer-feedback" target="_blank">click here</a>, choose “MTA website, mobile app, and 511,” and when prompted, “Bus Time.” Please provide as much of the following information as you can so that we can research the issue:
       </p>
 
       <ul>
@@ -54,11 +54,26 @@
           <li>Bus stop and/or route number</li>
           <li>Type of computer or device you used (e.g., Windows, Mac, iPhone, Android, etc.)</li>
           <li>The web browser (and version) you were using</li>
-          <li>If you think it would help, explain the problem and include a screenshot</li>
+          <li>Explain the problem and include a screenshot if possible</li>
       </ul>
 
       </div>
     </div>
+  <div class="footer footer-nav" id="footer">
+    <nav>
+        <ul class="menu ">
+            <li class="footer-divider"><a href="https://bustime-classic.mta.info/" >Bus Time Classic</a></li>
+            <li><a href="//mta.info">MTA Website</a></li>
+            <li><a href="/help/text">Mobile Text Messages</a></li>
+            <li><a href="//cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts">Sign Up For Service Alerts</a></li>
+            <li><a href="/about">About Bus Time</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/help">Help</a></li>
+            <li><a href="//www.mta.info/privacy-policy">Privacy Policy</a></li>
+            <li><a href="//www.mta.info/terms-and-conditions">Terms &amp; Conditions</a></li>
+        </ul>
+    </nav>
+  </div>
   </div>
 </body>
 </html>

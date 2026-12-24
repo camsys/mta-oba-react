@@ -1,0 +1,71 @@
+- button "Dismiss announcement"
+- link /The Spring \d+ Customers Count survey is live! Share your feedback here for a chance to win a \$\d+ OMNY card\./:
+  - /url: https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: "#"
+    - img "MTA Bus Time"
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- combobox:
+  - textbox "Route, intersection, or stop code": /\d+/
+  - listbox
+- button "clear search button"
+- button "Favorites":
+  - img
+  - text: ""
+- button "Nearby Buses":
+  - img
+  - text: ""
+- heading "Stops:" [level=2]
+- heading "LEE AV/ROSS ST" [level=3]:
+  - img
+  - text: ""
+- list:
+  - listitem: /Stopcode \d+/
+- heading "No scheduled service at this time for:" [level=4]
+- list:
+  - listitem:
+    - button "view route B44"
+- paragraph:
+  - text: Text stopcode
+  - strong: /\d+/
+  - text: /to \d+ to receive an up-to-date list of buses en-route on your phone\./
+- list:
+  - listitem:
+    - button "Toggle favorites status for this Stop":
+      - img "add icon"
+      - text: Add Stop to Favorites
+- menu:
+  - listitem:
+    - button "Refresh the data": /Refresh \(updated 3:\d+ PM\)/
+- button "Toggle Google Translate Menu": TRANSLATE
+- link "Bus Time Classic":
+  - /url: https://bustime-classic.mta.info
+- navigation:
+  - list:
+    - listitem:
+      - link "MTA Website":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions

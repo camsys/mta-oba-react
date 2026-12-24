@@ -16,6 +16,8 @@ Var Name | Var Use | Default Value
 ALLOWED_HOST_ADDRESS | where this is being hosted |app-react.qa.obanyc.com
 ENV_ADDRESS | what OBA env the app gets data from |app.qa.obanyc.com
 
+Browser tests (Playwright): "npm run test:e2e". How they work, and how to write, record and snapshot a new one: e2e/README.md
+
 
 Theoretically this should work!
 
@@ -74,3 +76,16 @@ we freeze this branch 0.5.29-disrupt.3
 we merge in main
 we bump the version of main, and this branch:
 0.5.30-disrupt.3.1-SNAPSHOT
+
+--------
+
+How to deploy:
+- bump version to a release version (no snapshot)
+  - ensure package.json, package-lock.json, and public/version.json match your version
+- commit
+- tag that commit with the version
+- bump the version to snapshot
+- commit
+- push commits and tags
+- bump version in devops repo for the environment you want to change
+- kick off a jenkins build for the appropriate env

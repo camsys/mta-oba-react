@@ -1,0 +1,195 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: /
+    - img "MTA Bus Time"
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About":
+          - /url: /about/
+      - listitem:
+        - link "Developers":
+          - /url: /developers/
+      - listitem:
+        - link "Help":
+          - /url: /help/
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- list:
+  - listitem:
+    - link "Help":
+      - /url: /help/
+- heading "Frequently Asked Questions" [level=1]
+- menu:
+  - heading "Table of Contents" [level=2]
+  - list:
+    - listitem:
+      - link "MTA Bus Time Help":
+        - /url: /help/
+    - listitem:
+      - link "Click It":
+        - /url: /help/click/
+    - listitem:
+      - link "Text It":
+        - /url: /help/text/
+    - listitem:
+      - link "Scan It":
+        - /url: /help/scan/
+    - listitem:
+      - link "Troubleshooting":
+        - /url: /help/troubleshooting/
+    - listitem:
+      - link "Frequently Asked Questions":
+        - /url: /help/faq/
+    - listitem:
+      - link "Tips and Tricks":
+        - /url: /help/tips/
+    - listitem:
+      - link "Searching":
+        - /url: /help/search/
+    - listitem:
+      - link "Searching with SMS/Text":
+        - /url: /help/sms-search/
+    - listitem:
+      - link "Finding Your Bus Stop Code":
+        - /url: /help/finding-a-stop-code/
+    - listitem:
+      - link "Technology":
+        - /url: /help/technology/
+- paragraph:
+  - text: Below are frequently asked questions from users of MTA Bus Time. If your question hasn't been asked yet, and you don't see the answer on the
+  - link "About":
+    - /url: /about
+  - text: or
+  - link "Help":
+    - /url: /help
+  - text: pages,
+  - link "contact us with your question":
+    - /url: /contact
+  - text: .
+- list:
+  - listitem:
+    - text: ■
+    - link "How can I use this system while I'm out at the bus stop?":
+      - /url: "#HowCanIUseThisSystemWhileAtTheBusStop"
+  - listitem:
+    - text: ■
+    - link "Why does the MTA Bus Time system sometimes lag behind where I see the buses on the street?":
+      - /url: "#WhyDoesTheMTABusTimeSystemSometimesLag"
+  - listitem:
+    - text: ■
+    - link "Why did a bus that I saw on the street not show up in MTA Bus Time?":
+      - /url: "#WhyDidINotSeeABus"
+  - listitem:
+    - text: ■
+    - link "Can I bookmark my favorite route or stop?":
+      - /url: "#CanIBookmarkMyFavorites"
+  - listitem:
+    - text: ■
+    - link "Why does MTA Bus Time show parts of routes not being used for my trip?":
+      - /url: "#WhyDoesMTABusTimeShowPartsNotUsed"
+  - listitem:
+    - text: ■
+    - link /Why doesn’t MTA Bus Time tell me when service that isn’t \d+\/7 will resume\?/:
+      - /url: "#WhyDoesntBusTimeTellWhenServiceResumes"
+  - listitem:
+    - text: ■
+    - link "How does MTA Bus Time work?":
+      - /url: "#HowDoesMTABusTimeWork"
+  - listitem:
+    - text: ■
+    - link "How can I help improve MTA Bus Time?":
+      - /url: "#HowCanIHelpImproveMTABusTime"
+  - listitem:
+    - text: ■
+    - link "I am not able to access MTA Bus Time via SMS. What does \"Message Blocking Active\" mean?":
+      - /url: "#MessageBlocking"
+- heading "How can I use this system while I'm out at the bus stop?" [level=2]
+- paragraph:
+  - text: MTA Bus Time is available via any web browser on any iPhone, Android, or other Internet-enabled smartphone via
+  - link "Bus Time for Mobile":
+    - /url: /help/search/
+  - text: . You can also receive bus information via
+  - link "SMS text message":
+    - /url: /help/text/
+  - text: "by texting your bus stop code or nearby intersection to:"
+  - strong: /\d+/
+  - text: . Add the route number (e.g. B15) for best results.
+- paragraph:
+  - strong: Instructions
+  - text: ": To use it via text messaging just send your intersection and bus route the 6-digit bus stop code (located on the bus stop pole schedules) and bus route to"
+  - strong: /\d+/
+  - text: .
+- paragraph:
+  - text: To use it via smartphone, visit
+  - link "https://bustime-classic.mta.info":
+    - /url: /
+  - text: in your phone's browser. You can also try scanning the MTA Bus Time QR code located on the bus stop pole.
+- heading "Why does the MTA Bus Time system sometimes lag behind where I see the buses on the street?" [level=2]
+- paragraph: MTA Bus Time gets information from each bus frequently, but a weak wireless can occasionally cause updates to lag or skip, so please don't wait until the last second to go to your stop.
+- heading "Why did a bus that I saw on the street not show up in MTA Bus Time?" [level=2]
+- paragraph: The most likely cause of this problem is that the GPS/tracker hardware on the bus needs to be repaired. We aim to repair the hardware as quickly as possible, usually within a day or two.
+- paragraph:
+  - text: Of course, the hardware may be working fine and you may have experienced some other bug in the MTA Bus Time system. In any case, it helps us to hear from you about this type of problem, so please
+  - link "let us know":
+    - /url: /contact/
+  - text: about your experience using the MTA Bus Time system.
+- heading "Can I bookmark my favorite route or stop?" [level=2]
+- paragraph: Yes. There’s two ways.
+- paragraph: The easiest is, after selecting a route or stop, to clink the link that says “add to favorites”.
+- paragraph: You can also continue to simply bookmark the page after selecting your route or stop. The bookmark will bring you back to this page.
+- heading "Why does MTA Bus Time show parts of routes not being used for my trip?" [level=2]
+- paragraph: Not every trip on a route makes the exact same stops. Some routes have trips with different start or endpoint stops, and others have spurs that are only served on certain days or times, like when schools are open. But they are all part of the route at times.
+- heading /Why doesn’t MTA Bus Time tell me when service that isn’t \d+\/7 will resume\?/ [level=2]
+- paragraph:
+  - text: While The MTA provides quite a lot of overnight bus service, some routes are not served at all times of day – particularly the express routes. Bus Time has always been geared to answer the question “where is my bus and when will it arrive”, rather than be a trip planner or provide schedules.
+  - link "You can always check schedules for your route here":
+    - /url: https://www.mta.info/schedules#p228366
+  - text: .
+- heading "How does MTA Bus Time work?" [level=2]
+- paragraph:
+  - text: Please see the
+  - link "MTA Bus Time Technology":
+    - /url: /help/technology
+  - text: page.
+- heading "How can I help improve MTA Bus Time?" [level=2]
+- paragraph:
+  - text: To report any issues or make suggestions regarding MTA Bus Time,
+  - link "Contact Us":
+    - /url: /contact/
+  - text: .
+- heading "I am not able to access MTA Bus Time via SMS. What does \"Message Blocking Active\" mean?" [level=2]
+- paragraph: Your account with your wireless carrier has certain messages prohibited. You can usually re-enable this via your wireless carrier's website or by calling their customer support.
+- navigation:
+  - list:
+    - listitem:
+      - link "Bus Time Classic":
+        - /url: https://bustime-classic.mta.info/
+    - listitem:
+      - link "MTA Website":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions

@@ -32,6 +32,7 @@ import { SelectedStopComponent} from "./SelectedStop";
 import {SelectedVehicleComponent} from "./SelectedVehicleComponent";
 import { isCenteredOn,setMapLatLngAndZoom } from "../../utils/mapZoom";
 import { useMobileState } from "../util/MobileStateComponent";
+import { useMapDisplayState } from "../util/MapDisplayStateComponent";
 
 log.info("createRoutePolyline:", createRoutePolyline);
 log.info("createStopMarker:", createStopMarker);
@@ -588,7 +589,7 @@ const MapEvents = ({userHasAdjustedMapOffMainElement, selectedElementLocation}: 
         moveend: (e) => {
             if (e.originalEvent) {
                 // User manually panned or zoomed
-                console.log("User moved the map");
+                log.info("User moved the map");
                 if(selectedElementLocation.current){
                     log.info("checking if map is centered on selected element after user moved the map, selectedElementLocation",selectedElementLocation.current)
                     if(!isCenteredOn(map, selectedElementLocation.current?.lat, selectedElementLocation.current?.lng, map.getZoom())){
@@ -603,7 +604,7 @@ const MapEvents = ({userHasAdjustedMapOffMainElement, selectedElementLocation}: 
         },
         dragend: () => {
             // User specifically started a drag action
-            console.log("User is dragging");
+            log.info("User is dragging");
             if(!selectedElementLocation.current){
                 log.info("no selectedElementLocation, not setting userHasAdjustedMapOffMainElement to true")
                 return
@@ -741,6 +742,35 @@ export function RightClickSearchButton() {
   }
 
 
+const GoogleLayer = (): JSX.Element => {
+    const { mapIsOpen } = useMapDisplayState();
+    const [hasBeenActivated, setHasBeenActivated] = useState(false);
+
+    if (mapIsOpen && !hasBeenActivated) {
+        setHasBeenActivated(true);
+    }
+
+
+    if (!hasBeenActivated) {
+        return <></>;
+    }
+
+    return (
+        <div style={{ 
+            transition: 'opacity 0.5s ease-in-out', 
+            opacity: mapIsOpen ? 1 : 0,
+            pointerEvents: mapIsOpen ? 'auto' : 'none'
+        }}>
+            <ReactLeafletGoogleLayer
+                apiKey="AIzaSyA-PBbsL_sXOTfo2KbkVx8XkEfcIe48xzw"
+                type={'roadmap'}
+                styles={OBA.Config.mutedTransitStylesArray}
+            />
+        </div>
+    );
+};
+
+
 export const MapComponent = () :JSX.Element => {
     log.info("generating map")
 
@@ -759,12 +789,9 @@ export const MapComponent = () :JSX.Element => {
                 tabIndex={-1}
                 id="map"
                 zoomControl={false}
+                style={{backgroundColor: "#f3f3f3"}}
             >
-                <ReactLeafletGoogleLayer
-                    apiKey='AIzaSyA-PBbsL_sXOTfo2KbkVx8XkEfcIe48xzw'
-                    type={'roadmap'}
-                    styles={OBA.Config.mutedTransitStylesArray}
-                />
+                <GoogleLayer/>
                 <MapEvents userHasAdjustedMapOffMainElement={userHasAdjustedMapOffMainElement} selectedElementLocation={selectedElementLocation}/>
                 <RoutesAndStops/>
                 <Highlighted/>

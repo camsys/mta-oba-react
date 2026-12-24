@@ -33,8 +33,9 @@ export class AgencyAndId {
     }
 }
 
-export interface FavoritesCookie{
-    favorites : (StopInterface | RouteInterface)[]
+export interface FavoritesCookies{
+    favorites : (StopInterface | RouteInterface)[];
+    favoritesIds: AgencyAndId[];
 }
 
 
@@ -739,7 +740,7 @@ export class Card {
 
 
 
-export type VehicleStateUpdateValue = Map<string, VehicleRtInterface | ServiceAlertInterface[]> | Map<string, VehicleRtInterface[]> | string | undefined;
+export type VehicleStateUpdateValue = Map<string, VehicleRtInterface | ServiceAlertInterface[]> | Map<string, VehicleRtInterface[]> | Map<string, boolean> | string | undefined;
 
 export interface VehicleStateObject {
     renderCounter: number;

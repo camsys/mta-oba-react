@@ -3,7 +3,7 @@ import busStopIcon from "../../img/icon/bus-stop.svg"
 import {useCardState} from "../util/CardStateComponent";
 import {useNavigation} from "../../js/updateState/NavigationEffect";
 import {
-    stopSortedFutureVehicleDataIdentifier, updatedTimeIdentifier,
+    stopSortedFutureVehicleDataIdentifier, updatedTimeIdentifier, upcomingServiceIdentifier,
     useVehicleApproachingStops
 } from "../util/VehicleStateComponent";
 import ServiceAlertContainerComponent, {ServiceAlertSvg, useServiceAlert} from "./ServiceAlertContainerComponent";
@@ -29,6 +29,12 @@ import { StopCardHeader, StopCardHeaderMany } from "./CardHeaderComponents";
 import { UnderlineOnFocusElement } from '../shared/common';
 
 
+const getVehiclesEnRouteToStop = (vehiclesApproachingStopsState: any, routeDirectionDatum:RouteMatchDirectionInterface, stopId:string) : Array<VehicleRtInterface> | null =>{
+    let stopsToVehicles = vehiclesApproachingStopsState[routeDirectionDatum.datumId.toString() + "_"+routeDirectionDatum.directionId+stopSortedFutureVehicleDataIdentifier]
+    return typeof stopsToVehicles !== 'undefined' &&
+        stopsToVehicles.has("MTA_"+stopId)
+        ?stopsToVehicles.get("MTA_"+stopId):null
+}
 
 const MiniStopDirectionList =({routeDirectionDatum,stopId, }:{routeDirectionDatum:RouteMatchDirectionInterface,stopId:string}) : JSX.Element | null =>{
     let {getServiceAlert} = useServiceAlert();
@@ -37,10 +43,8 @@ const MiniStopDirectionList =({routeDirectionDatum,stopId, }:{routeDirectionDatu
     let routeAndDir = routeDirectionDatum.routeId + "_"+routeDirectionDatum.directionId
     let routeId = routeDirectionDatum.datumId.id;
     let hasServiceAlert = getServiceAlert({abbreviatedRouteId: routeId, routeAgencyAndId: routeDirectionDatum.routeId.toString(), routeAndDirection: routeAndDir})!==null;
-    let stopsToVehicles = vehiclesApproachingStopsState[routeAndDir+stopSortedFutureVehicleDataIdentifier]
-    let stopCardVehicleData = typeof stopsToVehicles !== 'undefined' &&
-        stopsToVehicles.has("MTA_"+stopId)
-        ?stopsToVehicles.get("MTA_"+stopId):null
+    log.info("checking for service alert in MiniStopDirectionList with id ",routeId," and identifier ",routeAndDir," result: ",hasServiceAlert);
+    let stopCardVehicleData = getVehiclesEnRouteToStop(vehiclesApproachingStopsState, routeDirectionDatum, stopId)
     if(stopCardVehicleData === null){
         log.info("StopCard no vehicle data, not showing MiniStopDirection")
         return null
@@ -96,18 +100,14 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
     const {vehiclesApproachingStopsState} = useVehicleApproachingStops()
     log.info("generating StopCard RouteDirection",routeDirectionDatum,vehiclesApproachingStopsState)
     let routeAndDir = routeDirectionDatum.datumId.toString() + "_" + routeDirectionDatum.directionId
-    let stopCardVehicleData = vehiclesApproachingStopsState[routeAndDir+stopSortedFutureVehicleDataIdentifier] as any
-
-    stopCardVehicleData = typeof stopCardVehicleData !== 'undefined' &&
-        stopCardVehicleData.has("MTA_"+stopId)
-            ?stopCardVehicleData.get("MTA_"+stopId):null
+    let stopCardVehicleData = getVehiclesEnRouteToStop(vehiclesApproachingStopsState, routeDirectionDatum, stopId)
     let routeId = routeDirectionDatum.datumId.id;
     let lastUpdateTime = stopCardVehicleData!==null
         ? OBA.Util.ISO8601StringToDate(vehiclesApproachingStopsState[routeAndDir+updatedTimeIdentifier]).getTime()
         : null
     let {getServiceAlert} = useServiceAlert();
     let hasServiceAlert = getServiceAlert({abbreviatedRouteId: routeId, routeAgencyAndId: routeDirectionDatum.routeId.toString(), routeAndDirection: routeAndDir})!==null
-    console.log("checking for service alert in StopCard.RouteDirection with id ",routeId," and identifier ",routeAndDir," and identifier ",routeAndDir," result: ",hasServiceAlert);
+    log.info("checking for service alert in StopCard.RouteDirection with id ",routeId," and identifier ",routeAndDir," and identifier ",routeAndDir," result: ",hasServiceAlert);
     log.info("StopCard RouteDirection stopCardVehicleData",stopCardVehicleData,lastUpdateTime)
 
 
@@ -159,7 +159,7 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
                 <div className="card-content collapse-content">
                     <ul className="approaching-buses">
                         {vehicleData.map((vehicleDatum,index)=>{
-                            if(index<3){return <VehicleComponent {...{vehicleDatum}} tabbable={0} key={index}/>}})}
+                            if(index<3){return <VehicleComponent {...{vehicleDatum}} tabbable={tabbable} key={index}/>}})}
                     </ul>
                     <ServiceAlertContainerComponent {...{abbreviatedRouteId: routeId, routeAgencyAndId: routeDirectionDatum.datumId.toString(), routeAndDirection: routeAndDir}} collapsed={!tabbable}/>
                     <ul className="menu icon-menu inner-card-menu">
@@ -171,7 +171,7 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
             </div>)
         })
     } catch (e) {
-        console.error("Error generating vehicleComponents",e)
+        log.error("Error generating vehicleComponents",e)
     }
 
 
@@ -180,6 +180,64 @@ const RouteDirection = ({routeDirectionDatum,stopId, collapsed}:
             {vehicleComponents}
         </React.Fragment>
 
+    )
+}
+
+
+type InactiveRouteItem = {key:string, routeId:AgencyAndId, destination:string|null, alert:boolean}
+
+const InactiveRouteList = ({stopMatch,collapsed}:{stopMatch:StopMatch,collapsed:boolean}) : JSX.Element | null=>{
+    const {vehiclesApproachingStopsState} = useVehicleApproachingStops()
+    const {search} = useNavigation()
+    let {getServiceAlert} = useServiceAlert()
+    log.info("generating StopCard InactiveRouteList",stopMatch)
+    // until this stop's real-time data arrives, every route would look inactive
+    if(vehiclesApproachingStopsState[stopMatch.id.toString() + updatedTimeIdentifier] === undefined){
+        return null
+    }
+    let stopId = stopMatch.id.id
+    // upcoming service is null for directions that don't serve this stop: search sets null and stop-for-id leaves them out (see SearchResultFactoryV2Impl in onebusaway-nyc)
+    let hasNoBuses = (dir:RouteMatchDirectionInterface) => getVehiclesEnRouteToStop(vehiclesApproachingStopsState, dir, stopId) === null
+    let refreshedService:Map<string,boolean>|undefined = vehiclesApproachingStopsState[stopMatch.id.toString() + upcomingServiceIdentifier]
+    let upcomingService = (dir:RouteMatchDirectionInterface) => refreshedService?.get(dir.datumId.toString() + "_" + dir.directionId)
+        ?? dir.routeDirectionComponentData?.hasUpcomingService
+    let isScheduled = (dir:RouteMatchDirectionInterface) => upcomingService(dir) === true
+    // same check as the alert icon on RouteDirection
+    let hasServiceAlert = (dir:RouteMatchDirectionInterface) => getServiceAlert({
+        abbreviatedRouteId: dir.datumId.id, routeAgencyAndId: dir.datumId.toString(), routeAndDirection: dir.datumId.toString() + "_" + dir.directionId})!==null
+    let noBusesItems = stopMatch.routeMatches.flatMap((route: RouteMatch) => route.directions
+        .filter((dir:RouteMatchDirectionInterface) => isScheduled(dir) && hasNoBuses(dir))
+        .map((dir:RouteMatchDirectionInterface) => ({key: dir.datumId.toString() + "_" + dir.directionId, routeId: dir.datumId,
+            destination: dir.destination, alert: hasServiceAlert(dir)})))
+    // a route is listed once if any direction is unscheduled, even if its other direction is in the list above
+    let notScheduledItems = stopMatch.routeMatches.flatMap((route: RouteMatch) => {
+        let unscheduled = route.directions.filter((dir:RouteMatchDirectionInterface) =>
+            upcomingService(dir) === false && hasNoBuses(dir))
+        return unscheduled.length === 0 ? [] : [{key: unscheduled[0].datumId.toString(), routeId: unscheduled[0].datumId,
+            destination: null, alert: unscheduled.some(hasServiceAlert)}]
+    })
+    const routeList = (heading:string, items:InactiveRouteItem[], className:string) => items.length === 0 ? null : (
+        <div className="inactive-routes">
+            <h4 className="mb-1">{heading}</h4>
+            <ul className={"inactive-route-links " + className}>
+                {items.map(item => {
+                    let shortName = item.routeId.id
+                    return <li key={item.key}>
+                        <button onClick={() => search(item.routeId)} tabIndex={collapsed?-1:0}
+                                aria-label={"view route " + shortName + (item.destination ? " to " + item.destination : "")
+                                    + (item.alert ? ", has service alert" : "")}>
+                            {item.destination ? <span><strong>{shortName}</strong> {item.destination}</span> : shortName}
+                            {item.alert?<ServiceAlertSvg/>:null}
+                        </button>
+                    </li>})}
+            </ul>
+        </div>
+    )
+    return (
+        <React.Fragment>
+            {routeList("No buses en-route to this stop for:", noBusesItems, "with-destination")}
+            {routeList("No scheduled service at this time for:", notScheduledItems, "")}
+        </React.Fragment>
     )
 }
 
@@ -211,13 +269,17 @@ function CardDetails({stopMatch}:{stopMatch:StopMatch}) : JSX.Element{
 
 export function StopCardContent({stopMatch,collapsed}: { stopMatch: StopMatch, collapsed: boolean }):JSX.Element{
     log.info("generating StopCardContent",stopMatch, collapsed)
+    const {vehiclesApproachingStopsState} = useVehicleApproachingStops()
+    let hasBusesEnRoute = stopMatch.routeMatches.some((route: RouteMatch) => route.directions.some((dir:RouteMatchDirectionInterface) =>
+        getVehiclesEnRouteToStop(vehiclesApproachingStopsState, dir, stopMatch.id.id) !== null))
     return(
         <React.Fragment>
             <CardDetails stopMatch={stopMatch}/>
-            <h4 className="mb-1">Buses en-route:</h4>
+            {hasBusesEnRoute ? <h4 className="mb-1">Buses en-route:</h4> : null}
             {stopMatch.routeMatches.map((route: RouteMatch)=>
                 route.directions.map((dir: RouteMatchDirectionInterface) => <RouteDirection key={uuidv4()} routeDirectionDatum={dir} stopId ={stopMatch.id.id} collapsed={collapsed}/>
                 ))}
+            <InactiveRouteList stopMatch={stopMatch} collapsed={collapsed}/>
             <div className="text-note">
                 <p>
                     Text stopcode <strong>{stopMatch.id.id}</strong> to 511123 to receive an up-to-date list of buses

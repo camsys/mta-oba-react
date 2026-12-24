@@ -11,6 +11,34 @@ const tracking_host_address = process.env.ALLOWED_HOST_ADDRESS ?
   "https://" + process.env.ALLOWED_HOST_ADDRESS :
   'http://localhost:8081'
 
+// Google Analytics tag, injected right after <head> in every page at build time.
+// Empty (the default) means no tag, so local/dev builds don't report to either property.
+const gaMeasurementId = process.env.GA_MEASUREMENT_ID ?? '';
+if (gaMeasurementId && !/^G-[A-Z0-9]+$/.test(gaMeasurementId)) {
+  throw new Error(`Invalid GA_MEASUREMENT_ID: ${gaMeasurementId}`);
+}
+// How long dismissing the survey banner lasts, in days. Accepts numbers joined by * and /
+// so short durations stay readable (e.g. 5/24/60 for 5 minutes in QA). Blank means 2.
+const betaBannerDismissExpr = (process.env.BETA_BANNER_DISMISS_DAYS || '2').trim();
+if (!/^\d+(\.\d+)?(\s*[*/]\s*\d+(\.\d+)?)*$/.test(betaBannerDismissExpr)) {
+  throw new Error(`Invalid BETA_BANNER_DISMISS_DAYS: ${betaBannerDismissExpr} (use a number, or numbers joined by * and / like 5/24/60)`);
+}
+const betaBannerDismissDays = betaBannerDismissExpr.match(/[*/]?\s*[\d.]+/g).reduce((result, term) => {
+  const n = Number(term.replace(/[*/\s]/g, ''));
+  return term.startsWith('/') ? result / n : result * n;
+}, 1);
+if (!(betaBannerDismissDays > 0 && Number.isFinite(betaBannerDismissDays))) {
+  throw new Error(`BETA_BANNER_DISMISS_DAYS must be a positive number: ${betaBannerDismissExpr}`);
+}
+const gaTag = gaMeasurementId ? `<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '${gaMeasurementId}', { site_version: 'new' });
+    </script>` : '';
+const GA_MARKER = '<!-- GA_TAG_INJECTION_MARKER: replaced at build time by webpack.config.js -->';
 
 // Environment variables setup using DefinePlugin
 const envPlugin = new webpack.DefinePlugin({
@@ -25,8 +53,10 @@ const envPlugin = new webpack.DefinePlugin({
   'process.env.ENABLE_GOOGLE_TRANSLATE': JSON.stringify(process.env.ENABLE_GOOGLE_TRANSLATE || true),
   'process.env.SIRI_REQUEST_FREQ': JSON.stringify(process.env.SIRI_REQUEST_FREQ || siri_request_freq),
   'process.env.CLASSIC_SITE_ADDRESS': JSON.stringify(process.env.CLASSIC_SITE_ADDRESS || 'https://bustime-classic.mta.info'),
-  'process.env.BETA_BANNER_TEXT': JSON.stringify(process.env.BETA_BANNER_TEXT || 'The Spring 2026 Customers Count survey is live! Share your feedback here for a chance to win a $100 OMNY card.'),
-  'process.env.BETA_BANNER_LINK': JSON.stringify(process.env.BETA_BANNER_LINK || 'https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14'),
+  'process.env.BETA_BANNER_CHIP': JSON.stringify(process.env.BETA_BANNER_CHIP ?? ''),
+  'process.env.BETA_BANNER_TEXT': JSON.stringify(process.env.BETA_BANNER_TEXT ?? 'The Spring 2026 Customers Count survey is live! Share your feedback here for a chance to win a $100 OMNY card.'),
+  'process.env.BETA_BANNER_LINK': JSON.stringify(process.env.BETA_BANNER_LINK ?? 'https://nymta.qualtrics.com/jfe/form/SV_d4hYIpU9OS8pYI6?link=14'),
+  'process.env.BETA_BANNER_DISMISS_DAYS': JSON.stringify(betaBannerDismissDays),
   'process.env.OVERIDE_SEARCH_ENDPOINT': JSON.stringify(process.env.OVERIDE_SEARCH_ENDPOINT || ''),
   'process.env.SIRI_OVERRIDE': JSON.stringify(process.env.SIRI_OVERRIDE || ''),
   'process.env.SIRI_OVERRIDE_STOP': JSON.stringify(process.env.SIRI_OVERRIDE_STOP || ''),
@@ -88,12 +118,20 @@ module.exports = {
   plugins: [
     new HtmlWebPackPlugin({
       template: "./src/index.html",
-      filename: "./index.html"
+      filename: "./index.html",
+      templateParameters: { gaTag }
     }), 
     envPlugin,
     new CopyPlugin({
       patterns: [
-        { from: "public", to: "." }
+        {
+          from: "public",
+          to: ".",
+          transform: (content, absoluteFrom) =>
+            absoluteFrom.endsWith('.html')
+              ? content.toString().replace(GA_MARKER, gaTag)
+              : content
+        }
       ]
     }),
     new MiniCssExtractPlugin({

@@ -1,5 +1,5 @@
-import React, {createContext, ReactNode, useContext, useState} from "react";
-import {CardStateObject, FavoritesCookie, RouteInterface, StopInterface, AgencyAndId, primaryDelimiter} from "../../js/updateState/DataModels";
+import React, {createContext, ReactNode, useContext, useEffect, useState} from "react";
+import {CardStateObject, FavoritesCookies, RouteInterface, StopInterface, AgencyAndId, primaryDelimiter} from "../../js/updateState/DataModels";
 import Cookies from "js-cookie"
 import {
     extractRouteInterface,
@@ -7,58 +7,50 @@ import {
     isRouteInterface,
     isStopInterface
 } from "../../js/updateState/DataModelsUtils";
+import {
+    favoritesIdsCookieIdentifier,
+    favoritesStorageKey,
+    getBrowserStorage,
+    loadFavorites,
+    oldFavoritesCookieIdentifier,
+    saveFavorites
+} from "../../js/updateState/favoritesStorage.mjs";
 import log from 'loglevel';
 
 const FavoritesCookieStateContext = createContext<{
-    favoritesState:FavoritesCookie,
-    setFavoritesState: React.Dispatch<React.SetStateAction<FavoritesCookie>>;
+    favoritesState:FavoritesCookies,
+    setFavoritesState: React.Dispatch<React.SetStateAction<FavoritesCookies>>;
 }|undefined>(undefined)
 
 
 
 const FavoritesCookieStateProvider = ({children} : {children:ReactNode}):JSX.Element =>{
-    const [favoritesState,setFavoritesState] = useState<FavoritesCookie>(() => {
-        let favorites: FavoritesCookie = {favorites:[]}
-        const cookie = Cookies.get(favoritesCookieIdentifier)
-
-        log.info("got favorites",cookie)
-
-        if (cookie) {
-            try {
-                let json = JSON.parse(cookie)
-                log.info("favorites json loaded ", json, json?.favorites, typeof favorites?.favorites)
-                if (json?.favorites) {
-                    json?.favorites.forEach((fav: StopInterface | RouteInterface) => {
-                        log.info("received favorite", fav)
-                        if (isStopInterface(fav))
-                        {
-                            fav.datumId  = fav.id = AgencyAndId.get(fav.datumId.agency + primaryDelimiter +fav.datumId.id)
-                        }
-                        else if (isRouteInterface(fav)) {
-                            fav.datumId  = fav.routeId = AgencyAndId.get(fav.datumId.agency + primaryDelimiter +fav.datumId.id)
-                        } else {
-                            log.warn("invalid favorite item, must be either stop or route interface", fav)
-                            return
-                        }
-                        favorites.favorites.push(fav)
-                    })
-                }
-            } catch (e){
-                log.info("cookies are broken.",cookie)
-                setCookies(favorites)
-            }
-        }
+    const [favoritesState,setFavoritesState] = useState<FavoritesCookies>(() => {
+        const favorites = readFavorites()
+        log.info("got favorites",favorites)
         return favorites
     })
+
+    // Another tab changed favorites: pick them up, so this tab's next save doesn't overwrite them.
+    useEffect(() => {
+        const onStorage = (e: StorageEvent) => {
+            if (e.key === favoritesStorageKey || e.key === null) {
+                setFavoritesState(readFavorites())
+            }
+        }
+        window.addEventListener("storage", onStorage)
+        return () => window.removeEventListener("storage", onStorage)
+    }, [])
 
     return (<FavoritesCookieStateContext.Provider value={{favoritesState,setFavoritesState}}>
         {children}
     </FavoritesCookieStateContext.Provider>)
 }
 
-const setCookies = (cookie: FavoritesCookie): void => {
-    log.info("setting cookies: ",cookie,JSON.stringify(cookie))
-    Cookies.set(favoritesCookieIdentifier,JSON.stringify(cookie),{ expires: 365*5 })
+const storeFavorites = (newFavorites: FavoritesCookies): void => {
+    if (!saveFavorites(getBrowserStorage(), newFavorites.favorites)) {
+        log.info("could not save favorites")
+    }
 }
 
 const isValidFavorite = (datum: unknown): boolean => {
@@ -68,21 +60,38 @@ const isValidFavorite = (datum: unknown): boolean => {
     return true
 }
 
+const readFavorites = (): FavoritesCookies => {
+    const favorites: FavoritesCookies = {favorites: [], favoritesIds: []}
+    loadFavorites(getBrowserStorage(), Cookies, isValidFavorite).favorites.forEach((fav: StopInterface | RouteInterface) => {
+        const datumId = AgencyAndId.get(fav.datumId.agency + primaryDelimiter + fav.datumId.id)
+        if (favorites.favoritesIds.includes(datumId)) {return}
+        if (isStopInterface(fav)) {
+            fav.datumId = fav.id = datumId
+        } else {
+            fav.datumId = fav.routeId = datumId
+        }
+        favorites.favorites.push(fav)
+        favorites.favoritesIds.push(datumId)
+    })
+    return favorites
+}
+
 const getId = (datum: StopInterface | RouteInterface): AgencyAndId | null => {
     if(!isValidFavorite(datum)){return null}
     return datum.datumId
 }
 
-const useFavorite = (): { addFavorite: (datum: StopInterface | RouteInterface) => void; removeFavorite: (datum: StopInterface | RouteInterface) => void; isFavorite: (datum: StopInterface | RouteInterface) => boolean } => {
+const useFavorite = (): { addFavorite: (datum: StopInterface | RouteInterface) => void; removeFavorite: (datum: StopInterface | RouteInterface) => void; isFavorite: (datum: StopInterface | RouteInterface) => boolean; reorderFavorite: (favoritesId: AgencyAndId, indexChange: number) => void } => {
     const {favoritesState,setFavoritesState} = useContext(FavoritesCookieStateContext)!
     const removeFavorite = (datum:StopInterface | RouteInterface): void =>{
         if(!isValidFavorite(datum)){return}
         let targetId = getId(datum)
         // TODO: IF FAVORITES WORK DELETE THIS LINE
         // let targetId = isRouteInterface(datum)? datum?.routeId : datum?.id
-        let newFavorites: FavoritesCookie = {favorites: [...favoritesState.favorites]}
-        newFavorites[favoritesCookieIdentifier] = favoritesState.favorites.filter(d=> getId(d) !== targetId)
-        setCookies(newFavorites)
+        let newFavorites: FavoritesCookies = {favorites:[], favoritesIds: []}
+        newFavorites.favorites = favoritesState.favorites.filter(d=> getId(d) !== targetId)
+        newFavorites.favoritesIds = favoritesState.favoritesIds.filter(id=> id !== targetId)
+        storeFavorites(newFavorites)
         log.info("previous favorites state",favoritesState)
         setFavoritesState(newFavorites)
         log.info("new favorites state",favoritesState)
@@ -95,10 +104,11 @@ const useFavorite = (): { addFavorite: (datum: StopInterface | RouteInterface) =
         log.info("adding favorite",datum)
         const extracted = isRouteInterface(datum)? extractRouteInterface(datum):extractStopInterface(datum)
         if(!extracted) return
-        let newFavorites: FavoritesCookie = {favorites: [...favoritesState.favorites]}
+        let newFavorites: FavoritesCookies = {favorites: [...favoritesState.favorites], favoritesIds: [...favoritesState.favoritesIds]}
         if(newFavorites.favorites.some(f=>(getId(extracted)?.toString()===getId(f)?.toString()))){return}
         newFavorites.favorites.push(extracted)
-        setCookies(newFavorites)
+        newFavorites.favoritesIds.push(extracted.datumId)
+        storeFavorites(newFavorites)
         setFavoritesState(newFavorites)
     }
 
@@ -113,11 +123,24 @@ const useFavorite = (): { addFavorite: (datum: StopInterface | RouteInterface) =
         return false
     }
 
-    return {addFavorite,removeFavorite,isFavorite}
+    const reorderFavorite = (favoritesId : AgencyAndId, indexChange : number): void => {
+        let newFavorites: FavoritesCookies = {favorites: favoritesState.favorites, favoritesIds: favoritesState.favoritesIds}
+        let favoriteIndex = newFavorites.favoritesIds.indexOf(favoritesId)
+        if ((indexChange < 0 && favoriteIndex > 0) || (indexChange > 0 && favoriteIndex < newFavorites.favoritesIds.length - 1)) {
+            newFavorites.favoritesIds.splice(favoriteIndex, 1)
+            let deletedFavorite = newFavorites.favorites.splice(favoriteIndex, 1)
+            log.info(`removed favorite ${favoritesId} from initial position`)
+            newFavorites.favoritesIds.splice(favoriteIndex + indexChange, 0, favoritesId)
+            newFavorites.favorites.splice(favoriteIndex + indexChange, 0, deletedFavorite[0])
+            log.info(`reinserted favorite ${favoritesId} at position ${favoriteIndex + indexChange} (${indexChange})`)
+            storeFavorites(newFavorites)
+            setFavoritesState(newFavorites)
+            log.info("updated favorites state",favoritesState)
+        }
+    }
+
+    return {addFavorite,removeFavorite,isFavorite, reorderFavorite}
 }
 
 
-
-const favoritesCookieIdentifier = "favorites"
-
-export {FavoritesCookieStateContext,FavoritesCookieStateProvider,favoritesCookieIdentifier,useFavorite}
+export {FavoritesCookieStateContext,FavoritesCookieStateProvider,oldFavoritesCookieIdentifier,favoritesIdsCookieIdentifier,useFavorite}

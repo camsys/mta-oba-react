@@ -1,5 +1,5 @@
-#Use a base image with Node.js and npm installed. --- version: 20.11.0
-FROM node:20.11.0 AS builder
+#Use a base image with Node.js and npm installed. --- version: 24.22.3
+FROM node:24.22.3 AS builder
 
 #Set up the working directory within the container.
 WORKDIR /usr/src/app

@@ -13,6 +13,7 @@ import {useNavigation} from "../js/updateState/NavigationEffect";
 import {MapHighlightingStateProvider} from "./util/MapHighlightingStateComponent";
 import {CardType} from "../js/updateState/DataModels";
 import {MapWrapper} from "./map/MapWrapper";
+import SmartBanner from "./pageStructure/SmartBanner";
 import {FavoritesCookieStateProvider} from "./util/MiscStateComponent";
 import {MapDisplayStateProvider} from "./util/MapDisplayStateComponent";
 import log from 'loglevel';
@@ -162,6 +163,7 @@ function App  () : JSX.Element{
                 (<ErrorBoundary><div>Loading...</div></ErrorBoundary>)
                 :(<React.Fragment>
                 <TitleAndH1/>
+                <SmartBanner/>
                 <SideBar/>
                 <MapWrapper/>
             </React.Fragment>)}

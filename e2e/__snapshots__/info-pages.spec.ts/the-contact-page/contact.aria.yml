@@ -1,0 +1,68 @@
+- banner:
+  - link "MTA Bus Time Home":
+    - /url: /
+    - img "MTA Bus Time"
+  - navigation:
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /
+      - listitem:
+        - link "About":
+          - /url: /about/
+      - listitem:
+        - link "Developers":
+          - /url: /developers/
+      - listitem:
+        - link "Help":
+          - /url: /help/
+  - link "MTA Home":
+    - /url: https://www.mta.info/
+    - img "MTA"
+- heading "Contact" [level=1]
+- paragraph:
+  - text: For feedback or complaints about bus service – including service quality, schedules, employee performance, etc. –
+  - link "click here":
+    - /url: https://contact.mta.info/s/customer-feedback
+  - text: ", choose \"Buses\" from the dropdown, and follow the prompts."
+- paragraph:
+  - text: For feedback or complaints specifically about the Bus Time website or text message service (for example, if a bus on the road does not appear in Bus Time, or other technical issue),
+  - link "click here":
+    - /url: https://contact.mta.info/s/customer-feedback
+  - text: /, choose “MTA website, mobile app, and \d+,” and when prompted, “Bus Time\.” Please provide as much of the following information as you can so that we can research the issue:/
+- list:
+  - listitem: ■ Date and time you experienced the problem
+  - listitem: ■ The number of the bus that had a problem (3- or 4-digit number painted on the front of the bus or above the front door)
+  - listitem: ■ Bus stop and/or route number
+  - listitem: ■ Type of computer or device you used (e.g., Windows, Mac, iPhone, Android, etc.)
+  - listitem: ■ The web browser (and version) you were using
+  - listitem: ■ Explain the problem and include a screenshot if possible
+- navigation:
+  - list:
+    - listitem:
+      - link "Bus Time Classic":
+        - /url: https://bustime-classic.mta.info/
+    - listitem:
+      - link "MTA Website":
+        - /url: //mta.info
+    - listitem:
+      - link "Mobile Text Messages":
+        - /url: /help/text
+    - listitem:
+      - link "Sign Up For Service Alerts":
+        - /url: //cloud.info.mta.org/create-mta-service-alerts?utm_source=MTA_Bus_Time&utm_medium=referral&utm_campaign=MTA_Service_Alerts
+    - listitem:
+      - link "About Bus Time":
+        - /url: /about
+    - listitem:
+      - link "Contact Us":
+        - /url: /contact
+    - listitem:
+      - link "Help":
+        - /url: /help
+    - listitem:
+      - link "Privacy Policy":
+        - /url: //www.mta.info/privacy-policy
+    - listitem:
+      - link "Terms & Conditions":
+        - /url: //www.mta.info/terms-and-conditions

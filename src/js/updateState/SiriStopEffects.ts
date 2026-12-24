@@ -1,8 +1,8 @@
 import React from "react";
 import {createServiceAlertInterface, createVehicleRtInterface, VehicleRtInterface, ServiceAlertInterface, VehicleStateObject, VehicleStateUpdateValue, Card} from "./DataModels";
-import {SiriWrapper, SiriMonitoredStopVisitActivity, SiriPtSituationElement, SiriAffectedVehicleJourney} from "./DataContracts";
+import {SiriWrapper, SiriMonitoredStopVisitActivity, SiriPtSituationElement, SiriAffectedVehicleJourney, SearchRouteData, SearchRouteDirectionData} from "./DataContracts";
 import {
-    updatedTimeIdentifier,stopSortedFutureVehicleDataIdentifier
+    updatedTimeIdentifier,stopSortedFutureVehicleDataIdentifier,upcomingServiceIdentifier
 } from "../../components/util/VehicleStateComponent";
 import {OBA} from "../oba";
 import log from 'loglevel';
@@ -14,10 +14,16 @@ import {getSearchTermAdditions} from "./keyWordsAndSupportUtils"
 
 
 
-function extractData (stopId: string, siri: SiriWrapper): [[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined], boolean] {
+function extractData (stopId: string, siri: SiriWrapper): [[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined, Map<string, boolean>], boolean] {
     let update= false;
     log.info("extractData for siri stop ",stopId,siri)
     let keyword = "serviceAlert & vehicle"
+    let upcomingService = new Map<string, boolean>()
+    siri?.stop?.routesAvailable?.forEach((route: SearchRouteData) => route.directions?.forEach((dir: SearchRouteDirectionData) => {
+        if(typeof dir.hasUpcomingScheduledService === "boolean"){
+            upcomingService.set(route.id.replace("+","-SBS") + "_" + dir.directionId, dir.hasUpcomingScheduledService)
+        }
+    }))
     const siriData = siri?.siri
     let lastCallTime = siriData?.Siri?.ServiceDelivery?.ResponseTimestamp
     log.info("siri stop lastCallTime",lastCallTime)
@@ -91,14 +97,17 @@ function extractData (stopId: string, siri: SiriWrapper): [[string, Map<string, 
         log.info('no '+keyword+' recieved. not processing '+keyword)
     }
     log.info("maps made via siri stop : ",[vehicleDataMap,serviceAlertDataMap,stopsToVehiclesMap,stopsToExtendedVehiclesMap])
-    return [[stopId,vehicleDataMap,serviceAlertDataMap,stopsToVehiclesMap,stopsToExtendedVehiclesMap,lastCallTime],update]
+    return [[stopId,vehicleDataMap,serviceAlertDataMap,stopsToVehiclesMap,stopsToExtendedVehiclesMap,lastCallTime,upcomingService],update]
 }
 
 
-function updateVehiclesState(updates: Record<string, VehicleStateUpdateValue>, setState: React.Dispatch<React.SetStateAction<VehicleStateObject>>) {
+function updateVehiclesState(updates: Record<string, VehicleStateUpdateValue>, refreshedStopIds: string[], setState: React.Dispatch<React.SetStateAction<VehicleStateObject>>) {
 
     let stateFunc = (prevState: VehicleStateObject) => {
         let newState: VehicleStateObject = {...prevState}
+        const stateByKey = newState as unknown as Record<string, VehicleStateUpdateValue>
+        Object.keys(stateByKey).filter(key => key.endsWith(stopSortedFutureVehicleDataIdentifier)).forEach(key =>
+            stateByKey[key] = new Map([...(stateByKey[key] as Map<string, VehicleRtInterface[]>)].filter(([stopId]) => !refreshedStopIds.includes(stopId))))
         newState.renderCounter = prevState.renderCounter + 1
         Object.entries(updates).forEach(([key, val]: [string, VehicleStateUpdateValue]) => {(newState as unknown as Record<string, VehicleStateUpdateValue>)[key]=val})
         return newState
@@ -106,22 +115,23 @@ function updateVehiclesState(updates: Record<string, VehicleStateUpdateValue>, s
     setState(stateFunc);
 }
 
-const fetchAndProcessStopMonitoring = async ([stopId, targetAddress]: [string, string]): Promise<[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined] | null> => {
+const fetchAndProcessStopMonitoring = async ([stopId, targetAddress]: [string, string]): Promise<[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined, Map<string, boolean>] | null> => {
     if(process.env.SIRI_OVERRIDE_STOP){
         targetAddress = process.env.SIRI_OVERRIDE_STOP
     }
     log.info("searching for siri stop at: ",targetAddress)
     return fetch(targetAddress)
-        .then((response: Response) => response.json())
+        .then((response: Response) => {
+            if (!response.ok) throw new Error("siri stop call failed with HTTP " + response.status)
+            return response.json()
+        })
         .then((siri: SiriWrapper) => {
             log.info("reading serviceAlert & vehicle for stop from " + targetAddress)
-            let processedData: [[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined], boolean] = extractData(stopId,siri)
+            let processedData: [[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined, Map<string, boolean>], boolean] = extractData(stopId,siri)
             let update = processedData[1]
-            if(update){
-                log.info("should update stop serviceAlert & vehicle state?",update)
-                return processedData[0]
-            }
-            return null
+            log.info("should update stop serviceAlert & vehicle state?",update)
+            // return it even with no vehicles, so the stop card can tell the call came back empty vs hasn't come back yet
+            return processedData[0]
         })
         .catch((error: Error) => {
             log.error(error);
@@ -153,18 +163,20 @@ const siriGetAndSetVehiclesForStopMonitoring = (targetAddresses: [string, string
     return siriGetAndSetVehicles(targetAddresses,vehicleState, setState,fetchAndProcessStopMonitoring)
 }
 
-const siriGetAndSetVehicles = (targetAddresses: [string, string][], vehicleState: VehicleStateObject, setState: React.Dispatch<React.SetStateAction<VehicleStateObject>>, dataProcessFunction: (adr: [string, string]) => Promise<[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined] | null>): void =>
+const siriGetAndSetVehicles = (targetAddresses: [string, string][], vehicleState: VehicleStateObject, setState: React.Dispatch<React.SetStateAction<VehicleStateObject>>, dataProcessFunction: (adr: [string, string]) => Promise<[string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined, Map<string, boolean>] | null>): void =>
 {
+    let refreshedStopIds: string[] = []
     let getData = async () => {
         log.info("siri stop seeks promises from ", targetAddresses)
         let returnedPromises = await Promise.all(targetAddresses.map((adr: [string, string]) => dataProcessFunction(adr)))
         log.info("siri stop promises recieved ", returnedPromises)
-        type ProcessedStopData = [string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined];
+        type ProcessedStopData = [string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined, Map<string, boolean>];
         let dataObjsList: ProcessedStopData[] = returnedPromises.filter(
             (result) => result !== null && typeof result !== "undefined" && result!==undefined) as ProcessedStopData[]
         log.info("siri stop promises filtered",dataObjsList)
+        refreshedStopIds = dataObjsList.map(([stopId]: ProcessedStopData) => stopId)
         let processedDataObjs: Record<string, VehicleStateUpdateValue>[] = dataObjsList.map(
-                ([stopId, vehicleDataList, serviceAlertDataList, stopsToVehicles, stopsToExtendedVehiclesMap, lastCallTime]: [string, Map<string, VehicleRtInterface>, Map<string, ServiceAlertInterface[]>, Map<string, VehicleRtInterface[]>, Map<string, VehicleRtInterface[]>, string | undefined]) => {
+                ([stopId, vehicleDataList, serviceAlertDataList, stopsToVehicles, stopsToExtendedVehiclesMap, lastCallTime, upcomingService]: ProcessedStopData) => {
                  log.info("siri stop data found: ", vehicleDataList, serviceAlertDataList, stopsToVehicles,stopsToExtendedVehiclesMap)
                 // turn them into a list by route
                 // then get them into <state route&keyword-> <map stopIden -> vehicles>>
@@ -172,6 +184,8 @@ const siriGetAndSetVehicles = (targetAddresses: [string, string][], vehicleState
                 // before backend support for timing
                 // todo: pls fix w/ proper backend support
                 let dataObj: Record<string, VehicleStateUpdateValue> = {}
+                dataObj[stopId + updatedTimeIdentifier] = lastCallTime
+                dataObj[stopId + upcomingServiceIdentifier] = upcomingService
                 if(stopsToExtendedVehiclesMap.get(stopId) !== null &&  stopsToExtendedVehiclesMap.get(stopId) !== undefined){
                     log.info("siri stop data found: ", stopsToExtendedVehiclesMap.get(stopId))
                     Object.entries((stopsToExtendedVehiclesMap.get(stopId) as unknown as Record<string, VehicleRtInterface>)).forEach(
@@ -203,7 +217,7 @@ const siriGetAndSetVehicles = (targetAddresses: [string, string][], vehicleState
     }
     getData().then((processedData: Record<string, VehicleStateUpdateValue> | null) => {
         log.info("siri stop data processedData", processedData)
-        processedData != null ? updateVehiclesState(processedData, setState) : null
+        processedData != null ? updateVehiclesState(processedData, refreshedStopIds, setState) : null
         log.info("siri stop  data state", vehicleState)
     }).catch((x: Error) => log.info("siri stop call issue!", x))
 }
